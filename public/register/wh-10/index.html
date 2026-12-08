@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WH-10 · Order dates stored as integers — some of them not dates — Abdullah Alhaddad</title>
-<meta name="description" content="WH-10: Order dates stored as integers — some of them not dates. Order, ship and due dates arrive as eight-digit integers. Nineteen order dates are 0 or have t">
+<title>WH-10 · Order dates stored as integers, and some of them are not dates | Abdullah Alhaddad</title>
+<meta name="description" content="WH-10: Order dates stored as integers, and some of them are not dates. Order, ship and due dates arrive as eight-digit integers. Nineteen order dates are 0 or">
 <meta name="author" content="Abdullah Alhaddad">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://alhaddad-a.vercel.app/register/wh-10/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Abdullah Alhaddad">
-<meta property="og:title" content="WH-10 · Order dates stored as integers — some of them not dates — Abdullah Alhaddad">
-<meta property="og:description" content="WH-10: Order dates stored as integers — some of them not dates. Order, ship and due dates arrive as eight-digit integers. Nineteen order dates are 0 or have t">
+<meta property="og:title" content="WH-10 · Order dates stored as integers, and some of them are not dates | Abdullah Alhaddad">
+<meta property="og:description" content="WH-10: Order dates stored as integers, and some of them are not dates. Order, ship and due dates arrive as eight-digit integers. Nineteen order dates are 0 or">
 <meta property="og:url" content="https://alhaddad-a.vercel.app/register/wh-10/">
 <meta property="og:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Abdullah Alhaddad, Data Engineer">
+<meta property="og:image:alt" content="Abdullah Alhaddad, Data Analyst">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WH-10 · Order dates stored as integers — some of them not dates — Abdullah Alhaddad">
-<meta name="twitter:description" content="WH-10: Order dates stored as integers — some of them not dates. Order, ship and due dates arrive as eight-digit integers. Nineteen order dates are 0 or have t">
+<meta name="twitter:title" content="WH-10 · Order dates stored as integers, and some of them are not dates | Abdullah Alhaddad">
+<meta name="twitter:description" content="WH-10: Order dates stored as integers, and some of them are not dates. Order, ship and due dates arrive as eight-digit integers. Nineteen order dates are 0 or">
 <meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
 <meta name="theme-color" content="#f4f3ee">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -46,7 +46,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/investigations/">Investigations</a></li><li aria-current="page">WH-10</li></ol></nav>
     <header class="e-head">
       <p class="e-meta"><span class="e-id">WH-10</span><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></p>
-      <h1>Order dates stored as integers — some of them not dates</h1>
+      <h1>Order dates stored as integers, and some of them are not dates</h1>
       <p class="e-src">SQL Server warehouse · Databricks pipeline</p>
     </header>
     <section class="qa"><h2>What was wrong</h2><p>Order, ship and due dates arrive as eight-digit integers. Nineteen order dates are 0 or have the wrong number of digits.</p><p class="muted">All 60,398 order dates are integers. 19 can’t be dates at all: 17 zeros, plus 32154 and 5489.</p></section><section class="qa qa-ev"><h2>Evidence</h2><figure class="e-spec"><div class="sp sp-pair">
@@ -72,7 +72,7 @@ WHERE sls_due_dt &lt;= 0
       <dl class="ref-list">
         <div><dt>File</dt><dd><code>sales_details.csv</code></dd></div>
         <div><dt>Column</dt><dd><code>sls_order_dt</code></dd></div>
-        <div><dt>Layer</dt><dd>Bronze → Silver</dd></div>
+        <div><dt>Layer</dt><dd>Bronze to Silver</dd></div>
         <div><dt>Rows affected</dt><dd>19 of 60,398</dd></div>
         <div><dt>Status</dt><dd>Fixed in the pipeline, every time it runs.</dd></div>
         <div><dt>Project</dt><dd><ul><li><a href="/projects/sql-data-warehouse/">SQL Server Medallion Data Warehouse</a></li><li><a href="/projects/databricks-medallion-pipeline/">Databricks Medallion Pipeline</a></li></ul></dd></div>
@@ -82,13 +82,13 @@ WHERE sls_due_dt &lt;= 0
     </section>
     <nav class="pager" aria-label="More investigations">
       <a href="/register/wh-09/"><span>← WH-09</span>Products that end before they start</a>
-      <a href="/register/wh-11/"><span>WH-11 →</span>Sales amounts that don’t equal quantity × price</a>
+      <a href="/register/wh-11/"><span>WH-11 →</span>Sales amounts that don’t equal quantity times price</a>
     </nav>
   </div>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <p class="foot-id"><strong>Abdullah Alhaddad</strong><span>Data Engineer · Ankara, Türkiye</span></p>
+    <p class="foot-id"><strong>Abdullah Alhaddad</strong><span>Data Analyst · Ankara, Türkiye</span></p>
     <ul class="foot-links">
       <li><a href="mailto:alhaddad.a.hani@gmail.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/abdullah-alhaddad-76a101344/" target="_blank" rel="me noopener">LinkedIn</a></li>

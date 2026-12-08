@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WH-06 · Two keys packed into one product key — Abdullah Alhaddad</title>
+<title>WH-06 · Two keys packed into one product key | Abdullah Alhaddad</title>
 <meta name="description" content="WH-06: Two keys packed into one product key. The first five characters of every product key are a category code, written with a hyphen where the ERP category ">
 <meta name="author" content="Abdullah Alhaddad">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://alhaddad-a.vercel.app/register/wh-06/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Abdullah Alhaddad">
-<meta property="og:title" content="WH-06 · Two keys packed into one product key — Abdullah Alhaddad">
+<meta property="og:title" content="WH-06 · Two keys packed into one product key | Abdullah Alhaddad">
 <meta property="og:description" content="WH-06: Two keys packed into one product key. The first five characters of every product key are a category code, written with a hyphen where the ERP category ">
 <meta property="og:url" content="https://alhaddad-a.vercel.app/register/wh-06/">
 <meta property="og:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Abdullah Alhaddad, Data Engineer">
+<meta property="og:image:alt" content="Abdullah Alhaddad, Data Analyst">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WH-06 · Two keys packed into one product key — Abdullah Alhaddad">
+<meta name="twitter:title" content="WH-06 · Two keys packed into one product key | Abdullah Alhaddad">
 <meta name="twitter:description" content="WH-06: Two keys packed into one product key. The first five characters of every product key are a category code, written with a hyphen where the ERP category ">
 <meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
 <meta name="theme-color" content="#f4f3ee">
@@ -51,7 +51,7 @@
     </header>
     <section class="qa"><h2>What was wrong</h2><p>The first five characters of every product key are a category code, written with a hyphen where the ERP category table uses an underscore.</p></section><section class="qa qa-ev"><h2>Evidence</h2><figure class="e-spec"><div class="sp sp-split">
   <p class="sp-cap">As it arrived <span>prd_info.csv · prd_key</span></p>
-  <div class="keyparts"><span class="kp"><code>CO-RF</code><span>cat_id — joins the ERP category table</span></span><span class="kp kp-sep"><code>-</code></span><span class="kp"><code>FR-R92B-58</code><span>prd_key — joins sales</span></span></div>
+  <div class="keyparts"><span class="kp"><code>CO-RF</code><span>cat_id, joins the ERP category table</span></span><span class="kp kp-sep"><code>-</code></span><span class="kp"><code>FR-R92B-58</code><span>prd_key, joins sales</span></span></div>
   <p class="sp-cap">As it leaves</p>
   <div class="sp-out"><code class="clean">cat_id CO_RF · prd_key FR-R92B-58</code></div>
 </div></figure></section><section class="qa"><h2>How it was detected</h2><p>Recomputed from the raw file, which is public in the project repository.</p></section><section class="qa"><h2>Why it matters</h2><p>Without splitting the key, products can’t be joined to their category, and sales can’t be joined to products.</p></section><section class="qa"><h2>What was done</h2><div class="fix"><p class="fix-h">SQL Server Medallion Data Warehouse</p><p>Split into two columns and align the separator with the ERP.</p><details class="code"><summary>Show the T-SQL</summary><pre><code>REPLACE(SUBSTRING(prd_key, 1, 5), &#x27;-&#x27;, &#x27;_&#x27;) AS cat_id, -- Extract category ID
@@ -62,7 +62,7 @@ df = df.withColumn(&quot;prd_key&quot;, F.substring(col(&quot;prd_key&quot;), 7,
       <dl class="ref-list">
         <div><dt>File</dt><dd><code>prd_info.csv</code></dd></div>
         <div><dt>Column</dt><dd><code>prd_key</code></dd></div>
-        <div><dt>Layer</dt><dd>Bronze → Silver</dd></div>
+        <div><dt>Layer</dt><dd>Bronze to Silver</dd></div>
         <div><dt>Rows affected</dt><dd>397 of 397</dd></div>
         <div><dt>Status</dt><dd>Fixed in the pipeline, every time it runs.</dd></div>
         <div><dt>Project</dt><dd><ul><li><a href="/projects/sql-data-warehouse/">SQL Server Medallion Data Warehouse</a></li><li><a href="/projects/databricks-medallion-pipeline/">Databricks Medallion Pipeline</a></li></ul></dd></div>
@@ -78,7 +78,7 @@ df = df.withColumn(&quot;prd_key&quot;, F.substring(col(&quot;prd_key&quot;), 7,
 </main>
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <p class="foot-id"><strong>Abdullah Alhaddad</strong><span>Data Engineer · Ankara, Türkiye</span></p>
+    <p class="foot-id"><strong>Abdullah Alhaddad</strong><span>Data Analyst · Ankara, Türkiye</span></p>
     <ul class="foot-links">
       <li><a href="mailto:alhaddad.a.hani@gmail.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/abdullah-alhaddad-76a101344/" target="_blank" rel="me noopener">LinkedIn</a></li>

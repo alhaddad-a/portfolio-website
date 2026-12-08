@@ -5,12 +5,12 @@
    "id": "WH-01",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "cust_info.csv",
    "column": "cst_firstname, cst_lastname",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "whitespace",
    "title": "Spaces before and after customer names",
    "raw": " Jon",
@@ -35,12 +35,12 @@
    "impact": "“ Jon” and “Jon” are different strings. They split a GROUP BY, fail an equality join and sort apart from each other.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "TRIM() on both name columns in the Silver load.",
      "code": "TRIM(cst_firstname) AS cst_firstname,\nTRIM(cst_lastname) AS cst_lastname,"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Trims every string column of the table in one loop, not just the ones known to be dirty.",
      "code": "for field in df.schema.fields:\n    if isinstance(field.dataType, StringType):\n        df = df.withColumn(field.name, trim(col(field.name)))"
     }
@@ -73,15 +73,15 @@
    "id": "WH-02",
    "source": "wh",
    "fixed_in": [
-    1
+    4
    ],
    "file": "cust_info.csv",
    "column": "cst_id",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "duplicates",
    "title": "One customer, two records",
    "raw": "29433",
-   "expected": "29433 — the latest record only",
+   "expected": "29433, the latest record only",
    "rows": 6,
    "of": 18494,
    "rows_note": "5 customer IDs appear more than once: 6 extra rows.",
@@ -122,7 +122,7 @@
    "impact": "A duplicate key in a dimension doubles every fact row that joins to it.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Number each customer’s records by create date, newest first, and keep only the first.",
      "code": "ROW_NUMBER() OVER (PARTITION BY cst_id ORDER BY cst_create_date DESC) AS flag_last\n...\nWHERE flag_last = 1; -- Select the most recent record per customer"
     }
@@ -150,12 +150,12 @@
    "id": "WH-03",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "cust_info.csv",
    "column": "cst_id",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "missing",
    "title": "Customer rows with no customer ID",
    "raw": "",
@@ -170,12 +170,12 @@
    "impact": "A row without a key can’t be joined to sales or to the ERP tables, and it can’t be deduplicated.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Filtered out before deduplication.",
      "code": "WHERE cst_id IS NOT NULL"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same rule in PySpark.",
      "code": "df = df.filter(col(\"cst_id\").isNotNull())"
     }
@@ -203,12 +203,12 @@
    "id": "WH-04",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "cust_info.csv",
    "column": "cst_marital_status",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "codes",
    "title": "Marital status stored as one-letter codes",
    "raw": "S",
@@ -239,12 +239,12 @@
    "impact": "Codes are fine inside one system. In a warehouse that joins two systems, everybody reading the table has to know what they mean.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Mapped to readable values; anything else becomes n/a.",
      "code": "WHEN UPPER(TRIM(cst_marital_status)) = 'S' THEN 'Single'\nWHEN UPPER(TRIM(cst_marital_status)) = 'M' THEN 'Married'\nELSE 'n/a'"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same mapping in PySpark.",
      "code": "F.when(F.upper(F.col(\"cst_marital_status\")) == \"S\", \"Single\")\n .when(F.upper(F.col(\"cst_marital_status\")) == \"M\", \"Married\")\n .otherwise(\"n/a\")"
     }
@@ -273,12 +273,12 @@
    "id": "WH-05",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "cust_info.csv",
    "column": "cst_gndr",
-   "layer": "Silver → Gold",
+   "layer": "Silver to Gold",
    "kind": "missing",
    "title": "Gender missing in a quarter of CRM customers",
    "raw": "",
@@ -309,12 +309,12 @@
    "impact": "Two systems disagree or have gaps; the model has to decide which one wins, and say so.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Silver maps M/F to Male/Female. Gold treats the CRM as the primary source and falls back to the ERP when the CRM says n/a.",
      "code": "WHEN ci.cst_gndr != 'n/a' THEN ci.cst_gndr -- CRM is the primary source for gender\nELSE COALESCE(ca.gen, 'n/a')  \t\t\t   -- Fallback to ERP data"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "The same precedence rule in the Gold notebook.",
      "code": "CASE\n    WHEN ci.gender <> 'n/a' THEN ci.gender\n    ELSE COALESCE(ca.gender, 'n/a')\nEND AS gender,"
     }
@@ -339,12 +339,12 @@
    "id": "WH-06",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "prd_info.csv",
    "column": "prd_key",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "keys",
    "title": "Two keys packed into one product key",
    "raw": "CO-RF-FR-R92B-58",
@@ -357,7 +357,7 @@
      [
       "CO-RF",
       "CO_RF",
-      "cat_id — joins the ERP category table"
+      "cat_id, joins the ERP category table"
      ],
      [
       "-",
@@ -367,7 +367,7 @@
      [
       "FR-R92B-58",
       "FR-R92B-58",
-      "prd_key — joins sales"
+      "prd_key, joins sales"
      ]
     ]
    },
@@ -375,12 +375,12 @@
    "impact": "Without splitting the key, products can’t be joined to their category, and sales can’t be joined to products.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Split into two columns and align the separator with the ERP.",
      "code": "REPLACE(SUBSTRING(prd_key, 1, 5), '-', '_') AS cat_id, -- Extract category ID\nSUBSTRING(prd_key, 7, LEN(prd_key)) AS prd_key,        -- Extract product key"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same split in PySpark.",
      "code": "df = df.withColumn(\"cat_id\", F.regexp_replace(F.substring(col(\"prd_key\"), 1, 5), \"-\", \"_\"))\ndf = df.withColumn(\"prd_key\", F.substring(col(\"prd_key\"), 7, F.length(col(\"prd_key\"))))"
     }
@@ -405,12 +405,12 @@
    "id": "WH-07",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "prd_info.csv",
    "column": "prd_line",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "codes",
    "title": "Product line codes with a trailing space",
    "raw": "R ",
@@ -451,12 +451,12 @@
    "impact": "A comparison with 'R' fails on 'R '. The space is invisible in most tools.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Trim, upper-case, then map each code to its name.",
      "code": "WHEN UPPER(TRIM(prd_line)) = 'M' THEN 'Mountain'\nWHEN UPPER(TRIM(prd_line)) = 'R' THEN 'Road'\nWHEN UPPER(TRIM(prd_line)) = 'S' THEN 'Other Sales'\nWHEN UPPER(TRIM(prd_line)) = 'T' THEN 'Touring'\nELSE 'n/a'"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Trimmed by the all-columns loop, then mapped.",
      "code": "F.when(F.upper(col(\"prd_line\")) == \"M\", \"Mountain\")\n .when(F.upper(col(\"prd_line\")) == \"R\", \"Road\")"
     }
@@ -485,12 +485,12 @@
    "id": "WH-08",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "prd_info.csv",
    "column": "prd_cost",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "missing",
    "title": "Products with no cost",
    "raw": "",
@@ -505,12 +505,12 @@
    "impact": "A NULL cost makes any margin or cost total silently NULL too.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Defaulted to zero.",
      "code": "ISNULL(prd_cost, 0) AS prd_cost,"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same default in PySpark.",
      "code": "df = df.withColumn(\"prd_cost\", F.coalesce(col(\"prd_cost\"), F.lit(0)))"
     }
@@ -542,11 +542,11 @@
    "id": "WH-09",
    "source": "wh",
    "fixed_in": [
-    1
+    4
    ],
    "file": "prd_info.csv",
    "column": "prd_start_dt, prd_end_dt",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "impossible",
    "title": "Products that end before they start",
    "raw": "2011-07-01 → 2007-12-28",
@@ -569,7 +569,7 @@
    "impact": "Product history (which price applied when) can’t be trusted if a version ends before it begins.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Ignore the stored end date. Rebuild it as the day before the next version of the same product starts.",
      "code": "CAST(\n    LEAD(prd_start_dt) OVER (PARTITION BY prd_key ORDER BY prd_start_dt) - 1 \n    AS DATE\n) AS prd_end_dt -- Calculate end date as one day before the next start date"
     }
@@ -597,14 +597,14 @@
    "id": "WH-10",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "sales_details.csv",
    "column": "sls_order_dt",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "format",
-   "title": "Order dates stored as integers — some of them not dates",
+   "title": "Order dates stored as integers, and some of them are not dates",
    "raw": "20101229",
    "expected": "2010-12-29",
    "rows": 19,
@@ -635,12 +635,12 @@
    "impact": "Integer dates can’t be filtered by month or compared with real dates; casting a bad one fails the whole load.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Invalid values become NULL; the rest are cast through text to DATE.",
      "code": "CASE \n    WHEN sls_order_dt = 0 OR LEN(sls_order_dt) != 8 THEN NULL\n    ELSE CAST(CAST(sls_order_dt AS VARCHAR) AS DATE)\nEND AS sls_order_dt,"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same rule with an explicit yyyyMMdd pattern.",
      "code": "F.when(\n    (col(\"sls_order_dt\") == 0) | (length(col(\"sls_order_dt\")) != 8),\n    None\n).otherwise(F.to_date(col(\"sls_order_dt\").cast(\"string\"), \"yyyyMMdd\"))"
     }
@@ -673,18 +673,18 @@
    "id": "WH-11",
    "source": "wh",
    "fixed_in": [
-    1
+    4
    ],
    "file": "sales_details.csv",
    "column": "sls_sales",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "arithmetic",
-   "title": "Sales amounts that don’t equal quantity × price",
-   "raw": "35 = 2 × 35",
+   "title": "Sales amounts that don’t equal quantity times price",
+   "raw": "35 = 2 * 35",
    "expected": "70",
    "rows": 23,
    "of": 60398,
-   "rows_note": "23 rows where the amount is missing, zero or negative, or doesn’t equal quantity × price.",
+   "rows_note": "23 rows where the amount is missing, zero or negative, or doesn’t equal quantity times price.",
    "spec": {
     "type": "arith",
     "rows": [
@@ -715,8 +715,8 @@
    "impact": "Revenue is the number every report starts from. If the line total and its parts disagree, one of them is wrong.",
    "fixes": [
     {
-     "case": 1,
-     "text": "When the amount is missing, not positive or inconsistent, recompute it from quantity × |price|.",
+     "case": 4,
+     "text": "When the amount is missing, not positive or inconsistent, recompute it from quantity times |price|.",
      "code": "WHEN sls_sales IS NULL OR sls_sales <= 0 OR sls_sales != sls_quantity * ABS(sls_price) \n\tTHEN sls_quantity * ABS(sls_price)\nELSE sls_sales"
     }
    ],
@@ -743,12 +743,12 @@
    "id": "WH-12",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "sales_details.csv",
    "column": "sls_price",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "missing",
    "title": "Prices missing or negative",
    "raw": "-769",
@@ -764,12 +764,12 @@
    "impact": "Price feeds every average-price and margin figure; a negative one flips the sign of whatever it touches.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Derive the price from the line total.",
      "code": "WHEN sls_price IS NULL OR sls_price <= 0 \n\tTHEN sls_sales / NULLIF(sls_quantity, 0)\nELSE sls_price  -- Derive price if original value is invalid"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same derivation in PySpark, guarding against a zero quantity.",
      "code": "F.when(\n    (col(\"sls_price\").isNull()) | (col(\"sls_price\") <= 0),\n    F.when(\n        col(\"sls_quantity\") != 0,\n        col(\"sls_sales\") / col(\"sls_quantity\")\n    ).otherwise(None)\n).otherwise(col(\"sls_price\"))"
     }
@@ -794,12 +794,12 @@
    "id": "WH-13",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "CUST_AZ12.csv",
    "column": "CID",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "keys",
    "title": "ERP customer keys with a three-letter prefix",
    "raw": "NASAW00011000",
@@ -817,12 +817,12 @@
    "impact": "The ERP’s birth dates and genders can’t be joined to CRM customers until the keys match.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Strip the prefix when present.",
      "code": "WHEN cid LIKE 'NAS%' THEN SUBSTRING(cid, 4, LEN(cid)) -- Remove 'NAS' prefix if present\nELSE cid"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same rule in PySpark.",
      "code": "F.when(col(\"cid\").startswith(\"NAS\"),\n       F.substring(col(\"cid\"), 4, F.length(col(\"cid\"))))\n .otherwise(col(\"cid\"))"
     }
@@ -847,12 +847,12 @@
    "id": "WH-14",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "CUST_AZ12.csv",
    "column": "BDATE",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "impossible",
    "title": "Customers born in the future",
    "raw": "11/20/9999",
@@ -881,12 +881,12 @@
    "impact": "A single impossible birth date wrecks an age distribution and any “average age” figure.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Birth dates after today become NULL.",
      "code": "WHEN bdate > GETDATE() THEN NULL\nELSE bdate"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same rule in PySpark.",
      "code": "F.when(col(\"bdate\") > F.current_date(), None)\n .otherwise(col(\"bdate\"))"
     }
@@ -918,12 +918,12 @@
    "id": "WH-15",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "CUST_AZ12.csv",
    "column": "GEN",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "codes",
    "title": "Nine spellings of two genders",
    "raw": "M ",
@@ -984,12 +984,12 @@
    "impact": "Counting by gender over this column gives nine groups instead of two (plus unknown).",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Trim, upper-case, accept both forms.",
      "code": "WHEN UPPER(TRIM(gen)) IN ('F', 'FEMALE') THEN 'Female'\nWHEN UPPER(TRIM(gen)) IN ('M', 'MALE') THEN 'Male'\nELSE 'n/a'"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same rule after the all-columns trim.",
      "code": "F.when(F.upper(col(\"gen\")).isin(\"F\", \"FEMALE\"), \"Female\")\n .when(F.upper(col(\"gen\")).isin(\"M\", \"MALE\"), \"Male\")\n .otherwise(\"n/a\")"
     }
@@ -1018,12 +1018,12 @@
    "id": "WH-16",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "LOC_A101.csv",
    "column": "CID",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "keys",
    "title": "A hyphen in every location key",
    "raw": "AW-00011000",
@@ -1041,12 +1041,12 @@
    "impact": "Without the fix, not one customer gets a country.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Remove the hyphen.",
      "code": "REPLACE(cid, '-', '') AS cid,"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same rule in PySpark.",
      "code": "df = df.withColumn(\"cid\", F.regexp_replace(col(\"cid\"), \"-\", \"\"))"
     }
@@ -1071,12 +1071,12 @@
    "id": "WH-17",
    "source": "wh",
    "fixed_in": [
-    1,
-    2
+    4,
+    5
    ],
    "file": "LOC_A101.csv",
    "column": "CNTRY",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "codes",
    "title": "One country, three spellings",
    "raw": "USA",
@@ -1138,12 +1138,12 @@
    "impact": "Sales by country would show the United States three times.",
    "fixes": [
     {
-     "case": 1,
+     "case": 4,
      "text": "Map codes to names; empty or blank becomes n/a.",
      "code": "WHEN TRIM(cntry) = 'DE' THEN 'Germany'\nWHEN TRIM(cntry) IN ('US', 'USA') THEN 'United States'\nWHEN TRIM(cntry) = '' OR cntry IS NULL THEN 'n/a'\nELSE TRIM(cntry)"
     },
     {
-     "case": 2,
+     "case": 5,
      "text": "Same mapping in PySpark.",
      "code": "F.when(col(\"cntry\") == \"DE\", \"Germany\")\n .when(col(\"cntry\").isin(\"US\", \"USA\"), \"United States\")\n .when((col(\"cntry\") == \"\") | col(\"cntry\").isNull(), \"n/a\")\n .otherwise(col(\"cntry\"))"
     }
@@ -1172,7 +1172,7 @@
    "id": "WH-18",
    "source": "wh",
    "fixed_in": [
-    1
+    4
    ],
    "file": "PX_CAT_G1V2.csv",
    "column": "CAT, SUBCAT, MAINTENANCE",
@@ -1213,7 +1213,7 @@
    ],
    "file": "patients.csv",
    "column": "all columns",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "duplicates",
    "title": "A hundred patients listed twice",
    "raw": "1,M,",
@@ -1257,9 +1257,9 @@
    ],
    "file": "patients.csv",
    "column": "city",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "missing",
-   "title": "Patients with no city — kept, but set aside",
+   "title": "Patients with no city, kept but set aside",
    "raw": "",
    "expected": "moved to patients_missing_city",
    "rows": 51,
@@ -1301,7 +1301,7 @@
    ],
    "file": "admissions_2021–2025.csv",
    "column": "admission_date",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "missing",
    "title": "Admissions with no admission date",
    "raw": "1,57399,246,4724,216,",
@@ -1362,7 +1362,7 @@
    ],
    "file": "billing_2021–2025.csv",
    "column": "patient_paid",
-   "layer": "Bronze → Silver",
+   "layer": "Bronze to Silver",
    "kind": "format",
    "title": "Money with fifteen decimal places",
    "raw": "6585.389999999999",
@@ -1423,7 +1423,7 @@
     "type": "clean",
     "query": "round(insurance_paid + patient_paid, 2) != round(total_cost, 2)"
    },
-   "wrong": "Nothing — every bill’s two payments add up to its total, once rounded to the cent.",
+   "wrong": "Nothing. Every bill’s two payments add up to its total, once rounded to the cent.",
    "impact": "This is the check that makes the revenue Gold tables safe to sum.",
    "fixes": [],
    "test": {
@@ -1459,7 +1459,7 @@
    "of": 1000000,
    "spec": {
     "type": "clean",
-    "query": "count(*) vs count(distinct id) — 500,000 = 500,000, twice"
+    "query": "count(*) vs count(distinct id): 500,000 = 500,000, twice"
    },
    "wrong": "Nothing. Splitting a table into yearly files is a common way to get duplicate IDs; these files don’t have any.",
    "impact": "Unique keys are what allow billing to be joined back to admissions one-to-one.",
@@ -1488,21 +1488,21 @@
    "id": "HB-02",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "customers.csv",
    "column": "customer_id",
    "layer": "Power Query",
    "kind": "duplicates",
    "title": "120 customers copied whole",
-   "raw": "C10200 ×2",
+   "raw": "C10200 (2 copies)",
    "expected": "one row each",
    "rows": 120,
    "of": 20120,
    "detected": "Count 20,120, distinct 20,000, unique 19,880",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Removed duplicates across all columns.",
      "code": null
     }
@@ -1531,7 +1531,7 @@
    "id": "HB-03",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "customers.csv",
    "column": "gender",
@@ -1545,7 +1545,7 @@
    "detected": "Distinct count 8, expected 2",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Capitalised each word, then replaced M with Male and F with Female (whole cell).",
      "code": null
     }
@@ -1613,7 +1613,7 @@
    "id": "HB-04",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "customers.csv",
    "column": "birth_date",
@@ -1627,7 +1627,7 @@
    "detected": "Minimum value and a temporary filter",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Replaced with null; customers kept, age analysis skips them.",
      "code": null
     }
@@ -1643,7 +1643,7 @@
     "note": "age 126"
    },
    "wrong": "A placeholder date standing in for “unknown”.",
-   "impact": "Placeholder values are missing data that looks real — they pass every type check.",
+   "impact": "Placeholder values are missing data that looks real: they pass every type check.",
    "status": "resolved",
    "cites": [
     {
@@ -1661,7 +1661,7 @@
    "id": "HB-07",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "customers.csv",
    "column": "email",
@@ -1675,7 +1675,7 @@
    "detected": "Contains \"@MAIL\" 1,030; ends with a space 1,030",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Trimmed and lower-cased.",
      "code": null
     }
@@ -1701,7 +1701,7 @@
    "id": "HB-08",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "customers.csv",
    "column": "region",
@@ -1715,7 +1715,7 @@
    "detected": "2% empty; 6 distinct values (5 regions and blank)",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Filled from the home branch’s region (20,000 of 20,000 matched).",
      "code": null
     }
@@ -1724,7 +1724,7 @@
     "type": "empty",
     "label": "region"
    },
-   "wrong": "Region is blank — an empty string, not a null.",
+   "wrong": "Region is blank: an empty string, not a null.",
    "impact": "A null check alone wouldn’t find it.",
    "status": "resolved",
    "cites": [
@@ -1744,7 +1744,7 @@
    "id": "HB-11",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "customers.csv",
    "column": "income_band",
@@ -1758,7 +1758,7 @@
    "detected": "Distinct count 8; minimum \" Medium\" shows the space",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Trimmed, capitalised each word, replaced Hgh with High.",
      "code": null
     }
@@ -1826,7 +1826,7 @@
    "id": "HB-12",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "customers.csv",
    "column": "signup_date",
@@ -1840,7 +1840,7 @@
    "detected": "Value list; filter on \"/\"",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Custom column parsing each format separately, 0 errors.",
      "code": null
     }
@@ -1877,7 +1877,7 @@
    "id": "HB-01",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "accounts.csv",
    "column": "status",
@@ -1891,7 +1891,7 @@
    "detected": "Distinct count 4; the four counts add to 36,605",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Capitalised each word: Open 25,971, Closed 10,634.",
      "code": null
     }
@@ -1939,7 +1939,7 @@
    "id": "HB-18",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "accounts.csv",
    "column": "close_date, open_date",
@@ -1953,7 +1953,7 @@
    "detected": "True/false check column, 40 true",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Set close_date to open_date + 30 and flagged the rows in close_date_corrected.",
      "code": null
     }
@@ -1990,21 +1990,21 @@
    "id": "HB-19",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "loans.csv",
    "column": "loan_id",
    "layer": "Power Query",
    "kind": "duplicates",
    "title": "Twenty loans listed twice",
-   "raw": "L00079 ×2",
+   "raw": "L00079 (2 copies)",
    "expected": "5,300 unique loans",
    "rows": 20,
    "of": 5320,
    "detected": "Count 5,320, distinct 5,300, unique 5,280; Keep Duplicates on all columns returned 40 rows",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Removed duplicates; 5,300 unique loans.",
      "code": null
     }
@@ -2033,7 +2033,7 @@
    "id": "HB-24",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "loans.csv",
    "column": "loan_amount",
@@ -2047,7 +2047,7 @@
    "detected": "15 empty strings",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Flagged in loan_amount_calculated, then calculated from payment, rate and term with the standard loan formula, rounded to 100. Tested first on loans with a known amount.",
      "code": null
     }
@@ -2056,7 +2056,7 @@
     "type": "empty",
     "label": "loan_amount"
    },
-   "wrong": "Fifteen loans have no amount — stored as an empty string.",
+   "wrong": "Fifteen loans have no amount, stored as an empty string.",
    "impact": "Lending volume by year would be understated, silently.",
    "status": "resolved",
    "cites": [
@@ -2075,7 +2075,7 @@
    "id": "HB-25",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "loans.csv",
    "column": "interest_rate",
@@ -2089,7 +2089,7 @@
    "detected": "Sorted descending; filtered values not starting with \"0.\"",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Divided by 100 when 1 or higher. Average fell from 71.5% to about 9%.",
      "code": null
     }
@@ -2119,7 +2119,7 @@
    "id": "HB-28",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "loans.csv",
    "column": "credit_score_at_origination",
@@ -2133,7 +2133,7 @@
    "detected": "Minimum 0, maximum 999",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Replaced with null; loans kept and shown as \"Unknown\" in score bands.",
      "code": null
     }
@@ -2170,21 +2170,21 @@
    "id": "HB-34",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "transactions",
    "column": "txn_id",
    "layer": "Power Query",
    "kind": "duplicates",
    "title": "9,279 transactions listed twice",
-   "raw": "T00000320 ×2",
+   "raw": "T00000320 (2 copies)",
    "expected": "one row each",
    "rows": 9279,
    "of": 2329114,
    "detected": "Count 2,329,114, distinct 2,319,835; Keep Duplicates on all columns returned 18,558 rows",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Removed duplicates.",
      "code": null
     }
@@ -2213,7 +2213,7 @@
    "id": "HB-35",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "transactions",
    "column": "account_id",
@@ -2227,7 +2227,7 @@
    "detected": "Filter on IDs not starting with \"A0\"",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Inner merge with accounts excluded them (35 credits $95,720.53, 101 debits $24,646.13, 14 fees $112.00).",
      "code": null
     }
@@ -2255,7 +2255,7 @@
    "id": "HB-36",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "transactions",
    "column": "txn_datetime",
@@ -2269,7 +2269,7 @@
    "detected": "Maximum 2026-04-29; filter on 2026",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Removed rows dated 2026 or later.",
      "code": null
     }
@@ -2302,7 +2302,7 @@
    "id": "HB-38",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "transactions",
    "column": "merchant_category",
@@ -2316,7 +2316,7 @@
    "detected": "34 distinct, exactly 17 doubled",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Trimmed and capitalised each word; 17 values.",
      "code": null
     }
@@ -2343,7 +2343,7 @@
    "id": "HB-39",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "transactions",
    "column": "amount",
@@ -2357,7 +2357,7 @@
    "detected": "Filter on values starting with \"-\": all Debit",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Absolute value; direction stays in txn_type.",
      "code": null
     }
@@ -2372,7 +2372,7 @@
     ],
     "note": "txn_type already says Debit"
    },
-   "wrong": "Some Debit rows carry a negative amount — the direction is in the sign and in txn_type.",
+   "wrong": "Some Debit rows carry a negative amount; the direction is in the sign and in txn_type.",
    "impact": "Summing debits would partly cancel itself out.",
    "status": "resolved",
    "cites": [
@@ -2391,7 +2391,7 @@
    "id": "HB-41",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "transactions",
    "column": "channel",
@@ -2405,7 +2405,7 @@
    "detected": "7 channels plus blank; 12,231 blanks",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Replaced the blank with \"Unknown\".",
      "code": null
     }
@@ -2433,7 +2433,7 @@
    "id": "HB-32",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "loans.csv",
    "column": "default_date, origination_date",
@@ -2450,7 +2450,7 @@
     "type": "clean",
     "query": "default_date < origination_date"
    },
-   "wrong": "Nothing — a cross-column rule checked and passed.",
+   "wrong": "Nothing. A cross-column rule checked and passed.",
    "impact": "Same check that caught the 40 accounts (#18), run on loans.",
    "status": "clean",
    "cites": [
@@ -2469,7 +2469,7 @@
    "id": "HB-L1",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "customers.csv, accounts.csv",
    "column": "signup_date, open_date",
@@ -2500,10 +2500,10 @@
    },
    "wrong": "New customers almost stop after 31 October 2025; account openings stop on 15 December.",
    "impact": "Active and new customers are understated for November and December 2025. Churn, closures, fees and losses are not affected.",
-   "detected": "A sudden break in a flow that was steady for years — treated as a data question before a business finding.",
+   "detected": "A sudden break in a flow that was steady for years, treated as a data question before a business finding.",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Kept the data. Customer counts are reported to October 2025, and this is stated on the dashboard, in the memo and in the README.",
      "code": null
     }
@@ -2530,7 +2530,7 @@
    "id": "HB-L2",
    "source": "hb",
    "fixed_in": [
-    4
+    2
    ],
    "file": "accounts.csv, transactions",
    "column": "close_date",
@@ -2577,12 +2577,12 @@
      ]
     ]
    },
-   "wrong": "The correction applied in #18 — close date = open date + 30 — doesn’t survive a check against another table: most of these accounts kept transacting after their new close date.",
+   "wrong": "The correction applied in #18 (close date = open date + 30) doesn’t survive a check against another table: most of these accounts kept transacting after their new close date.",
    "impact": "Very small: 0.1% of accounts. It explains why fee-paying accounts exceed open Mass checking accounts by 0 to 10 a month.",
    "detected": "Testing the cleaning assumption against the transactions table.",
    "fixes": [
     {
-     "case": 4,
+     "case": 2,
      "text": "Unresolved and still flagged. Recommended fix: set the close date to the end of the month of the last transaction, or treat the account as open if activity continues to December 2025. Every key result was recalculated without the 40 customers: no conclusion changes.",
      "code": null
     }

@@ -33,7 +33,7 @@ GOOGLE_SITE_VERIFICATION = "2ttHLWMo1YR8NXcPjT3yxVdfPMFLkX1mqTFv_3ep96M"
 
 NAME = "Abdullah Alhaddad"
 FIRST, LAST = "Abdullah", "Alhaddad"
-ROLE = "Data Engineer"
+ROLE = "Data Analyst"
 LOCATION = "Ankara, Türkiye"
 EMAIL = "alhaddad.a.hani@gmail.com"
 PHONE_DISPLAY = "+90 535 231 66 86"
@@ -42,73 +42,70 @@ WHATSAPP = "https://wa.me/905352316686?text=" + "Hello%20Abdullah%2C%20I%20saw%2
 LINKEDIN = "https://www.linkedin.com/in/abdullah-alhaddad-76a101344/"
 GITHUB = "https://github.com/alhaddad-a"
 
-HOME_TITLE = "Abdullah Alhaddad | Data Engineer"
+HOME_TITLE = "Abdullah Alhaddad | Data Analyst"
 HOME_DESC = (
-    "Abdullah Alhaddad, Data Engineer in Ankara. SQL Server data warehouses, Databricks "
-    "lakehouses, PySpark pipelines and Power BI analytics: four projects from raw files to tested models."
+    "Abdullah Alhaddad, Data Analyst in Ankara. Power BI case studies on NHS hospital data and a "
+    "retail bank, plus SQL Server and Databricks projects: five projects from raw data to tested answers."
 )
 
 # ---------------------------------------------------------------------------
 # CONTENT
 # ---------------------------------------------------------------------------
-ABOUT_LEAD = ("My work sits between messy source systems and the people who need answers "
-              "from them.")
+ABOUT_LEAD = "I take a business question from raw data to a clear answer."
 ABOUT = [
-    "I'm a data engineer based in Ankara, Türkiye. I ingest raw files, clean and "
-    "reconcile them, and model the result into tables an analyst can query without "
-    "second-guessing the numbers.",
-    "Most of what I build follows the <strong>Medallion Architecture</strong> — Bronze for "
-    "data exactly as it arrived, Silver for cleaned and conformed records, Gold for "
-    "business-ready star schemas and KPI tables. I've implemented that pattern end to end "
-    "in <strong>Microsoft SQL Server</strong> with T-SQL stored procedures, and on "
-    "<strong>Databricks</strong> with PySpark, Delta Lake and Unity Catalog — including a "
-    "healthcare lakehouse covering five years of admissions and billing data. I also take "
-    "data through to the decision: a Power BI analysis of a retail bank's 2025 results, "
-    "ending in a memo to the CFO.",
-    "I care about the unglamorous parts: data-quality checks that run as code, scripts "
-    "that can be re-run safely, and documentation the next engineer can actually use. "
-    "I'm open to data engineering roles and collaborations.",
+    "I'm a data analyst based in Ankara, Türkiye, with a B.Sc. in Software Engineering "
+    "(High Honors). I clean and check the data, build the model, and explain what it means "
+    "in a report or a short memo that a manager can act on.",
+    "My two main projects are <strong>Power BI</strong> case studies. One tests three competing "
+    "explanations of hospital pressure with two years of NHS England data for 118 acute trusts, "
+    "and shows that 12-hour waits for a bed rose 7.3% while demand rose 2.2%. The other settles "
+    "an argument at a simulated bank: a fee rise added income, but credit losses in one region "
+    "turned the year negative. I also built the data side myself: a <strong>SQL Server</strong> "
+    "data warehouse and <strong>Databricks</strong> pipelines with PySpark and Delta Lake.",
+    "I care about the parts that make numbers trustworthy: every data problem logged with how "
+    "it was found and fixed, checks with a known right answer, and limits stated plainly. "
+    "I'm open to data analyst internships and junior roles.",
 ]
 
 FACTS = [
     ("Based in", LOCATION),
-    ("Focus", "Data warehousing, ETL/ELT, lakehouse pipelines"),
-    ("Core stack", "Python · SQL · PySpark · Databricks"),
-    ("Modeling", "Dimensional / star schema, Medallion"),
+    ("Focus", "Power BI analysis, KPI design, data quality"),
+    ("Core stack", "Power BI · DAX · SQL · Python"),
+    ("Modeling", "Star schema, dimensional modeling"),
     ("Status", "Open to opportunities"),
 ]
 
 # The toolkit is drawn as a matrix: each tool is marked against the case files
 # (1–4, in PROJECTS order) whose write-ups show it in use.
 TOOLKIT = [
-    ("Languages", [("Python", [2, 3]), ("SQL / T-SQL", [1]), ("Spark SQL", [2, 3])]),
-    ("Processing", [("Apache Spark / PySpark", [2, 3]), ("Stored procedures", [1]), ("BULK INSERT", [1]),
-                    ("Databricks notebooks & jobs", [2, 3]), ("Power Query (M)", [4])]),
-    ("Storage & platforms", [("Microsoft SQL Server", [1]), ("SSMS", [1]), ("Databricks", [2, 3]),
-                             ("Delta Lake", [2, 3]), ("Unity Catalog", [2, 3])]),
-    ("Modeling", [("Medallion architecture", [1, 2, 3]), ("Dimensional modeling / star schema", [1, 2, 4]),
-                  ("Surrogate keys", [2]), ("SCD Type 1", [1])]),
-    ("Quality & validation", [("Validation rules", [1, 3]), ("Deduplication", [1, 3, 4]),
-                              ("Referential-integrity checks", [1, 4]), ("Idempotent, re-runnable loads", [1, 2, 3]),
-                              ("Reconciliation checks", [4])]),
-    ("Analytics", [("Power BI", [4]), ("DAX", [4])]),
-    ("Practice", [("Git & GitHub", [1, 2, 3, 4]), ("Data catalog", [1]), ("Naming conventions", [1]),
-                  ("Lineage documentation", [1])]),
+    ("Languages", [("Python", [3, 5]), ("SQL / T-SQL", [4]), ("Spark SQL", [3, 5])]),
+    ("Processing", [("Apache Spark / PySpark", [3, 5]), ("Stored procedures", [4]), ("BULK INSERT", [4]),
+                    ("Databricks notebooks & jobs", [3, 5]), ("Power Query (M)", [1, 2])]),
+    ("Storage & platforms", [("Microsoft SQL Server", [4]), ("SSMS", [4]), ("Databricks", [3, 5]),
+                             ("Delta Lake", [3, 5]), ("Unity Catalog", [3, 5])]),
+    ("Modeling", [("Medallion architecture", [3, 4, 5]), ("Dimensional modeling / star schema", [1, 2, 4, 5]),
+                  ("Surrogate keys", [5]), ("SCD Type 1", [4])]),
+    ("Quality & validation", [("Validation rules", [3, 4]), ("Deduplication", [2, 3, 4]),
+                              ("Referential-integrity checks", [2, 4]), ("Idempotent, re-runnable loads", [3, 4, 5]),
+                              ("Reconciliation checks", [1, 2])]),
+    ("Analytics", [("Power BI", [1, 2]), ("DAX", [1, 2])]),
+    ("Practice", [("Git & GitHub", [1, 2, 3, 4, 5]), ("Data catalog", [4]), ("Naming conventions", [4]),
+                  ("Lineage documentation", [4])]),
 ]
 
 PRINCIPLES = [
-    ("Keep raw data raw",
-     "Bronze stores source data exactly as it arrived. When a cleaning rule turns out to be "
-     "wrong, I can fix it and replay from Bronze instead of going back to the source."),
-    ("Quality checks are tests",
-     "Nulls, duplicates, business keys, domain values and financial totals are validated by "
-     "scripts that live in the repo next to the pipeline — not by eyeballing a table."),
-    ("Re-runnable by design",
-     "Scripts check whether objects exist before creating them, and loads are full refreshes, "
-     "so running a pipeline twice gives the same result as running it once."),
-    ("Documented for the next person",
-     "Each project ships with a data catalog, naming conventions and a source-to-target "
-     "lineage table, so someone new can find where every column comes from."),
+    ("Start from the question",
+     "Before looking at any values, I write down the question, the hypotheses and the result "
+     "that would prove each one wrong. That way the data is allowed to surprise me."),
+    ("Log every data problem",
+     "Each problem is recorded with how it was found, the rows it affects and how it was fixed, "
+     "so anyone can trace a number back to the raw file."),
+    ("Checks have a known answer",
+     "I decide the right result before I run a check, and reconcile key figures against published "
+     "or independently recalculated totals."),
+    ("Say what the data cannot show",
+     "A link across groups is not proof of cause, and gaps in the data are stated on the page, "
+     "next to the finding they affect."),
 ]
 
 CERTIFICATES = [
@@ -130,166 +127,250 @@ CERTIFICATES = [
 
 PROJECTS = [
     {
-        "slug": "sql-data-warehouse",
-        "title": "SQL Server Medallion Data Warehouse",
-        "seo_title": "SQL Server Data Warehouse Project | Abdullah Alhaddad",
+        "slug": "hospital-operations-analytics",
+        "cls": "p5",
+        "title": "Hospital Operations Power BI Analysis",
+        "seo_title": "Hospital Operations Power BI Analysis | Abdullah Alhaddad",
         "summary": (
-            "An end-to-end data warehouse in Microsoft SQL Server that merges CRM and ERP "
-            "exports into a star schema ready for analytics."
+            "A Power BI analysis of NHS England data for 118 acute trusts: 12-hour waits for a bed "
+            "grew more than three times as fast as A&E demand, and discharge slowed."
         ),
         "description": (
-            "A SQL Server data warehouse using the Medallion Architecture: CRM and ERP data "
-            "loaded with T-SQL stored procedures and modeled into a star schema."
+            "Power BI case study on NHS England open data: 118 acute trusts, four sources, a star "
+            "schema with five fact tables, 93 DAX measures and reconciliation checks."
         ),
-        "stack": ["SQL Server", "T-SQL", "Stored procedures", "BULK INSERT", "Star schema"],
-        "repo": "https://github.com/alhaddad-a/mssql-medallion-data-warehouse",
-        "metrics": [("6", "source CSV files"), ("2", "source systems"), ("3", "Gold models")],
-        "diagram": [
-            {"tone": "src", "head": "Sources", "sub": "CSV · CRM + ERP",
-             "items": ["cust_info", "prd_info", "sales_details", "LOC_A101", "CUST_AZ12", "PX_CAT_G1V2"],
-             "count": "6", "unit": "CSV files"},
-            {"tone": "bronze", "head": "Bronze", "sub": "schema bronze",
-             "items": ["crm_cust_info", "crm_prd_info", "crm_sales_details", "erp_loc_a101", "erp_cust_az12", "erp_px_cat_g1v2"],
-             "count": "6", "unit": "raw tables"},
-            {"tone": "silver", "head": "Silver", "sub": "schema silver",
-             "items": ["crm_cust_info", "crm_prd_info", "crm_sales_details", "erp_loc_a101", "erp_cust_az12", "erp_px_cat_g1v2"],
-             "count": "6", "unit": "clean tables"},
-            {"tone": "gold", "head": "Gold", "sub": "schema gold · views",
-             "items": ["dim_customers", "dim_products", "fact_sales"],
-             "count": "3", "unit": "star-schema views"},
+        "stack": ["Power BI", "Power Query (M)", "DAX", "Star schema", "Reconciliation checks"],
+        "langs": ["DAX", "Power Query M"],
+        "repo": "https://github.com/alhaddad-a/hospital-operations-analytics",
+        "docs": [
+            ("Full report (PDF)", "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/04_outputs/hospital-operations-report.pdf"),
+            ("Management memo (PDF)", "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/04_outputs/hospital-operations-management-memo.pdf"),
         ],
-        "facts": [("Platform", "Microsoft SQL Server 2019+"), ("Sources", "CRM + ERP CSV exports (~116K records)"), ("Output", "Star schema: 2 dimensions, 1 fact")],
+        "log_url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md",
+        "log_text": "See the 42 data problems logged for this project on GitHub",
+        "metrics": [("118", "acute trusts"), ("42", "data issues logged"), ("6", "report pages")],
+        "diagram": [],
+        "facts": [("Tool", "Power BI Desktop (Import mode)"), ("Data", "NHS England open data, April 2024 to March 2026"), ("Output", "6-page report and management memo")],
         "sections": [
-            ("problem", "The problem", """
-<p>Sales questions — who buys what, where, and how often — need customers, products and
-transactions in one place. Here they lived in two systems: a <strong>CRM</strong>
-(customer info, product info, sales details) and an <strong>ERP</strong> (customer
-demographics, locations, product categories). The two used different key formats, different
-codes for the same values, and had the usual quality issues: duplicates, stray whitespace,
-dates stored as integers and impossible birth dates.</p>
-<p>The goal was a single warehouse where an analyst can join a clean fact table to clean
-dimensions and trust the result.</p>"""),
-            ("architecture", "Architecture", """
-<p>One <code>DataWarehouse</code> database with three schemas, one per Medallion layer:</p>
+            ("question", "The business question", """
+<p>I took the role of an analyst in a regional NHS operations team. The data is real; the three
+directors are a role-play. The Chief Operating Officer believed A&amp;E was overwhelmed by arrivals.
+The Director of Integrated Discharge believed beds were blocked by patients ready to go home. The
+Director of Planned Care believed emergency pressure took the beds and grew the waiting list.</p>
+<p>I turned each claim into a neutral question and a hypothesis that the data could prove wrong.
+Of ten hypotheses, five were supported, three were not supported, one was partly supported and
+one was rejected.</p>"""),
+            ("findings", "What the data showed", """
+{SHOT:hospital-overview:Overview page: 12-hour waits for a bed rise above demand every winter}
+<ol>
+<li><strong>Waits grew more than three times as fast as demand.</strong> Type 1 attendances went from
+16,575,867 to 16,937,027 (up 2.2%). Waits of 12 hours or more from the decision to admit went from
+532,318 to 570,934 (up 7.3%). They peak every winter; January 2026 was the worst month, at 2,307
+patients a day.</li>
+<li><strong>Beds are full, but that does not separate trusts.</strong> General and acute occupancy was
+92.1% in both years. Across trusts, occupancy and the 12-hour wait rate barely move together
+(correlation 0.07).</li>
+<li><strong>Discharge slowed.</strong> Patients ready to leave but still in hospital rose from 12,346 to
+12,670 a day (up 2.6%). The number becoming ready rose only 0.3%, while discharges of ready patients
+fell 3.4%. Weekend discharges are about 40% lower than weekday ones. Capacity outside the hospital
+(32.9%) and handover delays (30.4%) make up 63% of delays of 14 days or more.</li>
+<li><strong>12-hour waits are concentrated.</strong> The 20 trusts with the most waits hold 44% of them,
+and 14 of the 20 highest-rate trusts are the same in both years.</li>
+<li><strong>Planned care improved, except for patients who need a bed.</strong> The waiting list fell
+from 6,795,695 to 6,331,403 (down 6.8%), and 52-week waits fell from 4.3% to 1.4% of the list. Both
+March 2026 targets were still missed: 64.3% within 18 weeks against 65%, and 1.40% over 52 weeks
+against under 1%. The gap between admitted and other patients widened from 16.7 to 19.6 points,
+and fuller beds do not explain it (correlation 0.02).</li>
+</ol>
+{SHOT:hospital-exit:Exit page: Sunday discharges are less than half of Friday's, and most long delays sit outside the hospital}
+<p><strong>Verdict:</strong> patients are stuck after the decision to admit, and the clearest
+measurable change is slower discharge, not more arrivals.</p>"""),
+            ("cleaning", "Data cleaning in Power Query", """
+<p>The four collections differ in layout, encoding and naming, and some files changed during the
+two years. Every issue is logged with how it was found, the rows affected and the fix. 31 are fixed
+in Power Query and 11 are handled in the model, the measures or the report. Examples:</p>
 <ul>
-<li><strong>Bronze — raw ingestion.</strong> Each source CSV is loaded as-is into its own table
-with <code>BULK INSERT</code>, wrapped in the stored procedure <code>bronze.load_bronze</code>.</li>
-<li><strong>Silver — cleaning and standardization.</strong> <code>silver.load_silver</code>
-deduplicates, trims, casts types, validates values and standardizes codes across both systems.</li>
-<li><strong>Gold — analytical model.</strong> Views expose a star schema:
-<code>gold.dim_customers</code>, <code>gold.dim_products</code> (SCD Type 1 catalog) and
-<code>gold.fact_sales</code>, ready for any BI tool.</li>
+<li>The February 2026 A&amp;E file labels its England total row differently from the other 23 files.
+Filtering on one label would have doubled England's figures for that month.</li>
+<li>14 bed returns show zero beds in every sector. They are missing submissions, not empty
+hospitals, so they are set to blank and flagged.</li>
+<li>Two discharge files use a different text encoding, and some metric names contain invisible
+special spaces. Both would have split one metric into two.</li>
+<li>Some discharge rows are published twice. The copy with a number is kept.</li>
+<li>North Middlesex merged into Royal Free London in January 2025. A reference table maps the old
+code to the new one, so trends do not break.</li>
 </ul>"""),
-            ("lineage", "Transformations & lineage", """
-<p>Every source file is traceable to the Gold object it feeds:</p>
+            ("model", "Data model", """
+<p>A star schema in Import mode. Each fact table keeps the grain it is published at. All 12
+relationships are one-to-many and filter in one direction, from dimension to fact.</p>
 <div class="table-scroll"><table>
-<thead><tr><th>Source file</th><th>Gold object</th><th>Key transformations</th></tr></thead>
+<thead><tr><th scope="col">Table</th><th scope="col" class="num">Rows</th><th scope="col">Role</th></tr></thead>
 <tbody>
-<tr><td><code>cust_info.csv</code></td><td><code>dim_customers</code></td><td>Keep the latest record per customer by create date; trim names; map marital status (S/M → Single/Married) and gender (M/F → Male/Female).</td></tr>
-<tr><td><code>LOC_A101.csv</code></td><td><code>dim_customers</code></td><td>Remove hyphens from keys; normalize country codes (DE → Germany, US → United States).</td></tr>
-<tr><td><code>CUST_AZ12.csv</code></td><td><code>dim_customers</code></td><td>Strip the <code>NAS</code> prefix from IDs; invalidate future birth dates; standardize gender.</td></tr>
-<tr><td><code>prd_info.csv</code></td><td><code>dim_products</code></td><td>Split the compound product key to extract the category ID; map product lines; derive end dates with <code>LEAD()</code>.</td></tr>
-<tr><td><code>PX_CAT_G1V2.csv</code></td><td><code>dim_products</code></td><td>Loaded as it arrives; the quality check finds no unwanted spaces.</td></tr>
-<tr><td><code>sales_details.csv</code></td><td><code>fact_sales</code></td><td>Cast integer dates to <code>DATE</code>; check and repair pricing so that Sales = Quantity × Price.</td></tr>
-</tbody></table></div>"""),
-            ("quality", "Data quality", """
-<p>Quality checks live in the repository as SQL scripts, run after each load:</p>
+<tr><td><code>fact_ae_monthly</code></td><td class="num">4,758</td><td>A&amp;E activity and waits, by provider and month</td></tr>
+<tr><td><code>fact_beds_quarterly</code></td><td class="num">1,478</td><td>Beds available and occupied, by trust and quarter</td></tr>
+<tr><td><code>fact_discharge_daily</code></td><td class="num">86,415</td><td>Patients ready to leave and discharged, by trust and day</td></tr>
+<tr><td><code>fact_discharge_detail</code></td><td class="num">239,857</td><td>Delay reasons and bed days, by trust, date and metric</td></tr>
+<tr><td><code>fact_rtt_quarterly</code></td><td class="num">146,326</td><td>Waiting list and waits, by provider, specialty and quarter end</td></tr>
+<tr><td><code>dim_date</code></td><td class="num">1,096</td><td>Marked date table, financial years 2023-24 to 2025-26</td></tr>
+<tr><td><code>dim_trust</code></td><td class="num">646</td><td>Trusts after mergers, with region and population flags</td></tr>
+<tr><td><code>dim_specialty</code></td><td class="num">23</td><td>Treatment functions</td></tr>
+<tr><td><code>dim_rtt_part</code></td><td class="num">5</td><td>Waiting list count types</td></tr>
+</tbody></table></div>
 <ul>
-<li><code>tests/quality_checks_silver.sql</code> — formatting, trimming and date-normalization rules.</li>
-<li><code>tests/quality_checks_gold.sql</code> — key uniqueness, foreign-key mappings between the fact and dimensions, and overall model integrity.</li>
-</ul>
-<p>Scripts are idempotent (they check <code>OBJECT_ID</code> before creating objects), and the
-repo includes a <code>data_catalog.md</code> and <code>naming_conventions.md</code> so the model is
-documented, not just built.</p>"""),
-            ("run", "Running it", """
-<p>After creating the database, schemas and tables, the whole pipeline is two calls:</p>
-<pre><code>-- Load raw CSVs into Bronze
-EXEC bronze.load_bronze;
-
--- Clean, standardize and load Silver
-EXEC silver.load_silver;</code></pre>
-<p>The Gold layer is made of views, so it is always current with Silver.</p>"""),
+<li><strong>Each fact keeps its own grain.</strong> Rolling daily discharge data up to quarters would
+have lost the weekday pattern behind the discharge finding.</li>
+<li><strong>The trust table is a DAX calculated table.</strong> Building it in Power Query would
+re-read about 750 MB of waiting list files on every refresh.</li>
+</ul>"""),
+            ("validation", "DAX measures and validation", """
+<p>All 93 measures sit in one table. Trusts and regions are compared by rate (per 1,000
+admissions) or share, so large trusts do not dominate the rankings. Trend charts use only trusts
+that reported in every period (114 or 117), so a missing return cannot look like a real change.
+Page and chart titles are measures, so a title that quotes a number stays true when a region is
+selected.</p>
+<p>Key figures were checked a second way, against published national totals or a different path
+through the model. The Data Checks page shows three model checks with results set in advance
+(0, 0 and 19). A final test log records 20 data and report checks, all passed.</p>
+{SHOT:hospital-planned-care:Planned Care page: the waiting list fell 6.8%, but patients needing admission wait longer}"""),
+            ("recommendations", "Recommendations and limits", """
+<ol>
+<li><strong>Discharge seven days a week</strong>, planned jointly with community and social care.
+Scenario: if weekend discharges reached 80% of the weekday level, about 4,000 more ready patients
+would leave each weekend.</li>
+<li><strong>Focus 12-hour wait support on the 20 trusts with the most waits</strong>, starting each
+with a local review of patient flow. Scenario: halving waits in these trusts would cut national
+12-hour waits by about 22%.</li>
+<li><strong>Set a separate 18-week target for admitted planned care</strong>, starting with oral
+surgery, plastic surgery and trauma and orthopaedics.</li>
+</ol>
+<p>The data is totalled by trust and period, so links across trusts are associations, not proof of
+cause. Bed data is a quarterly average of midnight counts and cannot show the hours when A&amp;E
+waits for a bed. Discharge data covers adults only. The scenarios are simple arithmetic on observed
+numbers, not forecasts.</p>"""),
         ],
     },
     {
-        "slug": "databricks-medallion-pipeline",
-        "title": "Databricks Medallion Pipeline",
-        "seo_title": "Databricks Medallion Pipeline (PySpark) | Abdullah Alhaddad",
+        "slug": "harborview-bank-analysis",
+        "cls": "p4",
+        "title": "Harborview Bank Power BI Analysis",
+        "seo_title": "Harborview Bank Power BI Analysis | Abdullah Alhaddad",
         "summary": (
-            "The CRM + ERP integration rebuilt as a lakehouse on Databricks — PySpark "
-            "transforms, Delta Lake tables and Unity Catalog governance."
+            "A Power BI analysis that settles a CFO-vs-Retail argument: fee income hit a "
+            "record, but East-region credit losses turned the bank's 2025 result negative."
         ),
         "description": (
-            "A Bronze → Silver → Gold pipeline on Databricks with PySpark, Delta Lake and "
-            "Unity Catalog, modeling CRM and ERP data into a star schema."
+            "Power BI case study: 2.3M bank transactions cleaned in Power Query, modeled as a "
+            "star schema and checked with DAX to explain a negative 2025 result."
         ),
-        "stack": ["Databricks", "PySpark", "Delta Lake", "Unity Catalog", "Spark SQL"],
-        "repo": "https://github.com/alhaddad-a/databricks-medallion-pipeline",
-        "metrics": [("6", "Bronze Delta tables"), ("4", "orchestrated stages"), ("3", "Gold tables")],
-        "diagram": [
-            {"tone": "src", "head": "Volume", "sub": "source_systems",
-             "items": ["source_crm/*.csv", "source_erp/*.csv"], "count": "6", "unit": "CSV files"},
-            {"tone": "bronze", "head": "Bronze", "sub": "datalakehouse.bronze",
-             "items": ["crm_cust_info", "crm_prd_info", "crm_sales_details", "erp_cust_az12", "erp_loc_a101", "erp_px_cat_g1v2"],
-             "count": "6", "unit": "Delta tables"},
-            {"tone": "silver", "head": "Silver", "sub": "datalakehouse.silver",
-             "items": ["crm_customers", "crm_products", "crm_sales", "erp_customers", "erp_cust_location", "erp_product_category"],
-             "count": "6", "unit": "conformed tables"},
-            {"tone": "gold", "head": "Gold", "sub": "datalakehouse.gold",
-             "items": ["dim_customers", "dim_products", "fact_sales"], "count": "3", "unit": "star schema"},
+        "stack": ["Power BI", "Power Query (M)", "DAX", "Star schema", "Reconciliation checks"],
+        "langs": ["DAX", "Power Query M"],
+        "repo": "https://github.com/alhaddad-a/harborview-bank-powerbi-analysis",
+        "docs": [
+            ("Full report (PDF)", "https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/04_outputs/Dashboard.pdf"),
+            ("CFO memo (PDF)", "https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/04_outputs/CFO_Memo.pdf"),
         ],
-        "facts": [("Platform", "Databricks + Unity Catalog"), ("Storage", "Delta Lake (managed tables)"), ("Orchestration", "Notebooks via dbutils / Jobs")],
+        "metrics": [("2.3M", "transactions analysed"), ("19", "data issues fixed"), ("6", "report pages")],
+        "diagram": [
+            {"tone": "src", "head": "Raw data", "sub": "9 CSV files · 2023–2025",
+             "items": ["transactions (2.3M)", "accounts", "customers", "loans", "products", "branches", "3 lookup tables"],
+             "count": "9", "unit": "CSV files"},
+            {"tone": "silver", "head": "Clean", "sub": "Power Query (M)",
+             "items": ["19 issues fixed", "duplicates removed", "mixed dates parsed", "rates % to decimals", "placeholder scores", "orphan keys dropped"],
+             "count": "19", "unit": "fixes"},
+            {"tone": "gold", "head": "Model", "sub": "star schema · Import",
+             "items": ["Transactions (fact)", "Loans (fact)", "Customers", "Accounts", "Products", "Branches", "Date (marked)"],
+             "count": "7", "unit": "tables"},
+            {"tone": "use", "head": "DAX", "sub": "measures + checks",
+             "items": ["churn & reactivation", "12-mo default rate", "price-change effect", "reconciliation"],
+             "count": "", "unit": ""},
+            {"tone": "use", "head": "Report", "sub": "6 pages + CFO memo",
+             "items": ["Overview", "Fee Income", "Credit Risk", "Customers", "Price Change", "Data Checks"],
+             "count": "6", "unit": "pages"},
+        ],
+        "facts": [("Tool", "Power BI Desktop (Import mode)"), ("Data", "Simulated retail bank, 2023–2025"), ("Output", "6-page report + CFO memo")],
         "sections": [
-            ("why", "Why rebuild it", """
-<p>The <a href="/projects/sql-data-warehouse/">SQL Server warehouse</a> proved the data model.
-This project moves the same CRM and ERP integration onto a <strong>lakehouse</strong>: files in
-cloud storage, transformations in PySpark, tables in Delta Lake and access governed by Unity
-Catalog — the setup most teams now run at scale.</p>"""),
-            ("architecture", "Architecture", """
-<p>Everything lives in a Unity Catalog called <code>datalakehouse</code>, with one schema per layer
-and a volume for the raw files:</p>
+            ("question", "The business question", """
+<p>Leadership disagreed about 2025. The <strong>Head of Retail</strong> called it the best year
+for fee income, thanks to the July 2024 rise in the monthly checking fee from $5 to $12. The
+<strong>CFO</strong> said overall results got worse, with customers leaving and credit losses rising.</p>
+<p>The analysis tests both claims and recommends whether to keep the fee, and what to do about
+customers and credit risk in 2026. Before looking at any values, each claim was turned into
+neutral questions (an issue tree), with 14 KPIs and written hypotheses.</p>"""),
+            ("findings", "What the data showed", """
+{SHOT:harborview-overview:Overview page: fee income, credit losses and measurable result by year, 2023–2025}
+<ol>
+<li><strong>Fee income rose 2.6 times</strong>, from $0.45M (2023) to $1.16M (2025), because of the price,
+not more customers: accounts paying the fee fell from 8,803 to 7,994.</li>
+<li><strong>The price rise very likely cost customers.</strong> Mass checking closures went from 0.39%
+to 3.05% a month in the first nine months at $12, while fee-free customers stayed flat. The jump
+started the week of the change, hit only checking, and appeared in every region: about 2,640
+extra closures by December 2025.</li>
+<li><strong>The fee is still a net gain, but a shrinking one:</strong> about +$743K after an estimated
+$0.29M of lost revenue, with the monthly gain falling from $59K to $32K.</li>
+<li><strong>The measurable result fell from +$2.56M to −$0.41M</strong> because gross credit losses rose
+ninefold, from $0.52M to $4.65M, not because of the fee.</li>
+<li><strong>Three quarters of 2025 credit losses came from the East region.</strong> East branches
+roughly tripled lending from early 2024, about half of it to borrowers scoring under 650; their
+2024 loans defaulted 10.5% of the time within a year, against 2.1% elsewhere.</li>
+</ol>
+{SHOT:harborview-credit-risk:Credit Risk page: where the 2025 credit losses came from}
+<p><strong>Verdict:</strong> both leaders were partly right. Fee income did reach a record, but credit
+losses in East turned the result negative.</p>"""),
+            ("cleaning", "Data cleaning in Power Query", """
+<p>Every column was profiled on the full data set, and 19 problems across four tables were fixed
+and logged, each with how it was found and how many rows it affected. For example:</p>
 <ul>
-<li><code>init_lakehouse</code> creates the <code>bronze</code>, <code>silver</code> and
-<code>gold</code> schemas and the <code>datalakehouse.bronze.source_systems</code> volume.</li>
-<li><strong>Bronze</strong> reads each CSV with headers and schema inference and overwrites a managed Delta table.</li>
-<li><strong>Silver</strong> is driven by <code>silver_orchestration</code>, which runs six child notebooks with <code>dbutils.notebook.run</code>.</li>
-<li><strong>Gold</strong> is driven by <code>gold_orchestration</code>, which builds the dimensions first and the fact table last, in dependency order.</li>
+<li>120 duplicate customers, 20 duplicate loans and 9,279 duplicate transactions.</li>
+<li>Two date formats in one column: a plain type change would have silently swapped day and month on 549 rows.</li>
+<li>Interest rates stored as percentages instead of decimals, and placeholder credit scores of 0 and 999.</li>
+<li>Transactions dated after the extract date, and 150 transactions on accounts that don't exist.</li>
 </ul>"""),
-            ("silver", "Silver transformations", """
+            ("model", "Data model", """
+<p>A star schema in Import mode, with auto date/time and automatic relationship detection turned
+off. Every relationship is defined by hand, one-to-many and single-direction.</p>
 <div class="table-scroll"><table>
-<thead><tr><th>Silver table</th><th>From Bronze</th><th>Key transformations</th></tr></thead>
+<thead><tr><th>Table</th><th>Rows</th><th>Role</th></tr></thead>
 <tbody>
-<tr><td><code>crm_customers</code></td><td><code>crm_cust_info</code></td><td>Trim strings; normalize marital status and gender; drop null IDs; rename columns.</td></tr>
-<tr><td><code>crm_products</code></td><td><code>crm_prd_info</code></td><td>Parse the product key; default null cost; normalize product line; cast the start date.</td></tr>
-<tr><td><code>crm_sales</code></td><td><code>crm_sales_details</code></td><td>Parse <code>yyyyMMdd</code> dates; derive price from sales ÷ quantity when invalid.</td></tr>
-<tr><td><code>erp_customers</code></td><td><code>erp_cust_az12</code></td><td>Strip the <code>NAS</code> prefix; validate birth dates; normalize gender.</td></tr>
-<tr><td><code>erp_customer_location</code></td><td><code>erp_loc_a101</code></td><td>Clean customer IDs; map country codes (DE, US, …).</td></tr>
-<tr><td><code>erp_product_category</code></td><td><code>erp_px_cat_g1v2</code></td><td>Convert the maintenance flag to boolean.</td></tr>
-</tbody></table></div>"""),
-            ("gold", "Gold model", """
+<tr><td>Transactions</td><td>2,319,645</td><td>Fact: payments, fees and transfers</td></tr>
+<tr><td>Loans</td><td>5,300</td><td>Fact: amount, rate, balance, status</td></tr>
+<tr><td>Accounts</td><td>36,605</td><td>Dimension between Customers and Transactions</td></tr>
+<tr><td>Customers</td><td>20,000</td><td>Dimension: segment, region, income band</td></tr>
+<tr><td>Branches</td><td>25</td><td>Dimension: branch, city, region</td></tr>
+<tr><td>Products</td><td>6</td><td>Dimension: checking, savings, card, three loan types</td></tr>
+<tr><td>Date</td><td>2,557</td><td>Marked date table, 2019–2025</td></tr>
+</tbody></table></div>
+<p>Two design decisions worth calling out:</p>
 <ul>
-<li><code>dim_customers</code> — CRM customers enriched with ERP demographics and location, with a
-<code>ROW_NUMBER</code> surrogate key. Gender comes from the CRM, falling back to the ERP when missing.</li>
-<li><code>dim_products</code> — CRM products joined to ERP categories, with a surrogate <code>product_key</code>.</li>
-<li><code>fact_sales</code> — sales lines joined to both dimensions, carrying order, ship and due dates plus sales amount, quantity and price.</li>
-</ul>
-<p>A typical question it answers — revenue by country and product line:</p>
-<pre><code>SELECT c.country,
-       p.product_line,
-       SUM(f.sales_amount) AS total_sales
-FROM   datalakehouse.gold.fact_sales    f
-JOIN   datalakehouse.gold.dim_customers c ON f.customer_key = c.customer_key
-JOIN   datalakehouse.gold.dim_products  p ON f.product_key  = p.product_key
-GROUP  BY c.country, p.product_line
-ORDER  BY total_sales DESC;</code></pre>"""),
-            ("ops", "Running as a job", """
-<p>The four notebooks map directly onto a Databricks Job with four dependent tasks:
-<strong>init</strong> (once) → <strong>ingest</strong> (Bronze) → <strong>transform</strong>
-(Silver) → <strong>model</strong> (Gold). Each layer only starts when the previous one succeeds.</p>"""),
+<li><strong>Two dates on Loans, one active.</strong> The issue date drives volume and default rate by vintage;
+the default date is an inactive relationship switched on with <code>USERELATIONSHIP</code> inside the loss measures.</li>
+<li><strong>No Branches to Customers relationship.</strong> It would create two filter paths to Loans
+(issuing branch vs. home branch), so customer geography uses Customers[Region] instead.</li>
+</ul>"""),
+            ("validation", "DAX measures & validation", """
+<p>Measures are grouped into folders with descriptions, and include month-end customer snapshots,
+churn and reactivation flows, a 12-month default rate by loan vintage, and a control-group
+estimate of the closures caused by the price change.</p>
+{SHOT:harborview-price-change:Price Change page: did the $12 fee pay off after lost customers?}
+<p>Every KPI was reconciled against totals calculated outside Power BI, and against identities that
+must hold every month: <em>fee income = paying accounts * average fee</em>, and <em>customers at end =
+start + new + returning − leavers</em>. All checks return zero and are shown on a dedicated
+Data Checks page in the report.</p>"""),
+            ("recommendations", "Recommendations & limits", """
+<ol>
+<li><strong>Tighten credit approval in East now:</strong> bring the share of sub-650 loans back to the
+12–16% seen elsewhere and review late East loans one by one.</li>
+<li><strong>Keep the $12 fee, but protect the Mass base:</strong> record why customers leave and test a
+fee waiver for active customers on a random group first.</li>
+<li><strong>Investigate the July 2025 chargebacks</strong> ($373K, not confirmed as fraud) and fix the data gaps.</li>
+</ol>
+<p>The report never calls the result “profit”: the data has no operating costs, deposit interest or
+loan-loss provisions, and losses are gross because there is no recovery data. Harborview is a
+fictional bank on a simulated dataset; no real customer information is used.</p>"""),
         ],
     },
     {
         "slug": "healthcare-lakehouse",
+        "cls": "p3",
         "title": "Healthcare Lakehouse on Databricks",
         "seo_title": "Healthcare Lakehouse on Databricks | Abdullah Alhaddad",
         "summary": (
@@ -322,8 +403,8 @@ ORDER  BY total_sales DESC;</code></pre>"""),
         "facts": [("Platform", "Databricks · catalog health"), ("Sources", "EHR, billing, master data (~1.1M records)"), ("Output", "5 KPI tables for Power BI")],
         "sections": [
             ("problem", "The problem", """
-<p>Hospitals produce clinical and financial data in separate places — admissions in the EHR,
-charges in billing, reference data for hospitals and procedures elsewhere — and usually as
+<p>Hospitals produce clinical and financial data in separate places: admissions in the EHR,
+charges in billing, reference data for hospitals and procedures elsewhere. They usually arrive as
 yearly extracts. Answering a simple question like <em>“which specialty brings in the most
 revenue?”</em> means stitching all of it together and trusting the joins.</p>
 <p>This project builds a lakehouse that does that stitching once, validates it, and publishes
@@ -372,132 +453,176 @@ hospitals and procedures, and billing links back to admissions.</p>"""),
         ],
     },
     {
-        "slug": "harborview-bank-analysis",
-        "title": "Harborview Bank Power BI Analysis",
-        "seo_title": "Harborview Bank Power BI Analysis | Abdullah Alhaddad",
+        "slug": "sql-data-warehouse",
+        "cls": "p1",
+        "title": "SQL Server Medallion Data Warehouse",
+        "seo_title": "SQL Server Data Warehouse Project | Abdullah Alhaddad",
         "summary": (
-            "A Power BI analysis that settles a CFO-vs-Retail argument: fee income hit a "
-            "record, but East-region credit losses turned the bank's 2025 result negative."
+            "An end-to-end data warehouse in Microsoft SQL Server that merges CRM and ERP "
+            "exports into a star schema ready for analytics."
         ),
         "description": (
-            "Power BI case study: 2.3M bank transactions cleaned in Power Query, modeled as a "
-            "star schema and checked with DAX to explain a negative 2025 result."
+            "A SQL Server data warehouse using the Medallion Architecture: CRM and ERP data "
+            "loaded with T-SQL stored procedures and modeled into a star schema."
         ),
-        "stack": ["Power BI", "Power Query (M)", "DAX", "Star schema", "Reconciliation checks"],
-        "langs": ["DAX", "Power Query M"],
-        "repo": "https://github.com/alhaddad-a/harborview-bank-powerbi-analysis",
-        "docs": [
-            ("Full report (PDF)", "https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/04_outputs/Dashboard.pdf"),
-            ("CFO memo (PDF)", "https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/04_outputs/CFO_Memo.pdf"),
-        ],
-        "metrics": [("2.3M", "transactions analysed"), ("19", "data issues fixed"), ("6", "report pages")],
+        "stack": ["SQL Server", "T-SQL", "Stored procedures", "BULK INSERT", "Star schema"],
+        "repo": "https://github.com/alhaddad-a/mssql-medallion-data-warehouse",
+        "metrics": [("6", "source CSV files"), ("2", "source systems"), ("3", "Gold models")],
         "diagram": [
-            {"tone": "src", "head": "Raw data", "sub": "9 CSV files · 2023–2025",
-             "items": ["transactions (2.3M)", "accounts", "customers", "loans", "products", "branches", "3 lookup tables"],
-             "count": "9", "unit": "CSV files"},
-            {"tone": "silver", "head": "Clean", "sub": "Power Query (M)",
-             "items": ["19 issues fixed", "duplicates removed", "mixed dates parsed", "rates % → decimals", "placeholder scores", "orphan keys dropped"],
-             "count": "19", "unit": "fixes"},
-            {"tone": "gold", "head": "Model", "sub": "star schema · Import",
-             "items": ["Transactions (fact)", "Loans (fact)", "Customers", "Accounts", "Products", "Branches", "Date (marked)"],
-             "count": "7", "unit": "tables"},
-            {"tone": "use", "head": "DAX", "sub": "measures + checks",
-             "items": ["churn & reactivation", "12-mo default rate", "price-change effect", "reconciliation"],
-             "count": "", "unit": ""},
-            {"tone": "use", "head": "Report", "sub": "6 pages + CFO memo",
-             "items": ["Overview", "Fee Income", "Credit Risk", "Customers", "Price Change", "Data Checks"],
-             "count": "6", "unit": "pages"},
+            {"tone": "src", "head": "Sources", "sub": "CSV · CRM + ERP",
+             "items": ["cust_info", "prd_info", "sales_details", "LOC_A101", "CUST_AZ12", "PX_CAT_G1V2"],
+             "count": "6", "unit": "CSV files"},
+            {"tone": "bronze", "head": "Bronze", "sub": "schema bronze",
+             "items": ["crm_cust_info", "crm_prd_info", "crm_sales_details", "erp_loc_a101", "erp_cust_az12", "erp_px_cat_g1v2"],
+             "count": "6", "unit": "raw tables"},
+            {"tone": "silver", "head": "Silver", "sub": "schema silver",
+             "items": ["crm_cust_info", "crm_prd_info", "crm_sales_details", "erp_loc_a101", "erp_cust_az12", "erp_px_cat_g1v2"],
+             "count": "6", "unit": "clean tables"},
+            {"tone": "gold", "head": "Gold", "sub": "schema gold · views",
+             "items": ["dim_customers", "dim_products", "fact_sales"],
+             "count": "3", "unit": "star-schema views"},
         ],
-        "facts": [("Tool", "Power BI Desktop (Import mode)"), ("Data", "Simulated retail bank, 2023–2025"), ("Output", "6-page report + CFO memo")],
+        "facts": [("Platform", "Microsoft SQL Server 2019+"), ("Sources", "CRM + ERP CSV exports (~116K records)"), ("Output", "Star schema: 2 dimensions, 1 fact")],
         "sections": [
-            ("question", "The business question", """
-<p>Leadership disagreed about 2025. The <strong>Head of Retail</strong> called it the best year
-for fee income, thanks to the July 2024 rise in the monthly checking fee from $5 to $12. The
-<strong>CFO</strong> said overall results got worse, with customers leaving and credit losses rising.</p>
-<p>The analysis tests both claims and recommends whether to keep the fee, and what to do about
-customers and credit risk in 2026. Before looking at any values, each claim was turned into
-neutral questions (an issue tree), with 14 KPIs and written hypotheses.</p>"""),
-            ("findings", "What the data showed", """
-{SHOT:overview:Overview page: fee income, credit losses and measurable result by year, 2023–2025}
-<ol>
-<li><strong>Fee income rose 2.6×</strong>, from $0.45M (2023) to $1.16M (2025), because of the price,
-not more customers: accounts paying the fee fell from 8,803 to 7,994.</li>
-<li><strong>The price rise very likely cost customers.</strong> Mass checking closures went from 0.39%
-to 3.05% a month in the first nine months at $12, while fee-free customers stayed flat. The jump
-started the week of the change, hit only checking, and appeared in every region: about 2,640
-extra closures by December 2025.</li>
-<li><strong>The fee is still a net gain, but a shrinking one:</strong> about +$743K after an estimated
-$0.29M of lost revenue, with the monthly gain falling from $59K to $32K.</li>
-<li><strong>The measurable result fell from +$2.56M to −$0.41M</strong> because gross credit losses rose
-ninefold, from $0.52M to $4.65M, not because of the fee.</li>
-<li><strong>Three quarters of 2025 credit losses came from the East region.</strong> East branches
-roughly tripled lending from early 2024, about half of it to borrowers scoring under 650; their
-2024 loans defaulted 10.5% of the time within a year, against 2.1% elsewhere.</li>
-</ol>
-{SHOT:credit-risk:Credit Risk page: where the 2025 credit losses came from}
-<p><strong>Verdict:</strong> both leaders were partly right. Fee income did reach a record, but credit
-losses in East turned the result negative.</p>"""),
-            ("cleaning", "Data cleaning in Power Query", """
-<p>Every column was profiled on the full data set, and 19 problems across four tables were fixed
-and logged, each with how it was found and how many rows it affected. For example:</p>
+            ("problem", "The problem", """
+<p>Sales questions (who buys what, where, and how often) need customers, products and
+transactions in one place. Here they lived in two systems: a <strong>CRM</strong>
+(customer info, product info, sales details) and an <strong>ERP</strong> (customer
+demographics, locations, product categories). The two used different key formats, different
+codes for the same values, and had the usual quality issues: duplicates, stray whitespace,
+dates stored as integers and impossible birth dates.</p>
+<p>The goal was a single warehouse where an analyst can join a clean fact table to clean
+dimensions and trust the result.</p>"""),
+            ("architecture", "Architecture", """
+<p>One <code>DataWarehouse</code> database with three schemas, one per Medallion layer:</p>
 <ul>
-<li>120 duplicate customers, 20 duplicate loans and 9,279 duplicate transactions.</li>
-<li>Two date formats in one column: a plain type change would have silently swapped day and month on 549 rows.</li>
-<li>Interest rates stored as percentages instead of decimals, and placeholder credit scores of 0 and 999.</li>
-<li>Transactions dated after the extract date, and 150 transactions on accounts that don't exist.</li>
+<li><strong>Bronze: raw ingestion.</strong> Each source CSV is loaded as-is into its own table
+with <code>BULK INSERT</code>, wrapped in the stored procedure <code>bronze.load_bronze</code>.</li>
+<li><strong>Silver: cleaning and standardization.</strong> <code>silver.load_silver</code>
+deduplicates, trims, casts types, validates values and standardizes codes across both systems.</li>
+<li><strong>Gold: analytical model.</strong> Views expose a star schema:
+<code>gold.dim_customers</code>, <code>gold.dim_products</code> (SCD Type 1 catalog) and
+<code>gold.fact_sales</code>, ready for any BI tool.</li>
 </ul>"""),
-            ("model", "Data model", """
-<p>A star schema in Import mode, with auto date/time and automatic relationship detection turned
-off. Every relationship is defined by hand, one-to-many and single-direction.</p>
+            ("lineage", "Transformations & lineage", """
+<p>Every source file is traceable to the Gold object it feeds:</p>
 <div class="table-scroll"><table>
-<thead><tr><th>Table</th><th>Rows</th><th>Role</th></tr></thead>
+<thead><tr><th>Source file</th><th>Gold object</th><th>Key transformations</th></tr></thead>
 <tbody>
-<tr><td>Transactions</td><td>2,319,645</td><td>Fact: payments, fees and transfers</td></tr>
-<tr><td>Loans</td><td>5,300</td><td>Fact: amount, rate, balance, status</td></tr>
-<tr><td>Accounts</td><td>36,605</td><td>Dimension between Customers and Transactions</td></tr>
-<tr><td>Customers</td><td>20,000</td><td>Dimension: segment, region, income band</td></tr>
-<tr><td>Branches</td><td>25</td><td>Dimension: branch, city, region</td></tr>
-<tr><td>Products</td><td>6</td><td>Dimension: checking, savings, card, three loan types</td></tr>
-<tr><td>Date</td><td>2,557</td><td>Marked date table, 2019–2025</td></tr>
-</tbody></table></div>
-<p>Two design decisions worth calling out:</p>
+<tr><td><code>cust_info.csv</code></td><td><code>dim_customers</code></td><td>Keep the latest record per customer by create date; trim names; map marital status (S/M to Single/Married) and gender (M/F → Male/Female).</td></tr>
+<tr><td><code>LOC_A101.csv</code></td><td><code>dim_customers</code></td><td>Remove hyphens from keys; normalize country codes (DE to Germany, US to United States).</td></tr>
+<tr><td><code>CUST_AZ12.csv</code></td><td><code>dim_customers</code></td><td>Strip the <code>NAS</code> prefix from IDs; invalidate future birth dates; standardize gender.</td></tr>
+<tr><td><code>prd_info.csv</code></td><td><code>dim_products</code></td><td>Split the compound product key to extract the category ID; map product lines; derive end dates with <code>LEAD()</code>.</td></tr>
+<tr><td><code>PX_CAT_G1V2.csv</code></td><td><code>dim_products</code></td><td>Loaded as it arrives; the quality check finds no unwanted spaces.</td></tr>
+<tr><td><code>sales_details.csv</code></td><td><code>fact_sales</code></td><td>Cast integer dates to <code>DATE</code>; check and repair pricing so that Sales = Quantity * Price.</td></tr>
+</tbody></table></div>"""),
+            ("quality", "Data quality", """
+<p>Quality checks live in the repository as SQL scripts, run after each load:</p>
 <ul>
-<li><strong>Two dates on Loans, one active.</strong> The issue date drives volume and default rate by vintage;
-the default date is an inactive relationship switched on with <code>USERELATIONSHIP</code> inside the loss measures.</li>
-<li><strong>No Branches → Customers relationship.</strong> It would create two filter paths to Loans
-(issuing branch vs. home branch), so customer geography uses Customers[Region] instead.</li>
+<li><code>tests/quality_checks_silver.sql</code>: formatting, trimming and date-normalization rules.</li>
+<li><code>tests/quality_checks_gold.sql</code>: key uniqueness, foreign-key mappings between the fact and dimensions, and overall model integrity.</li>
+</ul>
+<p>Scripts are idempotent (they check <code>OBJECT_ID</code> before creating objects), and the
+repo includes a <code>data_catalog.md</code> and <code>naming_conventions.md</code> so the model is
+documented, not just built.</p>"""),
+            ("run", "Running it", """
+<p>After creating the database, schemas and tables, the whole pipeline is two calls:</p>
+<pre><code>-- Load raw CSVs into Bronze
+EXEC bronze.load_bronze;
+
+-- Clean, standardize and load Silver
+EXEC silver.load_silver;</code></pre>
+<p>The Gold layer is made of views, so it is always current with Silver.</p>"""),
+        ],
+    },
+    {
+        "slug": "databricks-medallion-pipeline",
+        "cls": "p2",
+        "title": "Databricks Medallion Pipeline",
+        "seo_title": "Databricks Medallion Pipeline (PySpark) | Abdullah Alhaddad",
+        "summary": (
+            "The CRM + ERP integration rebuilt as a lakehouse on Databricks, with PySpark "
+            "transforms, Delta Lake tables and Unity Catalog governance."
+        ),
+        "description": (
+            "A Bronze, Silver and Gold pipeline on Databricks with PySpark, Delta Lake and "
+            "Unity Catalog, modeling CRM and ERP data into a star schema."
+        ),
+        "stack": ["Databricks", "PySpark", "Delta Lake", "Unity Catalog", "Spark SQL"],
+        "repo": "https://github.com/alhaddad-a/databricks-medallion-pipeline",
+        "metrics": [("6", "Bronze Delta tables"), ("4", "orchestrated stages"), ("3", "Gold tables")],
+        "diagram": [
+            {"tone": "src", "head": "Volume", "sub": "source_systems",
+             "items": ["source_crm/*.csv", "source_erp/*.csv"], "count": "6", "unit": "CSV files"},
+            {"tone": "bronze", "head": "Bronze", "sub": "datalakehouse.bronze",
+             "items": ["crm_cust_info", "crm_prd_info", "crm_sales_details", "erp_cust_az12", "erp_loc_a101", "erp_px_cat_g1v2"],
+             "count": "6", "unit": "Delta tables"},
+            {"tone": "silver", "head": "Silver", "sub": "datalakehouse.silver",
+             "items": ["crm_customers", "crm_products", "crm_sales", "erp_customers", "erp_cust_location", "erp_product_category"],
+             "count": "6", "unit": "conformed tables"},
+            {"tone": "gold", "head": "Gold", "sub": "datalakehouse.gold",
+             "items": ["dim_customers", "dim_products", "fact_sales"], "count": "3", "unit": "star schema"},
+        ],
+        "facts": [("Platform", "Databricks + Unity Catalog"), ("Storage", "Delta Lake (managed tables)"), ("Orchestration", "Notebooks via dbutils / Jobs")],
+        "sections": [
+            ("why", "Why rebuild it", """
+<p>The <a href="/projects/sql-data-warehouse/">SQL Server warehouse</a> proved the data model.
+This project moves the same CRM and ERP integration onto a <strong>lakehouse</strong>: files in
+cloud storage, transformations in PySpark, tables in Delta Lake and access governed by Unity
+Catalog, the setup most teams now run at scale.</p>"""),
+            ("architecture", "Architecture", """
+<p>Everything lives in a Unity Catalog called <code>datalakehouse</code>, with one schema per layer
+and a volume for the raw files:</p>
+<ul>
+<li><code>init_lakehouse</code> creates the <code>bronze</code>, <code>silver</code> and
+<code>gold</code> schemas and the <code>datalakehouse.bronze.source_systems</code> volume.</li>
+<li><strong>Bronze</strong> reads each CSV with headers and schema inference and overwrites a managed Delta table.</li>
+<li><strong>Silver</strong> is driven by <code>silver_orchestration</code>, which runs six child notebooks with <code>dbutils.notebook.run</code>.</li>
+<li><strong>Gold</strong> is driven by <code>gold_orchestration</code>, which builds the dimensions first and the fact table last, in dependency order.</li>
 </ul>"""),
-            ("validation", "DAX measures & validation", """
-<p>Measures are grouped into folders with descriptions, and include month-end customer snapshots,
-churn and reactivation flows, a 12-month default rate by loan vintage, and a control-group
-estimate of the closures caused by the price change.</p>
-{SHOT:price-change:Price Change page: did the $12 fee pay off after lost customers?}
-<p>Every KPI was reconciled against totals calculated outside Power BI, and against identities that
-must hold every month: <em>fee income = paying accounts × average fee</em>, and <em>customers at end =
-start + new + returning − leavers</em>. All checks return zero and are shown on a dedicated
-Data Checks page in the report.</p>"""),
-            ("recommendations", "Recommendations & limits", """
-<ol>
-<li><strong>Tighten credit approval in East now:</strong> bring the share of sub-650 loans back to the
-12–16% seen elsewhere and review late East loans one by one.</li>
-<li><strong>Keep the $12 fee, but protect the Mass base:</strong> record why customers leave and test a
-fee waiver for active customers on a random group first.</li>
-<li><strong>Investigate the July 2025 chargebacks</strong> ($373K, not confirmed as fraud) and fix the data gaps.</li>
-</ol>
-<p>The report never calls the result “profit”: the data has no operating costs, deposit interest or
-loan-loss provisions, and losses are gross because there is no recovery data. Harborview is a
-fictional bank on a simulated dataset; no real customer information is used.</p>"""),
+            ("silver", "Silver transformations", """
+<div class="table-scroll"><table>
+<thead><tr><th>Silver table</th><th>From Bronze</th><th>Key transformations</th></tr></thead>
+<tbody>
+<tr><td><code>crm_customers</code></td><td><code>crm_cust_info</code></td><td>Trim strings; normalize marital status and gender; drop null IDs; rename columns.</td></tr>
+<tr><td><code>crm_products</code></td><td><code>crm_prd_info</code></td><td>Parse the product key; default null cost; normalize product line; cast the start date.</td></tr>
+<tr><td><code>crm_sales</code></td><td><code>crm_sales_details</code></td><td>Parse <code>yyyyMMdd</code> dates; derive price from sales ÷ quantity when invalid.</td></tr>
+<tr><td><code>erp_customers</code></td><td><code>erp_cust_az12</code></td><td>Strip the <code>NAS</code> prefix; validate birth dates; normalize gender.</td></tr>
+<tr><td><code>erp_customer_location</code></td><td><code>erp_loc_a101</code></td><td>Clean customer IDs; map country codes (DE, US, …).</td></tr>
+<tr><td><code>erp_product_category</code></td><td><code>erp_px_cat_g1v2</code></td><td>Convert the maintenance flag to boolean.</td></tr>
+</tbody></table></div>"""),
+            ("gold", "Gold model", """
+<ul>
+<li><code>dim_customers</code>: CRM customers enriched with ERP demographics and location, with a
+<code>ROW_NUMBER</code> surrogate key. Gender comes from the CRM, falling back to the ERP when missing.</li>
+<li><code>dim_products</code>: CRM products joined to ERP categories, with a surrogate <code>product_key</code>.</li>
+<li><code>fact_sales</code>: sales lines joined to both dimensions, carrying order, ship and due dates plus sales amount, quantity and price.</li>
+</ul>
+<p>A typical question it answers: revenue by country and product line:</p>
+<pre><code>SELECT c.country,
+       p.product_line,
+       SUM(f.sales_amount) AS total_sales
+FROM   datalakehouse.gold.fact_sales    f
+JOIN   datalakehouse.gold.dim_customers c ON f.customer_key = c.customer_key
+JOIN   datalakehouse.gold.dim_products  p ON f.product_key  = p.product_key
+GROUP  BY c.country, p.product_line
+ORDER  BY total_sales DESC;</code></pre>"""),
+            ("ops", "Running as a job", """
+<p>The four notebooks map directly onto a Databricks Job with four dependent tasks:
+<strong>init</strong> (once), then <strong>ingest</strong> (Bronze), <strong>transform</strong>
+(Silver) and <strong>model</strong> (Gold). Each layer only starts when the previous one succeeds.</p>"""),
         ],
     },
 ]
 
 
 def shot(name: str, alt: str) -> str:
-    """Responsive screenshot figure for a case study (files in assets/img/harborview-*)."""
-    base = f"/assets/img/harborview-{name}"
+    """Responsive screenshot figure for a case study (files in assets/img/<name>-960/1600.webp)."""
+    base = f"/assets/img/{name}"
+    h = 926 if name.startswith("hospital-") else 900
     return (f'<figure class="shot"><img src="{base}-960.webp" '
             f'srcset="{base}-960.webp 960w, {base}-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px" '
-            f'width="1600" height="900" loading="lazy" decoding="async" alt="{escape(alt)}">'
+            f'width="1600" height="{h}" loading="lazy" decoding="async" alt="{escape(alt)}">'
             f'<figcaption class="label">{escape(alt)}</figcaption></figure>')
 
 
@@ -518,8 +643,8 @@ BY_ID = {e["id"]: e for e in ENTRIES}
 # supplied — the site renders nothing rather than an invented biography.
 PERSONAL = ""
 
-SHORT = ["SQL Server warehouse", "Databricks pipeline", "Healthcare lakehouse", "Harborview Bank"]
-SOURCE_OF = {"wh": [1, 2], "hc": [3], "hb": [4]}
+SHORT = ["Hospital operations", "Harborview Bank", "Healthcare lakehouse", "SQL Server warehouse", "Databricks pipeline"]
+SOURCE_OF = {"wh": [4, 5], "hc": [3], "hb": [2]}
 KIND = {
     "whitespace": "Whitespace", "codes": "Inconsistent codes", "keys": "Keys & identifiers",
     "duplicates": "Duplicates", "missing": "Missing values", "impossible": "Impossible values",
@@ -532,7 +657,7 @@ STATUS = {
     "open": ("Open", "Unresolved, flagged, and measured."),
     "limitation": ("Known limitation", "Kept in the data and disclosed wherever it matters."),
 }
-LANG = {1: "T-SQL", 2: "PySpark", 3: "PySpark", 4: "Power Query"}
+LANG = {2: "Power Query", 3: "PySpark", 4: "T-SQL", 5: "PySpark"}
 # Harborview: the log's per-table "Result" line is the verification after cleaning (verbatim).
 _LOG = "https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1"
 HB_RESULT = {
@@ -553,7 +678,7 @@ def purl(n: int) -> str:
 
 
 def num(n) -> str:
-    return "—" if n is None else f"{n:,}"
+    return "n/a" if n is None else f"{n:,}"
 
 
 def asset_version(rel: str) -> str:
@@ -764,7 +889,7 @@ def specimen(e: dict) -> str:
         th = "".join(f'<th scope="col">{escape(c)}</th>' for c in s["cols"])
         tr = "".join(
             f'<tr class="{"keep" if i == s["keep"] else "drop"}">' + "".join(f"<td>{raw_html(v)}</td>" for v in r)
-            + f'<td class="dv">{"kept — newest" if i == s["keep"] else "dropped"}</td></tr>' for i, r in enumerate(s["rows"]))
+            + f'<td class="dv">{"kept, newest" if i == s["keep"] else "dropped"}</td></tr>' for i, r in enumerate(s["rows"]))
         return f"""<div class="sp sp-dupes">
   <p class="sp-cap">Both rows, as they arrived <span>{escape(e['file'])}</span></p>
   <div class="t-scroll"><table class="dt"><thead><tr>{th}<th><span class="visually-hidden">Outcome</span></th></tr></thead><tbody>{tr}</tbody></table></div>
@@ -772,7 +897,7 @@ def specimen(e: dict) -> str:
     if t == "count":
         diff = s["in"] - s["out"]
         return f"""<div class="sp sp-count">
-  <p class="sp-cap">Rows in → rows out <span>{where}</span></p>
+  <p class="sp-cap">Rows in, rows out <span>{where}</span></p>
   <div class="ct"><span class="ct-n">{s['in']:,}</span><span class="arr" aria-hidden="true">→</span><span class="ct-n">{s['out']:,}</span></div>
   <p class="sp-note">{diff:,} exact copies removed from {escape(s['unit'])}. Nothing else is removed at this step.</p>
 </div>"""
@@ -827,7 +952,7 @@ def specimen(e: dict) -> str:
     if t == "sensitivity":
         tr = "".join(f'<tr><th scope="row">{escape(a)}</th><td class="num">{escape(b)}</td><td class="num">{escape(c)}</td><td class="num">{escape(d)}</td></tr>' for a, b, c, d in s["rows"])
         return f"""<div class="sp sp-sens">
-  <p class="sp-cap">Sensitivity test — every key result recalculated without the 40 customers</p>
+  <p class="sp-cap">Sensitivity test: every key result recalculated without the 40 customers</p>
   <div class="t-scroll"><table class="dt st-table"><thead><tr><th scope="col">Result</th><th scope="col" class="num">All customers</th><th scope="col" class="num">Without the 40</th><th scope="col" class="num">Change</th></tr></thead><tbody>{tr}</tbody></table></div>
   <p class="sp-note">No conclusion changes. The dates stay flagged until the source is corrected.</p>
 </div>"""
@@ -877,13 +1002,13 @@ def page_entry(i: int) -> str:
         extra += f'<p class="see">The original fix: <a href="{eurl(BY_ID["HB-18"])}">HB-18 · {escape(BY_ID["HB-18"]["title"])}</a></p>'
     cites = "".join(f'<li><a href="{c["url"]}" target="_blank" rel="noopener">{escape(c["label"])} ↗</a></li>' for c in e["cites"])
     projs = "".join(f'<li><a href="{purl(c)}">{escape(PROJECTS[c - 1]["title"])}</a></li>' for c in e["fixed_in"])
-    rows = (num(e['rows']) + (' of ' + num(e['of'])) if e['of'] else num(e['rows'])) if e['rows'] is not None else "—"
+    rows = (num(e['rows']) + (' of ' + num(e['of'])) if e['of'] else num(e['rows'])) if e['rows'] is not None else "n/a"
     prev_e, next_e = ENTRIES[i - 1], ENTRIES[(i + 1) % len(ENTRIES)]
     desc = f'{e["id"]}: {e["title"]}. {e["wrong"]}'[:158]
     jsonld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Investigations", "item": SITE_URL + "/investigations/"},
         {"@type": "ListItem", "position": 2, "name": e["id"], "item": SITE_URL + eurl(e)}]}]
-    return head(f'{e["id"]} · {e["title"]} — {NAME}', desc, eurl(e), jsonld, og_type="article") + chrome("investigations") + f"""
+    return head(f'{e["id"]} · {e["title"]} | {NAME}', desc, eurl(e), jsonld, og_type="article") + chrome("investigations") + f"""
 <main id="main" class="entry">
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/investigations/">Investigations</a></li><li aria-current="page">{e['id']}</li></ol></nav>
@@ -922,9 +1047,8 @@ PERSON = {
     "email": "mailto:" + EMAIL,
     "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"},
     "sameAs": [LINKEDIN, GITHUB],
-    "knowsAbout": ["Data Engineering", "ETL", "Data Warehousing", "Data Quality", "Python", "SQL", "SQL Server",
-                   "Apache Spark", "PySpark", "Databricks", "Delta Lake", "Dimensional Modeling",
-                   "Medallion Architecture", "Power BI", "DAX"],
+    "knowsAbout": ["Data Analysis", "Power BI", "DAX", "Power Query", "KPI Design", "Data Visualization",
+                   "Data Quality", "SQL", "SQL Server", "Python", "Dimensional Modeling", "Databricks", "PySpark"],
     "hasCredential": [
         {"@type": "EducationalOccupationalCredential", "name": t, "credentialCategory": "certificate",
          "recognizedBy": {"@type": "Organization", "name": iss}, "url": link}
@@ -933,18 +1057,21 @@ PERSON = {
 
 # ---- project cards: one short line each, 3 tags, a real preview -------------
 CARDS = [
+    ("Hospital Operations Analytics",
+     "A Power BI analysis of NHS England data for 118 acute trusts: waits for a bed grew three times faster than A&E demand, and discharge slowed.",
+     ["Power BI", "DAX", "NHS open data"]),
+    ("Harborview Bank Analytics",
+     "A Power BI analysis of a bank’s 2025 results: fee income hit a record, but credit losses in one region turned the year negative.",
+     ["Power BI", "Power Query", "DAX"]),
+    ("Healthcare Lakehouse",
+     "Five years of hospital admission and billing files, validated and turned into revenue and activity KPI tables.",
+     ["Databricks", "PySpark", "Data quality"]),
     ("SQL Server Data Warehouse",
      "A Medallion data warehouse in Microsoft SQL Server that merges CRM and ERP exports into a tested star schema.",
      ["SQL Server", "T-SQL", "Star schema"]),
     ("Databricks Medallion Pipeline",
      "The same CRM and ERP integration rebuilt as a lakehouse, with PySpark notebooks, Delta Lake tables and Unity Catalog.",
      ["Databricks", "PySpark", "Delta Lake"]),
-    ("Healthcare Lakehouse",
-     "Five years of hospital admission and billing files, validated and turned into revenue and activity KPI tables.",
-     ["Databricks", "PySpark", "Data quality"]),
-    ("Harborview Bank Analytics",
-     "A Power BI analysis of a bank’s 2025 results: fee income hit a record, but credit losses in one region turned the year negative.",
-     ["Power BI", "Power Query", "DAX"]),
 ]
 
 
@@ -974,12 +1101,15 @@ def dag_preview(with_desc: bool = True) -> str:
 
 
 def preview(n: int, sizes: str = "(max-width: 760px) 100vw, 600px") -> str:
-    if n == 1:
+    slug = PROJECTS[n - 1]["slug"]
+    if slug == "sql-data-warehouse":
         return f'<div class="pv pv-1" role="img" aria-label="Star schema: fact_sales joined to dim_customers and dim_products">{star_preview()}</div>'
-    if n == 2:
+    if slug == "databricks-medallion-pipeline":
         return f'<div class="pv pv-2" role="img" aria-label="Four notebook stages: init_lakehouse, bronze, silver_orchestration, gold_orchestration">{dag_preview()}</div>'
-    if n == 3:
+    if slug == "healthcare-lakehouse":
         return '<div class="pv pv-3">' + pv_img("healthcare-data-flow", "Data flow diagram from the project repository: 14 CSV files through Bronze and Silver into five Gold KPI tables", 1600, 1067, sizes) + "</div>"
+    if slug == "hospital-operations-analytics":
+        return '<div class="pv pv-4">' + pv_img("hospital-overview", "Hospital Operations Power BI overview page", 1600, 926, sizes) + "</div>"
     return '<div class="pv pv-4">' + pv_img("harborview-overview", "Harborview Bank Power BI overview page", 1600, 900, sizes) + "</div>"
 
 
@@ -1039,9 +1169,9 @@ def page_home() -> str:
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <p class="hello">Hi, I’m <strong>{NAME}</strong> — a {ROLE.lower()} in {LOCATION.split(",")[0]}.</p>
-        <h1 id="hero-h">I turn raw data into <mark>reliable</mark> data systems.</h1>
-        <p class="lede">I take messy source files, clean and reconcile them, and model the result into tables an analyst can query without second-guessing the numbers.</p>
+        <p class="hello">Hi, I’m <strong>{NAME}</strong>, a {ROLE.lower()} in {LOCATION.split(",")[0]}.</p>
+        <h1 id="hero-h">I turn raw data into <mark>clear</mark> answers.</h1>
+        <p class="lede">I take a business question, clean and check the data behind it, and explain what it shows in a report or a short memo a manager can act on.</p>
         <p class="cta"><a class="btn" href="/projects/">View projects <span aria-hidden="true">→</span></a><a class="text-link" href="/investigations/">Explore my data investigations</a></p>
       </div>
       <div class="hero-art">{HERO_ILLUSTRATION}</div>
@@ -1052,7 +1182,7 @@ def page_home() -> str:
     <div class="wrap">
       <header class="sec-head">
         <h2 id="work-h">Projects</h2>
-        <p>Four end-to-end builds, from raw files to tested models and reports.</p>
+        <p>Five end-to-end projects, from raw files to tested models and reports.</p>
       </header>
       <ol class="tiles">{"".join(tiles)}</ol>
     </div>
@@ -1060,7 +1190,7 @@ def page_home() -> str:
 
   <section class="hello-band" aria-label="Contact">
     <div class="wrap band-row">
-      <p>Open to data engineering roles and collaborations.</p>
+      <p>Open to data analyst internships and junior roles.</p>
       <p><a class="btn btn-line" href="/contact/">Get in touch</a></p>
     </div>
   </section>
@@ -1083,15 +1213,15 @@ def page_projects() -> str:
   </div>
 </article>""")
     jsonld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": SITE_URL + "/projects/",
-               "name": f"Projects — {NAME}", "mainEntity": {"@id": PERSON_ID}}]
-    return head(f"Projects — {NAME}, {ROLE}",
-                "Four data engineering and analytics projects: SQL Server Data Warehouse, Databricks Medallion Pipeline, Healthcare Lakehouse, and Harborview Bank Power BI Analysis.",
+               "name": f"Projects | {NAME}", "mainEntity": {"@id": PERSON_ID}}]
+    return head(f"Projects | {NAME}, {ROLE}",
+                "Five data analysis and engineering projects: Hospital Operations Analytics, Harborview Bank Power BI Analysis, Healthcare Lakehouse, SQL Server Data Warehouse and Databricks Medallion Pipeline.",
                 "/projects/", jsonld) + chrome("projects") + f"""
 <main id="main" class="projects-page">
   <div class="wrap">
     <header class="page-head">
       <h1>Projects</h1>
-      <p>Four projects, each taking real-world-shaped data from raw files to something people can use.</p>
+      <p>Five projects, each taking data from raw files to something people can use. The first two are Power BI analyses; the other three build the data behind them.</p>
     </header>
     <div class="pj-list">{"".join(rows)}</div>
   </div>
@@ -1101,7 +1231,7 @@ def page_projects() -> str:
 # ---- investigations ---------------------------------------------------------
 def filters() -> str:
     cases = '<option value="">All projects</option>' + "".join(
-        f'<option value="{i}">{escape(CARDS[i - 1][0])}</option>' for i in range(1, 5))
+        f'<option value="{i}">{escape(CARDS[i - 1][0])}</option>' for i in range(1, len(CARDS) + 1) if entries_for(i))
     st = '<option value="">Any status</option>' + "".join(
         f'<option value="{k}">{v[0]}</option>' for k, v in STATUS.items())
     return f"""<div class="filters" role="search" aria-label="Filter investigations">
@@ -1116,9 +1246,9 @@ def page_investigations() -> str:
     featured = [BY_ID[x] for x in FEATURED_INV]
     ordered = featured + [e for e in ENTRIES if e["id"] not in FEATURED_INV]
     jsonld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": SITE_URL + "/investigations/",
-               "name": f"Data Quality Investigations — {NAME}", "mainEntity": {"@id": PERSON_ID}}]
-    return head(f"Investigations — {NAME}, {ROLE}",
-                f"{len(ENTRIES)} real data quality problems found in my four projects, each with the evidence, the fix and how it was verified.",
+               "name": f"Data Quality Investigations | {NAME}", "mainEntity": {"@id": PERSON_ID}}]
+    return head(f"Investigations | {NAME}, {ROLE}",
+                f"{len(ENTRIES)} real data quality problems found in my projects, each with the evidence, the fix and how it was verified.",
                 "/investigations/", jsonld) + chrome("investigations") + f"""
 <main id="main" class="inv-page">
   <div class="wrap">
@@ -1214,10 +1344,19 @@ def details_html(idx: int, keys: list[str]) -> str:
             continue
         t, h = secs[k]
         if k == "findings":
-            h = re.sub(r"\{SHOT:overview:[^}]+\}", "", h)
+            h = re.sub(r"\{SHOT:[\w-]*overview:[^}]+\}", "", h)
         out.append(f'<details class="more"><summary>{escape(t)}</summary><div class="prose">{expand_shots(h)}</div></details>')
-    n = len(entries_for(idx))
-    inv = f'<p class="inv-link"><a href="/investigations/?case={idx}#register">See the {n} data problems logged for this project <span aria-hidden="true">→</span></a></p>'
+    p = PROJECTS[idx - 1]
+    if p.get("log_url"):
+        inv = f'<p class="inv-link"><a href="{p["log_url"]}" target="_blank" rel="noopener">{escape(p["log_text"])} <span aria-hidden="true">↗</span></a></p>'
+    else:
+        es = entries_for(idx)
+        fixed = sum(e["status"] in ("resolved", "reopened") for e in es)
+        clean = sum(e["status"] == "clean" for e in es)
+        other = len(es) - fixed - clean
+        parts = [f"{fixed} fixed"] + ([f"{clean} found clean"] if clean else []) + ([f"{other} left open and disclosed"] if other else [])
+        tail = ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]
+        inv = f'<p class="inv-link"><a href="/investigations/?case={idx}#register">See the {len(es)} data checks logged for this project: {tail} <span aria-hidden="true">→</span></a></p>'
     return f'<section class="pf-sec pf-more" aria-labelledby="more-{idx}"><h2 id="more-{idx}">Evidence and technical details</h2><div class="more-list">{"".join(out)}</div>{inv}</section>'
 
 
@@ -1227,6 +1366,32 @@ def sec(title: str, body: str, key: str, cls: str = "") -> str:
 
 def tech(tools: list[str], key: str) -> str:
     return sec("Technologies", tags_html(tools), key)
+
+
+def profile_hospital() -> str:
+    return (
+        sec("What the data showed", f"""{shot("hospital-overview", "Overview page: 12-hour waits for a bed rise above demand every winter. England, April 2024 to March 2026")}
+<ol class="findings">
+  <li><strong>The front door is not the main problem.</strong> Type 1 A&amp;E attendances rose 2.2% and emergency admissions fell 1.0%, but 12-hour waits for a bed rose 7.3%.</li>
+  <li><strong>The clearest change is at the exit.</strong> Discharges of patients who were ready to leave fell 3.4% a day, while the number ready stayed flat. About 1 in 7 occupied beds holds one of these patients.</li>
+  <li><strong>The waiting list fell, but not for everyone.</strong> It fell 6.8%, yet only 48.0% of patients who need admission had waited 18 weeks or less, against 67.5% of other patients.</li>
+</ol>
+<p class="verdict">The discharge director’s view fits the data best. Beds are full everywhere, but full beds do not explain why some trusts do worse. The first effort belongs to discharge and to a small group of trusts, not to more A&amp;E capacity.</p>""", "f1")
+        + sec("How it’s built", """<ol class="chain">
+  <li><b>65 source files</b><span>CSV and Excel, four NHS England collections</span></li>
+  <li><b>Power Query</b><span>one cleaning path per source</span></li>
+  <li><b>Star schema</b><span>5 fact tables, 4 dimensions, 1 date table</span></li>
+  <li><b>DAX and report</b><span>93 measures, 6 pages and a memo</span></li>
+</ol>""", "a1")
+        + sec("What I built", steps_html([
+            ("Scope first", "Wrote ten hypotheses before looking at any values. Each one states the result that would prove it wrong."),
+            ("Clean", "Logged 42 data issues. 31 are fixed in Power Query and 11 are handled in the model, the measures or the report."),
+            ("Model and measure", "Each source keeps its own grain (day, month or quarter). They meet through one date table and one trust table."),
+            ("Reconcile", "Checked key figures a second way, against published national totals or a different path through the model. A Data Checks page shows the checks inside the report."),
+        ]), "b1")
+        + tech(["Power BI", "Power Query (M)", "DAX", "Star schema", "Git & GitHub"], "t1")
+        + details_html(1, ["question", "findings", "cleaning", "model", "validation", "recommendations"])
+    )
 
 
 def profile_1() -> str:
@@ -1244,10 +1409,10 @@ def profile_1() -> str:
     <p class="inout-l">CRM customer rows in, customers out</p>
     <p>Four rows had no customer ID and six were older copies of a customer. Without them, CRM customers line up one-to-one with both ERP customer files.</p>
   </div>
-  <div>{preview(1)}<p class="cap">The Gold layer: one fact table, two dimensions.</p></div>
+  <div>{preview(4)}<p class="cap">The Gold layer: one fact table, two dimensions.</p></div>
 </div>""", "r1")
         + tech(["Microsoft SQL Server", "T-SQL", "Stored procedures", "BULK INSERT", "SSMS", "Dimensional modeling", "Git & GitHub"], "t1")
-        + details_html(1, ["lineage", "quality", "run", "files"])
+        + details_html(4, ["lineage", "quality", "run", "files"])
     )
 
 
@@ -1268,7 +1433,7 @@ JOIN   datalakehouse.gold.dim_products  p ON f.product_key  = p.product_key
 GROUP  BY c.country, p.product_line
 ORDER  BY total_sales DESC;</code></pre>""", "r2")
         + tech(["Databricks", "PySpark", "Spark SQL", "Delta Lake", "Unity Catalog", "Python", "Git & GitHub"], "t2")
-        + details_html(2, ["architecture", "silver", "gold", "ops"])
+        + details_html(5, ["architecture", "silver", "gold", "ops"])
     )
 
 
@@ -1293,9 +1458,9 @@ def profile_3() -> str:
 
 def profile_4() -> str:
     return (
-        sec("What the data showed", f"""{shot("overview", "Overview page: fee income, credit losses and measurable result by year, 2023–2025")}
+        sec("What the data showed", f"""{shot("harborview-overview", "Overview page: fee income, credit losses and measurable result by year, 2023–2025")}
 <ol class="findings">
-  <li><strong>Fee income rose 2.6×</strong>, from $0.45M in 2023 to $1.16M in 2025, because of the higher fee, not more customers.</li>
+  <li><strong>Fee income rose 2.6 times</strong>, from $0.45M in 2023 to $1.16M in 2025, because of the higher fee, not more customers.</li>
   <li><strong>The measurable result fell from +$2.56M to −$0.41M</strong>, because gross credit losses rose ninefold.</li>
   <li><strong>Three quarters of 2025 credit losses came from the East region</strong>, where lending to borrowers scoring under 650 had grown.</li>
 </ol>
@@ -1313,16 +1478,17 @@ def profile_4() -> str:
             ("Reconcile", "Checked every KPI against totals calculated outside Power BI. The checks are on their own report page and all return zero."),
         ]), "b4")
         + tech(["Power BI", "Power Query (M)", "DAX", "Star schema", "Git & GitHub"], "t4")
-        + details_html(4, ["question", "findings", "cleaning", "model", "validation", "recommendations"])
+        + details_html(2, ["question", "findings", "cleaning", "model", "validation", "recommendations"])
     )
 
 
-PROFILES = [profile_1, profile_2, profile_3, profile_4]
+PROFILES = [profile_hospital, profile_4, profile_3, profile_1, profile_2]
 INTROS = [
+    "Hospitals in England report crowded A&amp;E departments, full beds and long waiting lists. Three directors disagreed about where patient flow gets stuck. I tested each claim with two years of NHS England data for 118 acute trusts, built entirely in Power BI.",
+    "Leadership at a fictional bank disagreed about 2025. The Head of Retail called it a record year for fee income after the monthly checking fee rose from $5 to $12; the CFO said results got worse. This analysis tests both claims.",
+    "Hospitals keep admissions, billing and reference data in separate places, often as yearly extracts. This lakehouse stitches fourteen files together once, validates them, and publishes answers as tables a BI tool can read.",
     "Customer, product and sales data lived in two systems, a CRM and an ERP, with different key formats, different codes for the same values, duplicates and dates stored as integers. This warehouse brings them into one SQL Server database an analyst can trust.",
     "The SQL Server warehouse proved the data model. Here the same CRM and ERP integration runs on Databricks: raw files in a Unity Catalog volume, transformations in PySpark and tables in Delta Lake.",
-    "Hospitals keep admissions, billing and reference data in separate places, often as yearly extracts. This lakehouse stitches fourteen files together once, validates them, and publishes answers as tables a BI tool can read.",
-    "Leadership at a fictional bank disagreed about 2025. The Head of Retail called it a record year for fee income after the monthly checking fee rose from $5 to $12; the CFO said results got worse. This analysis tests both claims.",
 ]
 
 
@@ -1337,12 +1503,12 @@ def page_profile(idx: int) -> str:
             {"@type": "ListItem", "position": 2, "name": p["title"], "item": url}]},
         {"@type": "SoftwareSourceCode", "@id": url + "#project", "name": p["title"], "description": p["description"],
          "url": url, "codeRepository": p["repo"],
-         "programmingLanguage": p.get("langs") or (["Python", "SQL"] if idx else ["SQL"]),
+         "programmingLanguage": p.get("langs") or (["SQL"] if p["slug"] == "sql-data-warehouse" else ["Python", "SQL"]),
          "keywords": ", ".join(p["stack"]),
          "author": {"@type": "Person", "@id": PERSON_ID, "name": NAME, "url": SITE_URL + "/"}, "dateModified": TODAY}]}]
-    prev_n, next_n = (idx - 1) % 4 + 1, (idx + 1) % 4 + 1
+    prev_n, next_n = (idx - 1) % len(PROJECTS) + 1, (idx + 1) % len(PROJECTS) + 1
     return head(p["seo_title"], p["description"], path, jsonld, og_type="article") + chrome("projects") + f"""
-<main id="main" class="profile p{n}">
+<main id="main" class="profile {p['cls']}">
   <div class="wrap">
     <header class="pf-head">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/projects/">Projects</a></li><li aria-current="page">Project {n:02d}</li></ol></nav>
@@ -1363,10 +1529,10 @@ def page_profile(idx: int) -> str:
 def page_about() -> str:
     principles = "".join(f'<li><h3>{escape(t)}</h3><p>{escape(d)}</p></li>' for t, d in PRINCIPLES)
     personal = f"<p>{PERSONAL}</p>" if PERSONAL else ""
-    jsonld = [{"@context": "https://schema.org", "@type": "AboutPage", "url": SITE_URL + "/about/", "name": f"About — {NAME}",
+    jsonld = [{"@context": "https://schema.org", "@type": "AboutPage", "url": SITE_URL + "/about/", "name": f"About | {NAME}",
                "mainEntity": {"@id": PERSON_ID}}]
-    return head(f"About — {NAME}, {ROLE}",
-                "Data engineer based in Ankara, Türkiye. How I design pipelines, model data, and test data quality.",
+    return head(f"About | {NAME}, {ROLE}",
+                "Data analyst based in Ankara, Türkiye. How I scope questions, clean and model data, and check the results.",
                 "/about/", jsonld) + chrome("about") + f"""
 <main id="main" class="about-page">
   <div class="wrap">
@@ -1399,8 +1565,8 @@ def page_certificates() -> str:
         f'<li><span class="c-t">{escape(t)}</span><span class="c-i">{escape(iss)} · {y}</span><a class="c-v" href="{link}" target="_blank" rel="noopener" aria-label="View certificate: {escape(t)} (opens {escape(iss)})">View ↗</a></li>'
         for t, iss, y, link in CERTIFICATES)
     jsonld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": SITE_URL + "/certificates/",
-               "name": f"Certificates — {NAME}", "mainEntity": {"@id": PERSON_ID}}]
-    return head(f"Certificates — {NAME}, {ROLE}",
+               "name": f"Certificates | {NAME}", "mainEntity": {"@id": PERSON_ID}}]
+    return head(f"Certificates | {NAME}, {ROLE}",
                 "Seven verified certificates in Python, SQL, Relational Databases, Data Warehousing, and Apache Spark.",
                 "/certificates/", jsonld) + chrome("certificates") + f"""
 <main id="main" class="certs-page">
@@ -1417,15 +1583,15 @@ def page_certificates() -> str:
 # ---- contact ----------------------------------------------------------------
 def page_contact() -> str:
     jsonld = [{"@context": "https://schema.org", "@type": "ContactPage", "url": SITE_URL + "/contact/",
-               "name": f"Contact — {NAME}", "mainEntity": {"@id": PERSON_ID}}]
-    return head(f"Contact — {NAME}, {ROLE}",
+               "name": f"Contact | {NAME}", "mainEntity": {"@id": PERSON_ID}}]
+    return head(f"Contact | {NAME}, {ROLE}",
                 f"Get in touch with {NAME}, {ROLE} in {LOCATION}.",
                 "/contact/", jsonld) + chrome("contact") + f"""
 <main id="main" class="contact-page">
   <div class="wrap narrow">
     <header class="page-head">
       <h1>Contact</h1>
-      <p>I’m open to data engineering roles and collaborations. Email is the fastest way to reach me.</p>
+      <p>I’m open to data analyst internships and junior roles. Email is the fastest way to reach me.</p>
     </header>
     <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
     <ul class="channels">
@@ -1441,7 +1607,7 @@ def page_contact() -> str:
 
 def page_404() -> str:
     links = "".join(f'<li><a href="{purl(i)}">{escape(c[0])}</a></li>' for i, c in enumerate(CARDS, 1))
-    return head(f"Page not found — {NAME}", "This page doesn't exist.", "/404", [], noindex=True) + chrome() + f"""
+    return head(f"Page not found | {NAME}", "This page doesn't exist.", "/404", [], noindex=True) + chrome() + f"""
 <main id="main" class="notfound">
   <div class="wrap narrow">
     <header class="page-head">
@@ -1455,7 +1621,7 @@ def page_404() -> str:
 
 
 def sitemap() -> str:
-    urls = ["/", "/projects/", "/investigations/", "/about/", "/certificates/", "/contact/"] + [purl(i) for i in range(1, 5)] + [eurl(e) for e in ENTRIES]
+    urls = ["/", "/projects/", "/investigations/", "/about/", "/certificates/", "/contact/"] + [purl(i) for i in range(1, len(PROJECTS) + 1)] + [eurl(e) for e in ENTRIES]
     rows = "\n".join(
         f"  <url><loc>{SITE_URL}{u}</loc><lastmod>{TODAY}</lastmod><priority>{'1.0' if u == '/' else ('0.9' if u == '/projects/' else ('0.8' if u.startswith('/projects') else '0.6'))}</priority></url>"
         for u in urls)
@@ -1494,7 +1660,7 @@ def main() -> None:
     write("sitemap.xml", sitemap())
     write("robots.txt", robots())
     write(".well-known/security.txt", security_txt())
-    print(f"  home, projects, investigations ({len(ENTRIES)} entries), 4 case studies, about, certificates, contact, 404")
+    print(f"  home, projects, investigations ({len(ENTRIES)} entries), {len(PROJECTS)} case studies, about, certificates, contact, 404")
     print("Done.")
 
 

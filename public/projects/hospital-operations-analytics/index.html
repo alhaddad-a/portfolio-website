@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Operations Power BI Analysis | Abdullah Alhaddad</title>
+<meta name="description" content="Power BI case study on NHS England open data: 118 acute trusts, four sources, a star schema with five fact tables, 93 DAX measures and reconciliation checks.">
+<meta name="author" content="Abdullah Alhaddad">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abdullah Alhaddad">
+<meta property="og:title" content="Hospital Operations Power BI Analysis | Abdullah Alhaddad">
+<meta property="og:description" content="Power BI case study on NHS England open data: 118 acute trusts, four sources, a star schema with five fact tables, 93 DAX measures and reconciliation checks.">
+<meta property="og:url" content="https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/">
+<meta property="og:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abdullah Alhaddad, Data Analyst">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hospital Operations Power BI Analysis | Abdullah Alhaddad">
+<meta name="twitter:description" content="Power BI case study on NHS England open data: 118 acute trusts, four sources, a star schema with five fact tables, 93 DAX measures and reconciliation checks.">
+<meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
+<meta name="theme-color" content="#f4f3ee">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/source-serif-4-vf-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=e248c1c531">
+<script src="/assets/js/theme.js?v=50f1b451e3"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Projects", "item": "https://alhaddad-a.vercel.app/projects/"}, {"@type": "ListItem", "position": 2, "name": "Hospital Operations Power BI Analysis", "item": "https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/"}]}, {"@type": "SoftwareSourceCode", "@id": "https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/#project", "name": "Hospital Operations Power BI Analysis", "description": "Power BI case study on NHS England open data: 118 acute trusts, four sources, a star schema with five fact tables, 93 DAX measures and reconciliation checks.", "url": "https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/", "codeRepository": "https://github.com/alhaddad-a/hospital-operations-analytics", "programmingLanguage": ["DAX", "Power Query M"], "keywords": "Power BI, Power Query (M), DAX, Star schema, Reconciliation checks", "author": {"@type": "Person", "@id": "https://alhaddad-a.vercel.app/#person", "name": "Abdullah Alhaddad", "url": "https://alhaddad-a.vercel.app/"}, "dateModified": "2026-12-09"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">AA</span><span class="brand-name">Abdullah Alhaddad</span></a>
+    <nav aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/about/">About</a></li><li><a href="/investigations/">Investigations</a></li><li><a href="/certificates/">Certificates</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" class="profile p5">
+  <div class="wrap">
+    <header class="pf-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/projects/">Projects</a></li><li aria-current="page">Project 01</li></ol></nav>
+      <h1>Hospital Operations Analytics</h1>
+      <p class="pf-intro">Hospitals in England report crowded A&amp;E departments, full beds and long waiting lists. Three directors disagreed about where patient flow gets stuck. I tested each claim with two years of NHS England data for 118 acute trusts, built entirely in Power BI.</p>
+      <p class="pf-links"><a class="btn btn-line" href="https://github.com/alhaddad-a/hospital-operations-analytics" target="_blank" rel="noopener">Source code on GitHub ↗</a> <a class="btn btn-line" href="https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/04_outputs/hospital-operations-report.pdf" target="_blank" rel="noopener">Full report (PDF) ↗</a> <a class="btn btn-line" href="https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/04_outputs/hospital-operations-management-memo.pdf" target="_blank" rel="noopener">Management memo (PDF) ↗</a></p>
+    </header>
+    <section class="pf-sec" aria-labelledby="f1"><h2 id="f1">What the data showed</h2><figure class="shot"><img src="/assets/img/hospital-overview-960.webp" srcset="/assets/img/hospital-overview-960.webp 960w, /assets/img/hospital-overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px" width="1600" height="926" loading="lazy" decoding="async" alt="Overview page: 12-hour waits for a bed rise above demand every winter. England, April 2024 to March 2026"><figcaption class="label">Overview page: 12-hour waits for a bed rise above demand every winter. England, April 2024 to March 2026</figcaption></figure>
+<ol class="findings">
+  <li><strong>The front door is not the main problem.</strong> Type 1 A&amp;E attendances rose 2.2% and emergency admissions fell 1.0%, but 12-hour waits for a bed rose 7.3%.</li>
+  <li><strong>The clearest change is at the exit.</strong> Discharges of patients who were ready to leave fell 3.4% a day, while the number ready stayed flat. About 1 in 7 occupied beds holds one of these patients.</li>
+  <li><strong>The waiting list fell, but not for everyone.</strong> It fell 6.8%, yet only 48.0% of patients who need admission had waited 18 weeks or less, against 67.5% of other patients.</li>
+</ol>
+<p class="verdict">The discharge director’s view fits the data best. Beds are full everywhere, but full beds do not explain why some trusts do worse. The first effort belongs to discharge and to a small group of trusts, not to more A&amp;E capacity.</p></section><section class="pf-sec" aria-labelledby="a1"><h2 id="a1">How it’s built</h2><ol class="chain">
+  <li><b>65 source files</b><span>CSV and Excel, four NHS England collections</span></li>
+  <li><b>Power Query</b><span>one cleaning path per source</span></li>
+  <li><b>Star schema</b><span>5 fact tables, 4 dimensions, 1 date table</span></li>
+  <li><b>DAX and report</b><span>93 measures, 6 pages and a memo</span></li>
+</ol></section><section class="pf-sec" aria-labelledby="b1"><h2 id="b1">What I built</h2><ol class="steps"><li><h3>Scope first</h3><p>Wrote ten hypotheses before looking at any values. Each one states the result that would prove it wrong.</p></li><li><h3>Clean</h3><p>Logged 42 data issues. 31 are fixed in Power Query and 11 are handled in the model, the measures or the report.</p></li><li><h3>Model and measure</h3><p>Each source keeps its own grain (day, month or quarter). They meet through one date table and one trust table.</p></li><li><h3>Reconcile</h3><p>Checked key figures a second way, against published national totals or a different path through the model. A Data Checks page shows the checks inside the report.</p></li></ol></section><section class="pf-sec" aria-labelledby="t1"><h2 id="t1">Technologies</h2><ul class="tags"><li>Power BI</li><li>Power Query (M)</li><li>DAX</li><li>Star schema</li><li>Git &amp; GitHub</li></ul></section><section class="pf-sec pf-more" aria-labelledby="more-1"><h2 id="more-1">Evidence and technical details</h2><div class="more-list"><details class="more"><summary>The business question</summary><div class="prose">
+<p>I took the role of an analyst in a regional NHS operations team. The data is real; the three
+directors are a role-play. The Chief Operating Officer believed A&amp;E was overwhelmed by arrivals.
+The Director of Integrated Discharge believed beds were blocked by patients ready to go home. The
+Director of Planned Care believed emergency pressure took the beds and grew the waiting list.</p>
+<p>I turned each claim into a neutral question and a hypothesis that the data could prove wrong.
+Of ten hypotheses, five were supported, three were not supported, one was partly supported and
+one was rejected.</p></div></details><details class="more"><summary>What the data showed</summary><div class="prose">
+
+<ol>
+<li><strong>Waits grew more than three times as fast as demand.</strong> Type 1 attendances went from
+16,575,867 to 16,937,027 (up 2.2%). Waits of 12 hours or more from the decision to admit went from
+532,318 to 570,934 (up 7.3%). They peak every winter; January 2026 was the worst month, at 2,307
+patients a day.</li>
+<li><strong>Beds are full, but that does not separate trusts.</strong> General and acute occupancy was
+92.1% in both years. Across trusts, occupancy and the 12-hour wait rate barely move together
+(correlation 0.07).</li>
+<li><strong>Discharge slowed.</strong> Patients ready to leave but still in hospital rose from 12,346 to
+12,670 a day (up 2.6%). The number becoming ready rose only 0.3%, while discharges of ready patients
+fell 3.4%. Weekend discharges are about 40% lower than weekday ones. Capacity outside the hospital
+(32.9%) and handover delays (30.4%) make up 63% of delays of 14 days or more.</li>
+<li><strong>12-hour waits are concentrated.</strong> The 20 trusts with the most waits hold 44% of them,
+and 14 of the 20 highest-rate trusts are the same in both years.</li>
+<li><strong>Planned care improved, except for patients who need a bed.</strong> The waiting list fell
+from 6,795,695 to 6,331,403 (down 6.8%), and 52-week waits fell from 4.3% to 1.4% of the list. Both
+March 2026 targets were still missed: 64.3% within 18 weeks against 65%, and 1.40% over 52 weeks
+against under 1%. The gap between admitted and other patients widened from 16.7 to 19.6 points,
+and fuller beds do not explain it (correlation 0.02).</li>
+</ol>
+<figure class="shot"><img src="/assets/img/hospital-exit-960.webp" srcset="/assets/img/hospital-exit-960.webp 960w, /assets/img/hospital-exit-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px" width="1600" height="926" loading="lazy" decoding="async" alt="Exit page: Sunday discharges are less than half of Friday&#x27;s, and most long delays sit outside the hospital"><figcaption class="label">Exit page: Sunday discharges are less than half of Friday&#x27;s, and most long delays sit outside the hospital</figcaption></figure>
+<p><strong>Verdict:</strong> patients are stuck after the decision to admit, and the clearest
+measurable change is slower discharge, not more arrivals.</p></div></details><details class="more"><summary>Data cleaning in Power Query</summary><div class="prose">
+<p>The four collections differ in layout, encoding and naming, and some files changed during the
+two years. Every issue is logged with how it was found, the rows affected and the fix. 31 are fixed
+in Power Query and 11 are handled in the model, the measures or the report. Examples:</p>
+<ul>
+<li>The February 2026 A&amp;E file labels its England total row differently from the other 23 files.
+Filtering on one label would have doubled England's figures for that month.</li>
+<li>14 bed returns show zero beds in every sector. They are missing submissions, not empty
+hospitals, so they are set to blank and flagged.</li>
+<li>Two discharge files use a different text encoding, and some metric names contain invisible
+special spaces. Both would have split one metric into two.</li>
+<li>Some discharge rows are published twice. The copy with a number is kept.</li>
+<li>North Middlesex merged into Royal Free London in January 2025. A reference table maps the old
+code to the new one, so trends do not break.</li>
+</ul></div></details><details class="more"><summary>Data model</summary><div class="prose">
+<p>A star schema in Import mode. Each fact table keeps the grain it is published at. All 12
+relationships are one-to-many and filter in one direction, from dimension to fact.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Table</th><th scope="col" class="num">Rows</th><th scope="col">Role</th></tr></thead>
+<tbody>
+<tr><td><code>fact_ae_monthly</code></td><td class="num">4,758</td><td>A&amp;E activity and waits, by provider and month</td></tr>
+<tr><td><code>fact_beds_quarterly</code></td><td class="num">1,478</td><td>Beds available and occupied, by trust and quarter</td></tr>
+<tr><td><code>fact_discharge_daily</code></td><td class="num">86,415</td><td>Patients ready to leave and discharged, by trust and day</td></tr>
+<tr><td><code>fact_discharge_detail</code></td><td class="num">239,857</td><td>Delay reasons and bed days, by trust, date and metric</td></tr>
+<tr><td><code>fact_rtt_quarterly</code></td><td class="num">146,326</td><td>Waiting list and waits, by provider, specialty and quarter end</td></tr>
+<tr><td><code>dim_date</code></td><td class="num">1,096</td><td>Marked date table, financial years 2023-24 to 2025-26</td></tr>
+<tr><td><code>dim_trust</code></td><td class="num">646</td><td>Trusts after mergers, with region and population flags</td></tr>
+<tr><td><code>dim_specialty</code></td><td class="num">23</td><td>Treatment functions</td></tr>
+<tr><td><code>dim_rtt_part</code></td><td class="num">5</td><td>Waiting list count types</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Each fact keeps its own grain.</strong> Rolling daily discharge data up to quarters would
+have lost the weekday pattern behind the discharge finding.</li>
+<li><strong>The trust table is a DAX calculated table.</strong> Building it in Power Query would
+re-read about 750 MB of waiting list files on every refresh.</li>
+</ul></div></details><details class="more"><summary>DAX measures and validation</summary><div class="prose">
+<p>All 93 measures sit in one table. Trusts and regions are compared by rate (per 1,000
+admissions) or share, so large trusts do not dominate the rankings. Trend charts use only trusts
+that reported in every period (114 or 117), so a missing return cannot look like a real change.
+Page and chart titles are measures, so a title that quotes a number stays true when a region is
+selected.</p>
+<p>Key figures were checked a second way, against published national totals or a different path
+through the model. The Data Checks page shows three model checks with results set in advance
+(0, 0 and 19). A final test log records 20 data and report checks, all passed.</p>
+<figure class="shot"><img src="/assets/img/hospital-planned-care-960.webp" srcset="/assets/img/hospital-planned-care-960.webp 960w, /assets/img/hospital-planned-care-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px" width="1600" height="926" loading="lazy" decoding="async" alt="Planned Care page: the waiting list fell 6.8%, but patients needing admission wait longer"><figcaption class="label">Planned Care page: the waiting list fell 6.8%, but patients needing admission wait longer</figcaption></figure></div></details><details class="more"><summary>Recommendations and limits</summary><div class="prose">
+<ol>
+<li><strong>Discharge seven days a week</strong>, planned jointly with community and social care.
+Scenario: if weekend discharges reached 80% of the weekday level, about 4,000 more ready patients
+would leave each weekend.</li>
+<li><strong>Focus 12-hour wait support on the 20 trusts with the most waits</strong>, starting each
+with a local review of patient flow. Scenario: halving waits in these trusts would cut national
+12-hour waits by about 22%.</li>
+<li><strong>Set a separate 18-week target for admitted planned care</strong>, starting with oral
+surgery, plastic surgery and trauma and orthopaedics.</li>
+</ol>
+<p>The data is totalled by trust and period, so links across trusts are associations, not proof of
+cause. Bed data is a quarterly average of midnight counts and cannot show the hours when A&amp;E
+waits for a bed. Discharge data covers adults only. The scenarios are simple arithmetic on observed
+numbers, not forecasts.</p></div></details></div><p class="inv-link"><a href="https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md" target="_blank" rel="noopener">See the 42 data problems logged for this project on GitHub <span aria-hidden="true">↗</span></a></p></section>
+    <nav class="pager" aria-label="Other projects">
+      <a href="/projects/databricks-medallion-pipeline/"><span>← Project 05</span>Databricks Medallion Pipeline</a>
+      <a href="/projects/harborview-bank-analysis/"><span>Project 02 →</span>Harborview Bank Analytics</a>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p class="foot-id"><strong>Abdullah Alhaddad</strong><span>Data Analyst · Ankara, Türkiye</span></p>
+    <ul class="foot-links">
+      <li><a href="mailto:alhaddad.a.hani@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/abdullah-alhaddad-76a101344/" target="_blank" rel="me noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/alhaddad-a" target="_blank" rel="me noopener">GitHub</a></li>
+      <li><a href="https://wa.me/905352316686?text=Hello%20Abdullah%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20get%20in%20touch." target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+  </div>
+  <div class="wrap"><p class="foot-small">© 2026 Abdullah Alhaddad</p></div>
+</footer>
+<script src="/assets/js/main.js?v=49cc3c5677" defer></script>
+</body>
+</html>

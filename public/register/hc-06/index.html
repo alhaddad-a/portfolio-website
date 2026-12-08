@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HC-06 · Business keys across ten yearly files: unique — Abdullah Alhaddad</title>
+<title>HC-06 · Business keys across ten yearly files: unique | Abdullah Alhaddad</title>
 <meta name="description" content="HC-06: Business keys across ten yearly files: unique. Nothing. Splitting a table into yearly files is a common way to get duplicate IDs; these files don’t hav">
 <meta name="author" content="Abdullah Alhaddad">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://alhaddad-a.vercel.app/register/hc-06/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Abdullah Alhaddad">
-<meta property="og:title" content="HC-06 · Business keys across ten yearly files: unique — Abdullah Alhaddad">
+<meta property="og:title" content="HC-06 · Business keys across ten yearly files: unique | Abdullah Alhaddad">
 <meta property="og:description" content="HC-06: Business keys across ten yearly files: unique. Nothing. Splitting a table into yearly files is a common way to get duplicate IDs; these files don’t hav">
 <meta property="og:url" content="https://alhaddad-a.vercel.app/register/hc-06/">
 <meta property="og:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Abdullah Alhaddad, Data Engineer">
+<meta property="og:image:alt" content="Abdullah Alhaddad, Data Analyst">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HC-06 · Business keys across ten yearly files: unique — Abdullah Alhaddad">
+<meta name="twitter:title" content="HC-06 · Business keys across ten yearly files: unique | Abdullah Alhaddad">
 <meta name="twitter:description" content="HC-06: Business keys across ten yearly files: unique. Nothing. Splitting a table into yearly files is a common way to get duplicate IDs; these files don’t hav">
 <meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
 <meta name="theme-color" content="#f4f3ee">
@@ -51,7 +51,7 @@
     </header>
     <section class="qa"><h2>What was wrong</h2><p>Nothing. Splitting a table into yearly files is a common way to get duplicate IDs; these files don’t have any.</p></section><section class="qa qa-ev"><h2>Evidence</h2><figure class="e-spec"><div class="sp sp-clean">
   <p class="sp-cap">The check <span>admissions + billing, 2021–2025 · admission_id, billing_id</span></p>
-  <pre class="q"><code>count(*) vs count(distinct id) — 500,000 = 500,000, twice</code></pre>
+  <pre class="q"><code>count(*) vs count(distinct id): 500,000 = 500,000, twice</code></pre>
   <p class="zero-rows"><span>0</span> rows returned</p>
 </div></figure></section><section class="qa"><h2>How it was detected</h2><p>Recomputed from the raw file, which is public in the project repository.</p></section><section class="qa"><h2>Why it matters</h2><p>Unique keys are what allow billing to be joined back to admissions one-to-one.</p></section><section class="qa"><h2>How it was verified</h2><p>A query that should return no rows after the fix.</p><details class="code"><summary>Show the check</summary><pre><code>total_rows = billing.count()
 distinct_billing_ids = (
@@ -81,7 +81,7 @@ distinct_billing_ids = (
 </main>
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <p class="foot-id"><strong>Abdullah Alhaddad</strong><span>Data Engineer · Ankara, Türkiye</span></p>
+    <p class="foot-id"><strong>Abdullah Alhaddad</strong><span>Data Analyst · Ankara, Türkiye</span></p>
     <ul class="foot-links">
       <li><a href="mailto:alhaddad.a.hani@gmail.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/abdullah-alhaddad-76a101344/" target="_blank" rel="me noopener">LinkedIn</a></li>

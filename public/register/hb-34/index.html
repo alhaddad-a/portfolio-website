@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HB-34 · 9,279 transactions listed twice — Abdullah Alhaddad</title>
+<title>HB-34 · 9,279 transactions listed twice | Abdullah Alhaddad</title>
 <meta name="description" content="HB-34: 9,279 transactions listed twice. Exact copies of 9,279 transactions.">
 <meta name="author" content="Abdullah Alhaddad">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://alhaddad-a.vercel.app/register/hb-34/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Abdullah Alhaddad">
-<meta property="og:title" content="HB-34 · 9,279 transactions listed twice — Abdullah Alhaddad">
+<meta property="og:title" content="HB-34 · 9,279 transactions listed twice | Abdullah Alhaddad">
 <meta property="og:description" content="HB-34: 9,279 transactions listed twice. Exact copies of 9,279 transactions.">
 <meta property="og:url" content="https://alhaddad-a.vercel.app/register/hb-34/">
 <meta property="og:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Abdullah Alhaddad, Data Engineer">
+<meta property="og:image:alt" content="Abdullah Alhaddad, Data Analyst">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HB-34 · 9,279 transactions listed twice — Abdullah Alhaddad">
+<meta name="twitter:title" content="HB-34 · 9,279 transactions listed twice | Abdullah Alhaddad">
 <meta name="twitter:description" content="HB-34: 9,279 transactions listed twice. Exact copies of 9,279 transactions.">
 <meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
 <meta name="theme-color" content="#f4f3ee">
@@ -50,7 +50,7 @@
       <p class="e-src">Harborview Bank</p>
     </header>
     <section class="qa"><h2>What was wrong</h2><p>Exact copies of 9,279 transactions.</p></section><section class="qa qa-ev"><h2>Evidence</h2><figure class="e-spec"><div class="sp sp-count">
-  <p class="sp-cap">Rows in → rows out <span>transactions · txn_id</span></p>
+  <p class="sp-cap">Rows in, rows out <span>transactions · txn_id</span></p>
   <div class="ct"><span class="ct-n">2,329,114</span><span class="arr" aria-hidden="true">→</span><span class="ct-n">2,319,835</span></div>
   <p class="sp-note">9,279 exact copies removed from transaction rows. Nothing else is removed at this step.</p>
 </div></figure></section><section class="qa"><h2>How it was detected</h2><p>Count 2,329,114, distinct 2,319,835; Keep Duplicates on all columns returned 18,558 rows</p></section><section class="qa"><h2>Why it matters</h2><p>Fee income is a sum of transactions; copies inflate it.</p></section><section class="qa"><h2>What was done</h2><div class="fix"><p>Removed duplicates.</p></div></section><section class="qa"><h2>How it was verified</h2><p>The quality log records the table’s state after its cleaning steps:</p><blockquote class="result"><p>2,319,645 rows. 17 merchant categories, 7 channels plus Unknown, all amounts positive, latest date 2025-12-31, no orphans.</p><footer><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L100" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 100 ↗</a></footer></blockquote><p>Every KPI built on it was then reconciled against totals calculated outside Power BI.</p></section>
@@ -75,7 +75,7 @@
 </main>
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <p class="foot-id"><strong>Abdullah Alhaddad</strong><span>Data Engineer · Ankara, Türkiye</span></p>
+    <p class="foot-id"><strong>Abdullah Alhaddad</strong><span>Data Analyst · Ankara, Türkiye</span></p>
     <ul class="foot-links">
       <li><a href="mailto:alhaddad.a.hani@gmail.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/abdullah-alhaddad-76a101344/" target="_blank" rel="me noopener">LinkedIn</a></li>

@@ -1,4 +1,4 @@
-# Abdullah Alhaddad | Data Analyst Portfolio
+# Abdullah Alhaddad | Data Analyst 
 
 Live site: <https://alhaddad-a.vercel.app>
 

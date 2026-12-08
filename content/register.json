@@ -2,6 +2,605 @@
  "_note": "Generated from verified evidence; see tools/README.md. Counts are rows in the raw source files.",
  "entries": [
   {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": 24,
+   "of": 4782,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "The step “Remove England total rows (A1)” removes rows where the trimmed, upper-case Period or Org Code is TOTAL. The total rows stay visible in a check query that is not loaded.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-01",
+   "file": "A&E monthly CSVs (24 files)",
+   "column": "Period, Org Code",
+   "kind": "codes",
+   "title": "England total row labelled differently in one file",
+   "raw": "MSitAE-FEBRUARY-2026",
+   "expected": "removed",
+   "wrong": "Every file has an England total row. 23 files label it Period “Total”, but February 2026 uses Period “MSitAE-FEBRUARY-2026” and marks it only with Org Code “TOTAL”.",
+   "detected": "There were 25 distinct Period values for 24 files. A check per file then looked for rows where Period or Org Code is “total” after trimming and upper case.",
+   "impact": "Kept in, every England total would double. Removing the rows by Period alone would miss February 2026.",
+   "spec": {
+    "type": "chars",
+    "note": "23 files use Period “Total”. April and September 2024 also write the code as “Total ” with a trailing space."
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/ae (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/ae"
+    },
+    {
+     "label": "03_data_quality_log.md, issue A1",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L45"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": null,
+   "of": null,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "The step “Trim text columns (A3)”.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-02",
+   "file": "A&E monthly CSVs (24 files)",
+   "column": "Parent Org",
+   "kind": "whitespace",
+   "title": "Trailing space on region names",
+   "raw": "NHS ENGLAND MIDLANDS ",
+   "expected": "NHS ENGLAND MIDLANDS",
+   "rows_note": "About 4,150 rows, 171 to 175 in each file.",
+   "wrong": "Most region names end with a space, for example “NHS ENGLAND MIDLANDS ”.",
+   "detected": "A text check in Power Query. It does not show in DAX, because the Power BI engine ignores trailing spaces and case when it compares text.",
+   "impact": "Regions would split into two values in Power Query merges.",
+   "spec": {
+    "type": "chars",
+    "cut": [
+     20,
+     21
+    ]
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/ae (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/ae"
+    },
+    {
+     "label": "03_data_quality_log.md, issue A3",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L47"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": null,
+   "of": null,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "A reference table maps RAP to RAL. Every fact table adds Trust Code, the code after mergers, used for trends, and keeps Reported Org Code as published.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-03",
+   "file": "All four sources",
+   "column": "Org Code",
+   "kind": "keys",
+   "title": "A trust merger that would look like a jump in volume",
+   "raw": "RAP",
+   "expected": "RAL",
+   "rows_note": "A&E 9 rows, beds 3, discharge 275 days, waiting list 286 rows.",
+   "wrong": "North Middlesex University Hospital (RAP) reports April to December 2024 only, in every source. It was acquired by Royal Free London (RAL) on 1 January 2025.",
+   "detected": "Months reported per Org Code. The merger was confirmed from public sources.",
+   "impact": "Without a mapping, RAL shows a false jump in volume in January 2025.",
+   "spec": {
+    "type": "pair",
+    "pairs": [
+     [
+      "RAP",
+      "RAL"
+     ]
+    ],
+    "note": "Trends use the code after the merger; the published code is kept next to it."
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/ae (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/ae"
+    },
+    {
+     "label": "01_data/reference/ref_trust_merger.csv",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/01_data/reference/ref_trust_merger.csv"
+    },
+    {
+     "label": "03_data_quality_log.md, issue A5",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L49"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": null,
+   "of": null,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "The step “Name columns by position (B1)” gives every file the same column names.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-04",
+   "file": "Beds quarterly Excel files (8 files)",
+   "column": "Header",
+   "kind": "format",
+   "title": "A column renamed in the last two files",
+   "raw": "Learning Disability",
+   "expected": "Learning Disabilities",
+   "rows_note": "2 of 8 files.",
+   "wrong": "The column “Learning Disabilities” is named “Learning Disability” from Q3 2025-26.",
+   "detected": "The header row of each file was compared.",
+   "impact": "Combining the files by column name would leave the Learning Disability columns empty for the last two quarters.",
+   "spec": {
+    "type": "chars",
+    "note": "Columns are named by position, so both headers become the same column."
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/beds (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/beds"
+    },
+    {
+     "label": "03_data_quality_log.md, issue B1",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L55"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": 2,
+   "of": 1500,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "Both values are listed in a reference file and set to null on the wrong side only. A Bed Flag column says which side. Occupancy uses only rows where both sides exist.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-05",
+   "file": "Beds quarterly Excel files (8 files)",
+   "column": "Available G&A, Occupied G&A",
+   "kind": "impossible",
+   "title": "Two bed counts far from the trust’s own level",
+   "raw": "2531.74",
+   "expected": "null",
+   "wrong": "Whittington Health (RKE) reported 2,531.74 available G&A beds in Q3 2024-25 against its median of 259.67, with occupied beds unchanged at 246.6. Oxford Health (RNU) reported 2.00 occupied G&A beds in Q4 2025-26 against its median of 107.40.",
+   "detected": "Each trust’s quarterly values were compared with its own median. A ratio outside 0.67 to 1.5 was reviewed.",
+   "impact": "RKE alone added about 2,270 beds to Q3 2024-25 and lowered national occupancy that quarter from 92.3% to 90.8%.",
+   "spec": {
+    "type": "pair",
+    "pairs": [
+     [
+      "2531.74",
+      "null"
+     ],
+     [
+      "2.00",
+      "null"
+     ]
+    ],
+    "note": "RKE available G&A, Q3 2024-25; RNU occupied G&A, Q4 2025-26."
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/beds (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/beds"
+    },
+    {
+     "label": "01_data/reference/ref_beds_exclusions.csv",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/01_data/reference/ref_beds_exclusions.csv"
+    },
+    {
+     "label": "03_data_quality_log.md, issue B8",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L62"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": 14,
+   "of": 1500,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "The step “Set missing submissions to null (B9)” blanks all ten bed columns and flags the row as a missing submission. The trust table counts real returns only.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-06",
+   "file": "Beds quarterly Excel files (8 files)",
+   "column": "All bed columns",
+   "kind": "placeholder",
+   "title": "Zero beds that mean a missing return",
+   "raw": "0",
+   "expected": "null",
+   "wrong": "14 rows show 0 available and 0 occupied beds in every sector. They are missing returns, not trusts with no beds.",
+   "detected": "Rows where available total and occupied total are both 0.",
+   "impact": "Kept as 0, four acute trusts would show a fall to zero beds in March 2026, and March 2026 would lose about 2,500 G&A beds that these trusts had open in December 2025.",
+   "spec": {
+    "type": "pair",
+    "pairs": [
+     [
+      "0",
+      "null"
+     ]
+    ],
+    "note": "RGP, RNA, RQ3, RTX, RWH and RYX in Q4 2025-26, RY6 in Q4 2024-25, and RYX in 7 more quarters."
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/beds (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/beds"
+    },
+    {
+     "label": "03_data_quality_log.md, issue B9",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L63"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": 19251,
+   "of": 724072,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "The step “Fix metric type typo (D6)”.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-07",
+   "file": "Discharge monthly CSVs (24 files)",
+   "column": "Metric Type",
+   "kind": "codes",
+   "title": "A typo that splits one label in two",
+   "raw": "Weekly snaphot metric",
+   "expected": "Weekly snapshot metric",
+   "wrong": "“Weekly snaphot metric” (19,251 rows) appears next to “Weekly snapshot metric” (291,242 rows).",
+   "detected": "Distinct values of Metric Type.",
+   "impact": "A filter on the correct label would drop 19,251 rows.",
+   "spec": {
+    "type": "chars"
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/discharge (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/discharge"
+    },
+    {
+     "label": "03_data_quality_log.md, issue D6",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L70"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": 7554,
+   "of": 724072,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "The step “Convert values to numbers, missing as null (D8)”. Missing values are never replaced with 0.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-08",
+   "file": "Discharge monthly CSVs (24 files)",
+   "column": "Value",
+   "kind": "missing",
+   "title": "Dashes and #N/A where numbers should be",
+   "raw": "#N/A",
+   "expected": "null",
+   "wrong": "The Value column holds the non-numeric values “-” and “#N/A”.",
+   "detected": "Values that fail conversion to a number.",
+   "impact": "Missing values would count as zero.",
+   "spec": {
+    "type": "pair",
+    "pairs": [
+     [
+      "-",
+      "null"
+     ],
+     [
+      "#N/A",
+      "null"
+     ]
+    ]
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/discharge (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/discharge"
+    },
+    {
+     "label": "03_data_quality_log.md, issue D8",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L72"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": 4,
+   "of": null,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "The four values are listed in a reference file. The value and the matching “remaining in hospital” value are set to null and flagged. Discharges on those days are kept.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-09",
+   "file": "Discharge monthly CSVs (24 files)",
+   "column": "Patients no longer meeting the criteria to reside",
+   "kind": "impossible",
+   "title": "Single-day spikes six to ten times a trust’s usual level",
+   "raw": "1936",
+   "expected": "null",
+   "wrong": "On four days, a trust reports about 6 to 10 times its usual number of patients who no longer meet the criteria to reside.",
+   "detected": "Values above 1,000 were compared with each trust’s median.",
+   "impact": "Single-day spikes in trust lines and inflated averages.",
+   "spec": {
+    "type": "pair",
+    "pairs": [
+     [
+      "1574",
+      "null"
+     ],
+     [
+      "1936",
+      "null"
+     ],
+     [
+      "1156",
+      "null"
+     ],
+     [
+      "1211",
+      "null"
+     ]
+    ],
+    "note": "RFR 31/05/2024 (median 152), RDE 28/09/2024 (median 237.5), RRV 06/11/2024 (median 140), RC9 31/12/2025 (median 201)."
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/discharge (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/discharge"
+    },
+    {
+     "label": "01_data/reference/ref_value_exclusions.csv",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/01_data/reference/ref_value_exclusions.csv"
+    },
+    {
+     "label": "03_data_quality_log.md, issue D11",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L75"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": 2730,
+   "of": null,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "The step “Remove rows published twice (D15)” sorts by value, largest first, and keeps one row per key, so the copy with a number is kept and the empty copy is dropped.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-10",
+   "file": "Discharge monthly CSVs (24 files)",
+   "column": "Org Code, Period, Metric",
+   "kind": "duplicates",
+   "title": "Rows published twice across monthly files",
+   "raw": "#N/A",
+   "expected": "copy with a number kept",
+   "rows_note": "951 delay reason rows and 1,779 additional bed days rows.",
+   "wrong": "Some rows are published twice. One delay reason repeats for every trust from June 2024 to January 2025 with the same value. The last weekly snapshot of each month appears in two files: as #N/A in its own month and with the number in the next month’s file.",
+   "detected": "Rows per trust, date, metric group and metric; then the value and source file of every repeat; then the raw CSV lines.",
+   "impact": "The repeated delay reason was counted twice in 2024-25: acute patients delayed with a stay of 14 days or more were 8,829 a month instead of 8,777.",
+   "spec": {
+    "type": "pair",
+    "pairs": [
+     [
+      "#N/A",
+      "dropped (April file)"
+     ],
+     [
+      "780",
+      "kept (May file)"
+     ]
+    ],
+    "note": "RJ1, 29/04/2024, additional bed days, stay of 7 days or more."
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/discharge (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/discharge"
+    },
+    {
+     "label": "03_data_quality_log.md, issue D15",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L79"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Data model",
+   "rows": null,
+   "of": null,
+   "fixes": [
+    {
+     "case": 1,
+     "text": "In the model, the trust table marks the 117 acute trusts present at all 9 quarter ends. Trend measures use them, and the Data Checks page shows the gap.",
+     "code": null
+    }
+   ],
+   "status": "resolved",
+   "id": "HO-11",
+   "file": "Waiting list quarter-end CSVs (9 files)",
+   "column": "Provider Org Code",
+   "kind": "missing",
+   "title": "A large trust missing from the last three quarters",
+   "raw": "RHQ",
+   "expected": "left out of trends",
+   "rows_note": "3 of 9 files.",
+   "wrong": "Sheffield Teaching Hospitals (RHQ) is missing from September 2025, December 2025 and March 2026. It had 91,323 to 96,817 pathways on the waiting list at the earlier quarter ends.",
+   "detected": "Rows per provider per file. NHS England’s March 2026 press notice confirms RHQ did not submit that month.",
+   "impact": "The England waiting list would appear to fall by about 90,000 more than it did.",
+   "spec": {
+    "type": "empty",
+    "label": "RHQ, Sep 2025 to Mar 2026"
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/rtt_zip (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/rtt_zip"
+    },
+    {
+     "label": "03_data_quality_log.md, issue R5",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L84"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": null,
+   "of": null,
+   "fixes": [],
+   "status": "clean",
+   "id": "HO-12",
+   "file": "A&E monthly CSVs (24 files)",
+   "column": "Type 1 attendances, 12-hour waits",
+   "kind": "arithmetic",
+   "title": "England totals match the sum of providers: checked",
+   "raw": "",
+   "expected": "",
+   "wrong": "Nothing. In all 24 files, the England total row equals the sum of the provider rows for Type 1 attendances and 12-hour waits.",
+   "detected": "The provider rows were summed and compared with the England total row in each file.",
+   "impact": "Removing the total rows (HO-01) loses nothing, and the provider rows add up to the published total.",
+   "spec": {
+    "type": "clean",
+    "query": "England total row vs sum of provider rows\nType 1 attendances and 12-hour waits, each of 24 files"
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/ae (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/ae"
+    },
+    {
+     "label": "03_data_quality_log.md, line 125",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L125"
+    }
+   ]
+  },
+  {
+   "source": "ho",
+   "fixed_in": [
+    1
+   ],
+   "layer": "Power Query",
+   "rows": null,
+   "of": null,
+   "fixes": [],
+   "status": "clean",
+   "id": "HO-13",
+   "file": "Waiting list quarter-end CSVs (9 files)",
+   "column": "Waiting list, within 18 weeks",
+   "kind": "arithmetic",
+   "title": "Waiting list matches NHS England’s figures: checked",
+   "raw": "",
+   "expected": "",
+   "wrong": "Nothing. The waiting list built in the model equals the England list in all 9 files, and the share within 18 weeks is within 0.1 points of NHS England’s published figure every quarter.",
+   "detected": "Model totals compared with the England list in each file and with NHS England’s statistical press notices.",
+   "impact": "The waiting list findings rest on figures that match the official statistics. NHS England adds estimates for trusts that did not submit, which is the likely reason for the gap in the three quarters without RHQ.",
+   "spec": {
+    "type": "clean",
+    "query": "Model waiting list vs England list, each of 9 quarter ends\n% within 18 weeks vs published figure"
+   },
+   "cites": [
+    {
+     "label": "01_data/raw/rtt_zip (raw files)",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/tree/HEAD/01_data/raw/rtt_zip"
+    },
+    {
+     "label": "03_data_quality_log.md, line 100",
+     "url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md?plain=1#L100"
+    }
+   ]
+  },
+  {
    "id": "WH-01",
    "source": "wh",
    "fixed_in": [

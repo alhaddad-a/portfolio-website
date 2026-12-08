@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investigations | Abdullah Alhaddad, Data Analyst</title>
-<meta name="description" content="46 real data quality problems found in my projects, each with the evidence, the fix and how it was verified.">
+<meta name="description" content="53 real data problems found in my projects, plus 6 checks that passed, each with the evidence and how it was verified.">
 <meta name="author" content="Abdullah Alhaddad">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://alhaddad-a.vercel.app/investigations/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Abdullah Alhaddad">
 <meta property="og:title" content="Investigations | Abdullah Alhaddad, Data Analyst">
-<meta property="og:description" content="46 real data quality problems found in my projects, each with the evidence, the fix and how it was verified.">
+<meta property="og:description" content="53 real data problems found in my projects, plus 6 checks that passed, each with the evidence and how it was verified.">
 <meta property="og:url" content="https://alhaddad-a.vercel.app/investigations/">
 <meta property="og:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Investigations | Abdullah Alhaddad, Data Analyst">
-<meta name="twitter:description" content="46 real data quality problems found in my projects, each with the evidence, the fix and how it was verified.">
+<meta name="twitter:description" content="53 real data problems found in my projects, plus 6 checks that passed, each with the evidence and how it was verified.">
 <meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
 <meta name="theme-color" content="#f4f3ee">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -49,17 +49,33 @@
     </header>
     <section id="register" aria-label="Investigations">
       <div class="filters" role="search" aria-label="Filter investigations">
-  <label><span>Project</span><select id="f-case"><option value="">All projects</option><option value="2">Harborview Bank Analytics</option><option value="3">Healthcare Lakehouse</option><option value="4">SQL Server Data Warehouse</option><option value="5">Databricks Medallion Pipeline</option></select></label>
+  <label><span>Project</span><select id="f-case"><option value="">All projects</option><option value="1">Hospital Operations Analytics</option><option value="2">Harborview Bank Analytics</option><option value="3">Healthcare Lakehouse</option><option value="4">SQL Server Data Warehouse</option><option value="5">Databricks Medallion Pipeline</option></select></label>
   <label><span>Status</span><select id="f-status"><option value="">Any status</option><option value="resolved">Resolved</option><option value="clean">Checked · clean</option><option value="reopened">Reopened</option><option value="open">Open</option><option value="limitation">Known limitation</option></select></label>
-  <p class="f-count" aria-live="polite">Showing <span data-count>46</span> of 46</p>
+  <p class="f-count" aria-live="polite">Showing <span data-count>59</span> of 59</p>
   <button type="button" class="f-reset" hidden>Clear filters</button>
 </div>
-      <ol class="iv-list" id="r-list" data-preview="6"><li class="iv" data-src="4 5" data-status="resolved">
-  <a href="/register/wh-01/">
-    <span class="iv-id">WH-01</span>
-    <span class="iv-raw"><code class="raw"><span class="sp"> </span>Jon</code></span>
-    <span class="iv-title">Spaces before and after customer names</span>
-    <span class="iv-proj">SQL Server warehouse · Databricks pipeline</span>
+      <ol class="iv-list" id="r-list" data-preview="6"><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-01/">
+    <span class="iv-id">HO-01</span>
+    <span class="iv-raw"><code class="raw">MSitAE-FEBRUARY-2026</code></span>
+    <span class="iv-title">England total row labelled differently in one file</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="2" data-status="resolved">
+  <a href="/register/hb-04/">
+    <span class="iv-id">HB-04</span>
+    <span class="iv-raw"><code class="raw">1900-01-01</code></span>
+    <span class="iv-title">Customers aged 126</span>
+    <span class="iv-proj">Harborview Bank</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-06/">
+    <span class="iv-id">HO-06</span>
+    <span class="iv-raw"><code class="raw">0</code></span>
+    <span class="iv-title">Zero beds that mean a missing return</span>
+    <span class="iv-proj">Hospital operations</span>
     <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
   </a>
 </li><li class="iv" data-src="4 5" data-status="resolved">
@@ -79,14 +95,6 @@
     <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
   </a>
 </li><li class="iv" data-src="2" data-status="resolved">
-  <a href="/register/hb-04/">
-    <span class="iv-id">HB-04</span>
-    <span class="iv-raw"><code class="raw">1900-01-01</code></span>
-    <span class="iv-title">Customers aged 126</span>
-    <span class="iv-proj">Harborview Bank</span>
-    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
-  </a>
-</li><li class="iv" data-src="2" data-status="resolved">
   <a href="/register/hb-12/">
     <span class="iv-id">HB-12</span>
     <span class="iv-raw"><code class="raw">17/12/2022</code></span>
@@ -94,13 +102,101 @@
     <span class="iv-proj">Harborview Bank</span>
     <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
   </a>
-</li><li class="iv" data-src="3" data-status="clean">
-  <a href="/register/hc-05/">
-    <span class="iv-id">HC-05</span>
+</li><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-02/">
+    <span class="iv-id">HO-02</span>
+    <span class="iv-raw"><code class="raw">NHS ENGLAND MIDLANDS<del><span class="sp"> </span></del></code></span>
+    <span class="iv-title">Trailing space on region names</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-03/">
+    <span class="iv-id">HO-03</span>
+    <span class="iv-raw"><code class="raw">RAP</code></span>
+    <span class="iv-title">A trust merger that would look like a jump in volume</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-04/">
+    <span class="iv-id">HO-04</span>
+    <span class="iv-raw"><code class="raw">Learning Disability</code></span>
+    <span class="iv-title">A column renamed in the last two files</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-05/">
+    <span class="iv-id">HO-05</span>
+    <span class="iv-raw"><code class="raw">2531.74</code></span>
+    <span class="iv-title">Two bed counts far from the trust’s own level</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-07/">
+    <span class="iv-id">HO-07</span>
+    <span class="iv-raw"><code class="raw">Weekly snaphot metric</code></span>
+    <span class="iv-title">A typo that splits one label in two</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-08/">
+    <span class="iv-id">HO-08</span>
+    <span class="iv-raw"><code class="raw">#N/A</code></span>
+    <span class="iv-title">Dashes and #N/A where numbers should be</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-09/">
+    <span class="iv-id">HO-09</span>
+    <span class="iv-raw"><code class="raw">1936</code></span>
+    <span class="iv-title">Single-day spikes six to ten times a trust’s usual level</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-10/">
+    <span class="iv-id">HO-10</span>
+    <span class="iv-raw"><code class="raw">#N/A</code></span>
+    <span class="iv-title">Rows published twice across monthly files</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="resolved">
+  <a href="/register/ho-11/">
+    <span class="iv-id">HO-11</span>
+    <span class="iv-raw"><code class="raw">RHQ</code></span>
+    <span class="iv-title">A large trust missing from the last three quarters</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="clean">
+  <a href="/register/ho-12/">
+    <span class="iv-id">HO-12</span>
     <span class="iv-raw"><span class="zero-cell">0 rows returned</span></span>
-    <span class="iv-title">Bill payments add up to the total: checked</span>
-    <span class="iv-proj">Healthcare lakehouse</span>
+    <span class="iv-title">England totals match the sum of providers: checked</span>
+    <span class="iv-proj">Hospital operations</span>
     <span class="iv-st"><span class="st st-clean"><i aria-hidden="true"></i>Checked · clean</span></span>
+  </a>
+</li><li class="iv" data-src="1" data-status="clean">
+  <a href="/register/ho-13/">
+    <span class="iv-id">HO-13</span>
+    <span class="iv-raw"><span class="zero-cell">0 rows returned</span></span>
+    <span class="iv-title">Waiting list matches NHS England’s figures: checked</span>
+    <span class="iv-proj">Hospital operations</span>
+    <span class="iv-st"><span class="st st-clean"><i aria-hidden="true"></i>Checked · clean</span></span>
+  </a>
+</li><li class="iv" data-src="4 5" data-status="resolved">
+  <a href="/register/wh-01/">
+    <span class="iv-id">WH-01</span>
+    <span class="iv-raw"><code class="raw"><span class="sp"> </span>Jon</code></span>
+    <span class="iv-title">Spaces before and after customer names</span>
+    <span class="iv-proj">SQL Server warehouse · Databricks pipeline</span>
+    <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
   </a>
 </li><li class="iv" data-src="4" data-status="resolved">
   <a href="/register/wh-02/">
@@ -253,6 +349,14 @@
     <span class="iv-title">Admissions with no admission date</span>
     <span class="iv-proj">Healthcare lakehouse</span>
     <span class="iv-st"><span class="st st-resolved"><i aria-hidden="true"></i>Resolved</span></span>
+  </a>
+</li><li class="iv" data-src="3" data-status="clean">
+  <a href="/register/hc-05/">
+    <span class="iv-id">HC-05</span>
+    <span class="iv-raw"><span class="zero-cell">0 rows returned</span></span>
+    <span class="iv-title">Bill payments add up to the total: checked</span>
+    <span class="iv-proj">Healthcare lakehouse</span>
+    <span class="iv-st"><span class="st st-clean"><i aria-hidden="true"></i>Checked · clean</span></span>
   </a>
 </li><li class="iv" data-src="3" data-status="clean">
   <a href="/register/hc-06/">
@@ -424,7 +528,7 @@
   </a>
 </li></ol>
       <p class="r-empty" hidden>Nothing matches these filters.</p>
-      <p class="r-more-wrap" hidden><button type="button" class="btn btn-line" data-show-all>View all 46 investigations</button></p>
+      <p class="r-more-wrap" hidden><button type="button" class="btn btn-line" data-show-all>View all 59 investigations</button></p>
     </section>
   </div>
 </main>

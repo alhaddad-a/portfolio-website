@@ -148,7 +148,8 @@ PROJECTS = [
             ("Management memo (PDF)", "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/04_outputs/hospital-operations-management-memo.pdf"),
         ],
         "log_url": "https://github.com/alhaddad-a/hospital-operations-analytics/blob/HEAD/02_documentation/03_data_quality_log.md",
-        "log_text": "See the 42 data problems logged for this project on GitHub",
+        "log_text": "Full data quality log on GitHub",
+        "log_total": "42",
         "metrics": [("118", "acute trusts"), ("42", "data issues logged"), ("6", "report pages")],
         "diagram": [],
         "facts": [("Tool", "Power BI Desktop (Import mode)"), ("Data", "NHS England open data, April 2024 to March 2026"), ("Output", "6-page report and management memo")],
@@ -645,7 +646,7 @@ BY_ID = {e["id"]: e for e in ENTRIES}
 PERSONAL = ""
 
 SHORT = ["Hospital operations", "Harborview Bank", "Healthcare lakehouse", "SQL Server warehouse", "Databricks pipeline"]
-SOURCE_OF = {"wh": [4, 5], "hc": [3], "hb": [2]}
+SOURCE_OF = {"ho": [1], "wh": [4, 5], "hc": [3], "hb": [2]}
 KIND = {
     "whitespace": "Whitespace", "codes": "Inconsistent codes", "keys": "Keys and identifiers",
     "duplicates": "Duplicates", "missing": "Missing values", "impossible": "Impossible values",
@@ -803,7 +804,7 @@ def projects_of(e: dict) -> str:
 
 
 # Shown first on the Investigations page: one clear example from each kind of source.
-FEATURED_INV = ["WH-01", "WH-15", "HC-04", "HB-04", "HB-12", "HC-05"]
+FEATURED_INV = ["HO-01", "HB-04", "HO-06", "WH-15", "HC-04", "HB-12"]
 
 
 def register_rows(entries: list[dict]) -> str:
@@ -1250,7 +1251,7 @@ def page_investigations() -> str:
     jsonld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": SITE_URL + "/investigations/",
                "name": f"Data Quality Investigations | {NAME}", "mainEntity": {"@id": PERSON_ID}}]
     return head(f"Investigations | {NAME}, {ROLE}",
-                f"{len(ENTRIES)} real data quality problems found in my projects, each with the evidence, the fix and how it was verified.",
+                f"{sum(e['status'] != 'clean' for e in ENTRIES)} real data problems found in my projects, plus {sum(e['status'] == 'clean' for e in ENTRIES)} checks that passed, each with the evidence and how it was verified.",
                 "/investigations/", jsonld) + chrome("investigations") + f"""
 <main id="main" class="inv-page">
   <div class="wrap">
@@ -1350,7 +1351,11 @@ def details_html(idx: int, keys: list[str]) -> str:
         out.append(f'<details class="more"><summary>{escape(t)}</summary><div class="prose">{expand_shots(h)}</div></details>')
     p = PROJECTS[idx - 1]
     if p.get("log_url"):
-        inv = f'<p class="inv-link"><a href="{p["log_url"]}" target="_blank" rel="noopener">{escape(p["log_text"])} <span aria-hidden="true">↗</span></a></p>'
+        es = entries_for(idx)
+        nprob = sum(e["status"] != "clean" for e in es)
+        nchk = len(es) - nprob
+        inv = (f'<p class="inv-link"><a href="/investigations/?case={idx}#register">See {nprob} of the {p["log_total"]} logged data problems, and {nchk} checks that passed <span aria-hidden="true">→</span></a></p>'
+               f'<p class="inv-link"><a href="{p["log_url"]}" target="_blank" rel="noopener">{escape(p["log_text"])} <span aria-hidden="true">↗</span></a></p>')
     else:
         es = entries_for(idx)
         fixed = sum(e["status"] in ("resolved", "reopened") for e in es)
@@ -1601,7 +1606,6 @@ def page_contact() -> str:
       <li><span>LinkedIn</span><a href="{LINKEDIN}" target="_blank" rel="me noopener">abdullah-alhaddad ↗</a></li>
       <li><span>GitHub</span><a href="{GITHUB}" target="_blank" rel="me noopener">alhaddad-a ↗</a></li>
       <li><span>WhatsApp</span><a href="{WHATSAPP}" target="_blank" rel="noopener">Send a message ↗</a></li>
-      <li><span>Phone</span><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
       <li><span>Based in</span><span class="ch-v">{LOCATION}</span></li>
     </ul>
   </div>

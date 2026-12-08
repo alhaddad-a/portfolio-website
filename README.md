@@ -1,121 +1,47 @@
-# Abdullah Alhaddad — Data Engineer Portfolio
+# Abdullah Alhaddad | Data Analyst Portfolio
 
-Personal portfolio: <https://alhaddad-a.vercel.app>
+Live site: <https://alhaddad-a.vercel.app>
 
-A fast, **fully static** site. Every page is plain HTML with all content inside it,
-so search engines can read it without running JavaScript.
+I'm a data analyst based in Ankara, Türkiye. I take a business question, clean and check the data behind it, and explain what it shows in a report or a short memo a manager can act on. This repository holds the code for my portfolio website.
+
+## Projects on the site
+
+| # | Project | Tools | What it shows |
+|---|---|---|---|
+| 1 | [Hospital Operations Analytics](https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/) | Power BI, Power Query, DAX | NHS England data for 118 acute trusts: 12-hour waits for a bed rose 7.3% while A&E demand rose 2.2%, and discharge slowed |
+| 2 | [Harborview Bank Analysis](https://alhaddad-a.vercel.app/projects/harborview-bank-analysis/) | Power BI, Power Query, DAX | A fee rise added income, but credit losses in one region turned the bank's 2025 result negative |
+| 3 | [Healthcare Lakehouse](https://alhaddad-a.vercel.app/projects/healthcare-lakehouse/) | Databricks, PySpark, Delta Lake | Five years of admission and billing files validated and turned into KPI tables |
+| 4 | [SQL Server Data Warehouse](https://alhaddad-a.vercel.app/projects/sql-data-warehouse/) | SQL Server, T-SQL | CRM and ERP exports merged into a tested star schema |
+| 5 | [Databricks Medallion Pipeline](https://alhaddad-a.vercel.app/projects/databricks-medallion-pipeline/) | Databricks, PySpark, Unity Catalog | The same CRM and ERP integration rebuilt as a lakehouse |
+
+Each case study covers the question, the findings, how the data was cleaned and modelled, and how the results were checked. The [Investigations](https://alhaddad-a.vercel.app/investigations/) page lists the real data problems found in these projects, each with the evidence, the fix and how it was verified.
+
+## How the site is built
+
+- A static site: every page is plain HTML, so it loads fast and search engines can read it without running JavaScript.
+- `build.py` (Python, standard library only) holds the content and generates every page into `public/`.
+- `content/register.json` holds the data-problem register used by the Investigations pages.
+- Hosted on Vercel, which redeploys on every push to this repository.
 
 ```
-build.py              ← site settings, project write-ups, certificates, and all rendering
-content/register.json ← every data investigation, with counts and citations
-tools/                ← scripts that re-derive every count from the public project repos
-public/               ← the website that gets deployed
-  index.html            homepage: who I am + the four projects (generated)
-  projects/             projects showcase + one case study per project (URLs unchanged)
-  investigations/       the list of data investigations, filterable (generated)
-  register/*/           one page per investigation (generated)
-  about/, certificates/, contact/, 404.html, sitemap.xml, robots.txt (generated)
-  assets/css/style.css  the whole design
-  assets/js/main.js     investigation filters only (the site works without JS)
-  assets/img/           photo, project images, share image, icons
-vercel.json           ← hosting config: security headers, caching, redirects
+build.py               site content and page generation
+content/register.json  data problems found in the projects
+public/                the generated website
+vercel.json            hosting settings and security headers
 ```
 
-## Design
+## Run it locally
 
-A simple personal portfolio: projects first, technical depth only when the visitor asks for it.
+```
+python build.py
+cd public
+python -m http.server 8000
+```
 
-- **Look.** Warm cream paper, dark ink, Source Serif 4 headlines, system sans for reading,
-  IBM Plex Mono only for data values, file names and code. One muted yellow accent; thin rules, no cards-everywhere.
-- **Homepage.** Name, role, one headline, two sentences, then the four projects with real previews
-  (star schema, notebook stages, the repo's data-flow diagram, a report screenshot).
-- **Case studies.** Intro → architecture → what I built → results → technologies, with each project
-  laid out for its own material. SQL, tables and long write-ups sit in expandable
-  "Evidence and technical details" sections. Nothing was deleted, only tucked away.
-- **Investigations.** A secondary page: ID, raw value, title, project and status, six shown at first.
-  Each entry page reads as a short case study: what was wrong, evidence, detection, impact, fix, verification, references.
+Then open <http://localhost:8000>.
 
-## Editing content
+## Contact
 
-1. Register entries: edit `content/register.json`, or regenerate it with `tools/` (see `tools/README.md`).
-   Everything else: edit the CONTENT section of `build.py`.
-2. Run `python build.py` (Python 3.8+, no packages needed).
-3. Commit and push. Vercel redeploys automatically.
-
-> Don't edit the generated `.html` files by hand. The next build overwrites them.
-
-To add a project: add an entry to `PROJECTS`, `CARDS`, `INTROS` and `SHORT`, a `profile_N()` function,
-a case in `preview()`, and any investigations to the register.
-
-Preview locally: `cd public && python -m http.server 8000` → <http://localhost:8000>
-
-## Deploying (Vercel)
-
-`vercel.json` already tells Vercel everything: no install, no build, serve `public/`.
-In Vercel, the project only needs to be connected to this GitHub repo:
-
-**Vercel dashboard → your project (alhaddad-a) → Settings → Git → Connect Git Repository →
-`alhaddad-a/portfolio-website`.** (Disconnect the old `portfolio-website_temp` first.)
-Under *Settings → Build and Deployment*, set Framework Preset to **Other** and turn off any
-overrides; `vercel.json` takes care of the rest.
-
-If you move to a custom domain, change `SITE_URL` at the top of `build.py` and rebuild so
-canonical URLs, sitemap and structured data point to the new domain.
-
-## Security
-
-The site is static: no server code, no database, no forms, no npm dependencies, and no
-secrets. That leaves almost nothing to attack. On top of that:
-
-| Protection | Where |
-|---|---|
-| **Strict Content-Security-Policy.** Only this site's own scripts, styles, fonts and images can load. No inline scripts or styles, no third parties. It blocks injected code (XSS) even if something slips in. | `vercel.json` |
-| **HSTS.** Browsers always use HTTPS. | `vercel.json` |
-| **Clickjacking protection.** The site can't be framed (`frame-ancestors 'none'`, `X-Frame-Options: DENY`). | `vercel.json` |
-| `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, and a `Permissions-Policy` that turns off the camera, microphone, location and other sensors. | `vercel.json` |
-| **Self-hosted fonts.** No requests to Google Fonts, so visitors' IPs aren't shared with third parties. | `public/assets/fonts/` |
-| **External links** use `rel="noopener"`. | `build.py` |
-| **Images are stripped of EXIF metadata** (no camera or location data). The full-size original isn't committed. | `public/assets/img/` |
-| **`/.well-known/security.txt`** tells researchers how to report a problem. | generated |
-
-After deploying, you can check the grade at <https://securityheaders.com> and
-<https://developer.mozilla.org/en-US/observatory>.
-
-Keep it that way:
-- Never commit `.env` files, API keys or passwords. The site needs none.
-- If you add a third-party script (analytics, for example), add its domain to the
-  Content-Security-Policy in `vercel.json`, or the browser will block it.
-- Turn on two-factor authentication for GitHub and Vercel. Whoever controls those accounts controls the site.
-
----
-
-## Getting the site onto Google — checklist
-
-What the code already handles, and what only you can do:
-
-| # | Reason a portfolio doesn't appear | Status |
-|---|---|---|
-| 1 | Google hasn't indexed it yet | **You:** request indexing in Search Console (step B). It can take a few days to a few weeks. |
-| 2 | Not submitted to Search Console | Verification ✅ kept. **You:** submit the new sitemap (step B). |
-| 3 | `noindex` tag | ✅ Every page has `robots: index, follow` (only `404.html` is `noindex`, which is correct). |
-| 4 | robots.txt blocks Google | ✅ `robots.txt` allows everything and links to the sitemap. |
-| 5 | Weak SEO | ✅ A unique `<title>` and meta description per page, one `<h1>`, a semantic heading order, canonical URLs, Open Graph/Twitter cards, and structured data (`Person`, `ProfilePage`, `WebSite`, `BreadcrumbList`, `SoftwareSourceCode`). |
-| 6 | Too little content | ✅ About 960 words on the homepage plus three 400–550-word case studies built from the real project repos. |
-| 7 | No external links | **You:** steps C–D below. The site links out to LinkedIn and GitHub with `rel="me"`, and structured data lists both under `sameAs`. |
-| 8 | Technical problems | ✅ Static HTML (the old site was an empty `<div id="root">` until JavaScript ran), a 27 KB portrait instead of 1.9 MB, a real 404 status instead of a catch-all rewrite, a share image that exists, and a layout that works at 360px wide. |
-
-**A. Verify ownership.** ✅ Already done: your existing Search Console verification tag for
-`alhaddad-a.vercel.app` is kept in `GOOGLE_SITE_VERIFICATION` in `build.py`.
-
-**B. Submit the sitemap.** In Search Console → *Sitemaps* → enter `sitemap.xml` → *Submit*.
-Then use *URL inspection* on the homepage and each `/projects/...` page → *Request indexing*.
-
-**C. Link to the site from your profiles.** This is the fastest way for Google to discover the site:
-- LinkedIn → *Edit intro* → *Website*, and add it to the *Featured* section.
-- GitHub → profile *Website* field (github.com/settings/profile), plus a line in your profile README.
-- Add a link back to the matching case-study page in each project repo's README.
-
-**D. Optional extras:** Bing Webmaster Tools (it can import from Search Console), and
-a custom domain whose name matches yours.
-
-Search for `"Abdullah Alhaddad" data engineer` after indexing. Exact-name searches show up first.
+- Email: alhaddad.a.hani@gmail.com
+- LinkedIn: <https://www.linkedin.com/in/abdullah-alhaddad-76a101344/>
+- GitHub: <https://github.com/alhaddad-a>

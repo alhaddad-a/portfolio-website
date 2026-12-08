@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hospital Operations Power BI Analysis | Abdullah Alhaddad</title>
+<title>Hospital Operations Analytics (Power BI) | Abdullah Alhaddad</title>
 <meta name="description" content="Power BI case study on NHS England open data: 118 acute trusts, four sources, a star schema with five fact tables, 93 DAX measures and reconciliation checks.">
 <meta name="author" content="Abdullah Alhaddad">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Abdullah Alhaddad">
-<meta property="og:title" content="Hospital Operations Power BI Analysis | Abdullah Alhaddad">
+<meta property="og:title" content="Hospital Operations Analytics (Power BI) | Abdullah Alhaddad">
 <meta property="og:description" content="Power BI case study on NHS England open data: 118 acute trusts, four sources, a star schema with five fact tables, 93 DAX measures and reconciliation checks.">
 <meta property="og:url" content="https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/">
-<meta property="og:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
+<meta property="og:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Abdullah Alhaddad, Data Analyst">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hospital Operations Power BI Analysis | Abdullah Alhaddad">
+<meta name="twitter:title" content="Hospital Operations Analytics (Power BI) | Abdullah Alhaddad">
 <meta name="twitter:description" content="Power BI case study on NHS England open data: 118 acute trusts, four sources, a star schema with five fact tables, 93 DAX measures and reconciliation checks.">
-<meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
+<meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
 <meta name="theme-color" content="#f4f3ee">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -29,9 +29,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/source-serif-4-vf-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=e248c1c531">
+<link rel="stylesheet" href="/assets/css/style.css?v=e79f9ea6ad">
 <script src="/assets/js/theme.js?v=50f1b451e3"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Projects", "item": "https://alhaddad-a.vercel.app/projects/"}, {"@type": "ListItem", "position": 2, "name": "Hospital Operations Power BI Analysis", "item": "https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/"}]}, {"@type": "SoftwareSourceCode", "@id": "https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/#project", "name": "Hospital Operations Power BI Analysis", "description": "Power BI case study on NHS England open data: 118 acute trusts, four sources, a star schema with five fact tables, 93 DAX measures and reconciliation checks.", "url": "https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/", "codeRepository": "https://github.com/alhaddad-a/hospital-operations-analytics", "programmingLanguage": ["DAX", "Power Query M"], "keywords": "Power BI, Power Query (M), DAX, Star schema, Reconciliation checks", "author": {"@type": "Person", "@id": "https://alhaddad-a.vercel.app/#person", "name": "Abdullah Alhaddad", "url": "https://alhaddad-a.vercel.app/"}, "dateModified": "2026-12-09"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Projects", "item": "https://alhaddad-a.vercel.app/projects/"}, {"@type": "ListItem", "position": 2, "name": "Hospital Operations Analytics", "item": "https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/"}]}, {"@type": "SoftwareSourceCode", "@id": "https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/#project", "name": "Hospital Operations Analytics", "description": "Power BI case study on NHS England open data: 118 acute trusts, four sources, a star schema with five fact tables, 93 DAX measures and reconciliation checks.", "url": "https://alhaddad-a.vercel.app/projects/hospital-operations-analytics/", "codeRepository": "https://github.com/alhaddad-a/hospital-operations-analytics", "programmingLanguage": ["DAX", "Power Query M"], "keywords": "Power BI, Power Query (M), DAX, Star schema, Reconciliation checks", "author": {"@type": "Person", "@id": "https://alhaddad-a.vercel.app/#person", "name": "Abdullah Alhaddad", "url": "https://alhaddad-a.vercel.app/"}, "dateModified": "2026-12-09"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,7 +60,7 @@
   <li><b>Power Query</b><span>one cleaning path per source</span></li>
   <li><b>Star schema</b><span>5 fact tables, 4 dimensions, 1 date table</span></li>
   <li><b>DAX and report</b><span>93 measures, 6 pages and a memo</span></li>
-</ol></section><section class="pf-sec" aria-labelledby="b1"><h2 id="b1">What I built</h2><ol class="steps"><li><h3>Scope first</h3><p>Wrote ten hypotheses before looking at any values. Each one states the result that would prove it wrong.</p></li><li><h3>Clean</h3><p>Logged 42 data issues. 31 are fixed in Power Query and 11 are handled in the model, the measures or the report.</p></li><li><h3>Model and measure</h3><p>Each source keeps its own grain (day, month or quarter). They meet through one date table and one trust table.</p></li><li><h3>Reconcile</h3><p>Checked key figures a second way, against published national totals or a different path through the model. A Data Checks page shows the checks inside the report.</p></li></ol></section><section class="pf-sec" aria-labelledby="t1"><h2 id="t1">Technologies</h2><ul class="tags"><li>Power BI</li><li>Power Query (M)</li><li>DAX</li><li>Star schema</li><li>Git &amp; GitHub</li></ul></section><section class="pf-sec pf-more" aria-labelledby="more-1"><h2 id="more-1">Evidence and technical details</h2><div class="more-list"><details class="more"><summary>The business question</summary><div class="prose">
+</ol></section><section class="pf-sec" aria-labelledby="b1"><h2 id="b1">What I built</h2><ol class="steps"><li><h3>Scope first</h3><p>Wrote ten hypotheses before looking at any values. Each one states the result that would prove it wrong.</p></li><li><h3>Clean</h3><p>Logged 42 data issues. 31 are fixed in Power Query and 11 are handled in the model, the measures or the report.</p></li><li><h3>Model and measure</h3><p>Each source keeps its own grain (day, month or quarter). They meet through one date table and one trust table.</p></li><li><h3>Reconcile</h3><p>Checked key figures a second way, against published national totals or a different path through the model. A Data Checks page shows the checks inside the report.</p></li></ol></section><section class="pf-sec" aria-labelledby="t1"><h2 id="t1">Technologies</h2><ul class="tags"><li>Power BI</li><li>Power Query (M)</li><li>DAX</li><li>Star schema</li><li>Git and GitHub</li></ul></section><section class="pf-sec pf-more" aria-labelledby="more-1"><h2 id="more-1">Evidence and technical details</h2><div class="more-list"><details class="more"><summary>The business question</summary><div class="prose">
 <p>I took the role of an analyst in a regional NHS operations team. The data is real; the three
 directors are a role-play. The Chief Operating Officer believed A&amp;E was overwhelmed by arrivals.
 The Director of Integrated Discharge believed beds were blocked by patients ready to go home. The
@@ -89,7 +89,7 @@ March 2026 targets were still missed: 64.3% within 18 weeks against 65%, and 1.4
 against under 1%. The gap between admitted and other patients widened from 16.7 to 19.6 points,
 and fuller beds do not explain it (correlation 0.02).</li>
 </ol>
-<figure class="shot"><img src="/assets/img/hospital-exit-960.webp" srcset="/assets/img/hospital-exit-960.webp 960w, /assets/img/hospital-exit-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px" width="1600" height="926" loading="lazy" decoding="async" alt="Exit page: Sunday discharges are less than half of Friday&#x27;s, and most long delays sit outside the hospital"><figcaption class="label">Exit page: Sunday discharges are less than half of Friday&#x27;s, and most long delays sit outside the hospital</figcaption></figure>
+<figure class="shot"><img src="/assets/img/hospital-exit-960.webp" srcset="/assets/img/hospital-exit-960.webp 960w, /assets/img/hospital-exit-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px" width="1600" height="926" loading="lazy" decoding="async" alt="Exit page: Sunday discharges are less than half of Friday’s, and most long delays sit outside the hospital"><figcaption class="label">Exit page: Sunday discharges are less than half of Friday’s, and most long delays sit outside the hospital</figcaption></figure>
 <p><strong>Verdict:</strong> patients are stuck after the decision to admit, and the clearest
 measurable change is slower discharge, not more arrivals.</p></div></details><details class="more"><summary>Data cleaning in Power Query</summary><div class="prose">
 <p>The four collections differ in layout, encoding and naming, and some files changed during the
@@ -97,7 +97,7 @@ two years. Every issue is logged with how it was found, the rows affected and th
 in Power Query and 11 are handled in the model, the measures or the report. Examples:</p>
 <ul>
 <li>The February 2026 A&amp;E file labels its England total row differently from the other 23 files.
-Filtering on one label would have doubled England's figures for that month.</li>
+Filtering on one label would have doubled England’s figures for that month.</li>
 <li>14 bed returns show zero beds in every sector. They are missing submissions, not empty
 hospitals, so they are set to blank and flagged.</li>
 <li>Two discharge files use a different text encoding, and some metric names contain invisible

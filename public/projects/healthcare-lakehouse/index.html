@@ -13,7 +13,7 @@
 <meta property="og:title" content="Healthcare Lakehouse on Databricks | Abdullah Alhaddad">
 <meta property="og:description" content="Healthcare data pipeline on Databricks with PySpark and Delta Lake: 14 source files, 7 quality checks and Gold KPI tables for hospital revenue.">
 <meta property="og:url" content="https://alhaddad-a.vercel.app/projects/healthcare-lakehouse/">
-<meta property="og:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
+<meta property="og:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Abdullah Alhaddad, Data Analyst">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Healthcare Lakehouse on Databricks | Abdullah Alhaddad">
 <meta name="twitter:description" content="Healthcare data pipeline on Databricks with PySpark and Delta Lake: 14 source files, 7 quality checks and Gold KPI tables for hospital revenue.">
-<meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image.jpg">
+<meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
 <meta name="theme-color" content="#f4f3ee">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/source-serif-4-vf-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=e248c1c531">
+<link rel="stylesheet" href="/assets/css/style.css?v=e79f9ea6ad">
 <script src="/assets/js/theme.js?v=50f1b451e3"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Projects", "item": "https://alhaddad-a.vercel.app/projects/"}, {"@type": "ListItem", "position": 2, "name": "Healthcare Lakehouse on Databricks", "item": "https://alhaddad-a.vercel.app/projects/healthcare-lakehouse/"}]}, {"@type": "SoftwareSourceCode", "@id": "https://alhaddad-a.vercel.app/projects/healthcare-lakehouse/#project", "name": "Healthcare Lakehouse on Databricks", "description": "Healthcare data pipeline on Databricks with PySpark and Delta Lake: 14 source files, 7 quality checks and Gold KPI tables for hospital revenue.", "url": "https://alhaddad-a.vercel.app/projects/healthcare-lakehouse/", "codeRepository": "https://github.com/alhaddad-a/healthcare-lakehouse-databricks", "programmingLanguage": ["Python", "SQL"], "keywords": "Databricks, PySpark, Spark SQL, Delta Lake, Power BI", "author": {"@type": "Person", "@id": "https://alhaddad-a.vercel.app/#person", "name": "Abdullah Alhaddad", "url": "https://alhaddad-a.vercel.app/"}, "dateModified": "2026-12-09"}]}</script>
 </head>
@@ -49,7 +49,7 @@
       <p class="pf-intro">Hospitals keep admissions, billing and reference data in separate places, often as yearly extracts. This lakehouse stitches fourteen files together once, validates them, and publishes answers as tables a BI tool can read.</p>
       <p class="pf-links"><a class="btn btn-line" href="https://github.com/alhaddad-a/healthcare-lakehouse-databricks" target="_blank" rel="noopener">Source code on GitHub ↗</a></p>
     </header>
-    <section class="pf-sec" aria-labelledby="a3"><h2 id="a3">Architecture</h2><figure class="fig fig-img"><div class="pv pv-3"><img src="/assets/img/healthcare-data-flow-960.webp" srcset="/assets/img/healthcare-data-flow-960.webp 960w, /assets/img/healthcare-data-flow-1600.webp 1600w" sizes="(max-width: 1100px) 100vw, 1040px" width="1600" height="1067" loading="lazy" decoding="async" alt="Data flow diagram from the project repository: 14 CSV files through Bronze and Silver into five Gold KPI tables"></div><figcaption>The data-flow diagram from the project repository. <a href="/assets/img/healthcare-data-flow-1600.webp">Open full size</a></figcaption></figure></section><section class="pf-sec" aria-labelledby="b3"><h2 id="b3">What I built</h2><ol class="steps"><li><h3>Consolidate</h3><p>Combined five years of admission and billing extracts with the patient, doctor, hospital and procedure files.</p></li><li><h3>Validate</h3><p>Silver notebooks check nulls, duplicates, business keys, whitespace, allowed values, money and formats. Incomplete records go to quarantine tables instead of being deleted.</p></li><li><h3>Publish</h3><p>Five Gold tables answer one manager question each, such as revenue by hospital or admissions by year.</p></li></ol></section><section class="pf-sec" aria-labelledby="r3"><h2 id="r3">Results</h2><p class="lead-s">Rows in each source, and rows in Silver after validation:</p><ol class="flow-list"><li><p class="fl-h"><code>patients</code></p><p class="fl-n"><span>100,100</span><span class="arr" aria-hidden="true">→</span><span>99,949</span></p><p class="fl-d">100 exact duplicates removed; 51 patients without a city set aside in <code>patients_missing_city</code>.</p></li><li><p class="fl-h"><code>admissions, 5 yearly files</code></p><p class="fl-n"><span>500,000</span><span class="arr" aria-hidden="true">→</span><span>499,895</span></p><p class="fl-d">105 admissions without a date set aside in <code>admissions_missing_date</code>.</p></li><li><p class="fl-h"><code>billing, 5 yearly files</code></p><p class="fl-n"><span>500,000</span><span class="arr" aria-hidden="true">→</span><span>500,000</span></p><p class="fl-d">Amounts rounded to two decimals.</p></li><li><p class="fl-h"><code>doctors, hospitals, procedures</code></p><p class="fl-n"><span>6,500</span><span class="arr" aria-hidden="true">→</span><span>6,500</span></p><p class="fl-d">Same row count in Silver.</p></li></ol></section><section class="pf-sec" aria-labelledby="t3"><h2 id="t3">Technologies</h2><ul class="tags"><li>Databricks</li><li>PySpark</li><li>Spark SQL</li><li>Delta Lake</li><li>Unity Catalog</li><li>Python</li><li>Git &amp; GitHub</li></ul></section><section class="pf-sec pf-more" aria-labelledby="more-3"><h2 id="more-3">Evidence and technical details</h2><div class="more-list"><details class="more"><summary>Data sources</summary><div class="prose">
+    <section class="pf-sec" aria-labelledby="a3"><h2 id="a3">Architecture</h2><figure class="fig fig-img"><div class="pv pv-3"><img src="/assets/img/healthcare-data-flow-960.webp" srcset="/assets/img/healthcare-data-flow-960.webp 960w, /assets/img/healthcare-data-flow-1600.webp 1600w" sizes="(max-width: 1100px) 100vw, 1040px" width="1600" height="1067" loading="lazy" decoding="async" alt="Data flow diagram from the project repository: 14 CSV files through Bronze and Silver into five Gold KPI tables"></div><figcaption>The data-flow diagram from the project repository. <a href="/assets/img/healthcare-data-flow-1600.webp">Open full size</a></figcaption></figure></section><section class="pf-sec" aria-labelledby="b3"><h2 id="b3">What I built</h2><ol class="steps"><li><h3>Consolidate</h3><p>Combined five years of admission and billing extracts with the patient, doctor, hospital and procedure files.</p></li><li><h3>Validate</h3><p>Silver notebooks check nulls, duplicates, business keys, whitespace, allowed values, money and formats. Incomplete records go to quarantine tables instead of being deleted.</p></li><li><h3>Publish</h3><p>Five Gold tables answer one manager question each, such as revenue by hospital or admissions by year.</p></li></ol></section><section class="pf-sec" aria-labelledby="r3"><h2 id="r3">Results</h2><p class="lead-s">Rows in each source, and rows in Silver after validation:</p><ol class="flow-list"><li><p class="fl-h"><code>patients</code></p><p class="fl-n"><span>100,100</span><span class="arr" aria-hidden="true">→</span><span>99,949</span></p><p class="fl-d">100 exact duplicates removed; 51 patients without a city set aside in <code>patients_missing_city</code>.</p></li><li><p class="fl-h"><code>admissions, 5 yearly files</code></p><p class="fl-n"><span>500,000</span><span class="arr" aria-hidden="true">→</span><span>499,895</span></p><p class="fl-d">105 admissions without a date set aside in <code>admissions_missing_date</code>.</p></li><li><p class="fl-h"><code>billing, 5 yearly files</code></p><p class="fl-n"><span>500,000</span><span class="arr" aria-hidden="true">→</span><span>500,000</span></p><p class="fl-d">Amounts rounded to two decimals.</p></li><li><p class="fl-h"><code>doctors, hospitals, procedures</code></p><p class="fl-n"><span>6,500</span><span class="arr" aria-hidden="true">→</span><span>6,500</span></p><p class="fl-d">Same row count in Silver.</p></li></ol></section><section class="pf-sec" aria-labelledby="t3"><h2 id="t3">Technologies</h2><ul class="tags"><li>Databricks</li><li>PySpark</li><li>Spark SQL</li><li>Delta Lake</li><li>Unity Catalog</li><li>Python</li><li>Git and GitHub</li></ul></section><section class="pf-sec pf-more" aria-labelledby="more-3"><h2 id="more-3">Evidence and technical details</h2><div class="more-list"><details class="more"><summary>Data sources</summary><div class="prose">
 <ul>
 <li><strong>Clinical (EHR):</strong> patients, doctors, and admissions split into yearly files for 2021–2025.</li>
 <li><strong>Financial:</strong> billing, also yearly for 2021–2025.</li>
@@ -59,7 +59,7 @@
 creates the <code>bronze</code>, <code>silver</code> and <code>gold</code> schemas and the volume
 the raw CSVs are uploaded to.</p></div></details><details class="more"><summary>Silver: validation</summary><div class="prose">
 <p>Bronze keeps the files exactly as received (full-refresh Delta tables). Silver is where the
-data earns trust. Across the Silver notebooks there are seven kinds of check:</p>
+checks run. Across the Silver notebooks there are seven kinds of check:</p>
 <ol>
 <li>Null validation</li>
 <li>Duplicate validation</li>
@@ -71,7 +71,7 @@ data earns trust. Across the Silver notebooks there are seven kinds of check:</p
 </ol>
 <p>Entities are integrated through business keys: admissions link to patients, doctors,
 hospitals and procedures, and billing links back to admissions.</p></div></details><details class="more"><summary>Gold: business questions</summary><div class="prose">
-<p>Each Gold table answers one question a hospital manager would actually ask:</p>
+<p>Each Gold table answers one question a hospital manager asks:</p>
 <div class="table-scroll"><table>
 <thead><tr><th>Gold table</th><th>Question it answers</th></tr></thead>
 <tbody>
@@ -80,7 +80,7 @@ hospitals and procedures, and billing links back to admissions.</p></div></detai
 <tr><td><code>revenue_by_specialty</code></td><td>Which medical specialties generate the most revenue?</td></tr>
 <tr><td><code>admissions_by_year</code></td><td>How are admissions changing over time?</td></tr>
 <tr><td><code>procedure_performance</code></td><td>Which procedures are performed most often?</td></tr>
-</tbody></table></div></div></details><details class="more"><summary>What I&#x27;d add next</summary><div class="prose">
+</tbody></table></div></div></details><details class="more"><summary>What I’d add next</summary><div class="prose">
 <ul>
 <li>Incremental loading instead of full refreshes</li>
 <li>Delta Live Tables and Databricks Workflows for scheduling</li>

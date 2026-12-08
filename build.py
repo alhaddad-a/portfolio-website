@@ -34,6 +34,7 @@ GOOGLE_SITE_VERIFICATION = "2ttHLWMo1YR8NXcPjT3yxVdfPMFLkX1mqTFv_3ep96M"
 NAME = "Abdullah Alhaddad"
 FIRST, LAST = "Abdullah", "Alhaddad"
 ROLE = "Data Analyst"
+CV_URL = "/assets/Abdullah-Alhaddad-CV.pdf"
 LOCATION = "Ankara, Türkiye"
 EMAIL = "alhaddad.a.hani@gmail.com"
 PHONE_DISPLAY = "+90 535 231 66 86"
@@ -45,7 +46,7 @@ GITHUB = "https://github.com/alhaddad-a"
 HOME_TITLE = "Abdullah Alhaddad | Data Analyst"
 HOME_DESC = (
     "Abdullah Alhaddad, Data Analyst in Ankara. Power BI case studies on NHS hospital data and a "
-    "retail bank, plus SQL Server and Databricks projects: five projects from raw data to tested answers."
+    "retail bank, plus SQL Server and Databricks projects."
 )
 
 # ---------------------------------------------------------------------------
@@ -53,7 +54,7 @@ HOME_DESC = (
 # ---------------------------------------------------------------------------
 ABOUT_LEAD = "I take a business question from raw data to a clear answer."
 ABOUT = [
-    "I'm a data analyst based in Ankara, Türkiye, with a B.Sc. in Software Engineering "
+    "I’m a data analyst based in Ankara, Türkiye, with a B.Sc. in Software Engineering "
     "(High Honors). I clean and check the data, build the model, and explain what it means "
     "in a report or a short memo that a manager can act on.",
     "My two main projects are <strong>Power BI</strong> case studies. One tests three competing "
@@ -62,9 +63,9 @@ ABOUT = [
     "an argument at a simulated bank: a fee rise added income, but credit losses in one region "
     "turned the year negative. I also built the data side myself: a <strong>SQL Server</strong> "
     "data warehouse and <strong>Databricks</strong> pipelines with PySpark and Delta Lake.",
-    "I care about the parts that make numbers trustworthy: every data problem logged with how "
-    "it was found and fixed, checks with a known right answer, and limits stated plainly. "
-    "I'm open to data analyst internships and junior roles.",
+    "I log every data problem with how it was found and fixed, test my checks against a known "
+    "answer, and state the limits of the data next to the findings. "
+    "I’m open to data analyst internships and junior roles.",
 ]
 
 FACTS = [
@@ -89,14 +90,14 @@ TOOLKIT = [
                               ("Referential-integrity checks", [2, 4]), ("Idempotent, re-runnable loads", [3, 4, 5]),
                               ("Reconciliation checks", [1, 2])]),
     ("Analytics", [("Power BI", [1, 2]), ("DAX", [1, 2])]),
-    ("Practice", [("Git & GitHub", [1, 2, 3, 4, 5]), ("Data catalog", [4]), ("Naming conventions", [4]),
+    ("Practice", [("Git and GitHub", [1, 2, 3, 4, 5]), ("Data catalog", [4]), ("Naming conventions", [4]),
                   ("Lineage documentation", [4])]),
 ]
 
 PRINCIPLES = [
     ("Start from the question",
      "Before looking at any values, I write down the question, the hypotheses and the result "
-     "that would prove each one wrong. That way the data is allowed to surprise me."),
+     "that would prove each one wrong."),
     ("Log every data problem",
      "Each problem is recorded with how it was found, the rows it affects and how it was fixed, "
      "so anyone can trace a number back to the raw file."),
@@ -129,8 +130,8 @@ PROJECTS = [
     {
         "slug": "hospital-operations-analytics",
         "cls": "p5",
-        "title": "Hospital Operations Power BI Analysis",
-        "seo_title": "Hospital Operations Power BI Analysis | Abdullah Alhaddad",
+        "title": "Hospital Operations Analytics",
+        "seo_title": "Hospital Operations Analytics (Power BI) | Abdullah Alhaddad",
         "summary": (
             "A Power BI analysis of NHS England data for 118 acute trusts: 12-hour waits for a bed "
             "grew more than three times as fast as A&E demand, and discharge slowed."
@@ -182,7 +183,7 @@ March 2026 targets were still missed: 64.3% within 18 weeks against 65%, and 1.4
 against under 1%. The gap between admitted and other patients widened from 16.7 to 19.6 points,
 and fuller beds do not explain it (correlation 0.02).</li>
 </ol>
-{SHOT:hospital-exit:Exit page: Sunday discharges are less than half of Friday's, and most long delays sit outside the hospital}
+{SHOT:hospital-exit:Exit page: Sunday discharges are less than half of Friday’s, and most long delays sit outside the hospital}
 <p><strong>Verdict:</strong> patients are stuck after the decision to admit, and the clearest
 measurable change is slower discharge, not more arrivals.</p>"""),
             ("cleaning", "Data cleaning in Power Query", """
@@ -191,7 +192,7 @@ two years. Every issue is logged with how it was found, the rows affected and th
 in Power Query and 11 are handled in the model, the measures or the report. Examples:</p>
 <ul>
 <li>The February 2026 A&amp;E file labels its England total row differently from the other 23 files.
-Filtering on one label would have doubled England's figures for that month.</li>
+Filtering on one label would have doubled England’s figures for that month.</li>
 <li>14 bed returns show zero beds in every sector. They are missing submissions, not empty
 hospitals, so they are set to blank and flagged.</li>
 <li>Two discharge files use a different text encoding, and some metric names contain invisible
@@ -252,11 +253,11 @@ numbers, not forecasts.</p>"""),
     {
         "slug": "harborview-bank-analysis",
         "cls": "p4",
-        "title": "Harborview Bank Power BI Analysis",
-        "seo_title": "Harborview Bank Power BI Analysis | Abdullah Alhaddad",
+        "title": "Harborview Bank Analytics",
+        "seo_title": "Harborview Bank Analytics (Power BI) | Abdullah Alhaddad",
         "summary": (
             "A Power BI analysis that settles a CFO-vs-Retail argument: fee income hit a "
-            "record, but East-region credit losses turned the bank's 2025 result negative."
+            "record, but East-region credit losses turned the bank’s 2025 result negative."
         ),
         "description": (
             "Power BI case study: 2.3M bank transactions cleaned in Power Query, modeled as a "
@@ -323,7 +324,7 @@ and logged, each with how it was found and how many rows it affected. For exampl
 <li>120 duplicate customers, 20 duplicate loans and 9,279 duplicate transactions.</li>
 <li>Two date formats in one column: a plain type change would have silently swapped day and month on 549 rows.</li>
 <li>Interest rates stored as percentages instead of decimals, and placeholder credit scores of 0 and 999.</li>
-<li>Transactions dated after the extract date, and 150 transactions on accounts that don't exist.</li>
+<li>Transactions dated after the extract date, and 150 transactions on accounts that don’t exist.</li>
 </ul>"""),
             ("model", "Data model", """
 <p>A star schema in Import mode, with auto date/time and automatic relationship detection turned
@@ -339,14 +340,14 @@ off. Every relationship is defined by hand, one-to-many and single-direction.</p
 <tr><td>Products</td><td>6</td><td>Dimension: checking, savings, card, three loan types</td></tr>
 <tr><td>Date</td><td>2,557</td><td>Marked date table, 2019–2025</td></tr>
 </tbody></table></div>
-<p>Two design decisions worth calling out:</p>
+<p>Two design decisions:</p>
 <ul>
 <li><strong>Two dates on Loans, one active.</strong> The issue date drives volume and default rate by vintage;
 the default date is an inactive relationship switched on with <code>USERELATIONSHIP</code> inside the loss measures.</li>
 <li><strong>No Branches to Customers relationship.</strong> It would create two filter paths to Loans
 (issuing branch vs. home branch), so customer geography uses Customers[Region] instead.</li>
 </ul>"""),
-            ("validation", "DAX measures & validation", """
+            ("validation", "DAX measures and validation", """
 <p>Measures are grouped into folders with descriptions, and include month-end customer snapshots,
 churn and reactivation flows, a 12-month default rate by loan vintage, and a control-group
 estimate of the closures caused by the price change.</p>
@@ -355,7 +356,7 @@ estimate of the closures caused by the price change.</p>
 must hold every month: <em>fee income = paying accounts * average fee</em>, and <em>customers at end =
 start + new + returning − leavers</em>. All checks return zero and are shown on a dedicated
 Data Checks page in the report.</p>"""),
-            ("recommendations", "Recommendations & limits", """
+            ("recommendations", "Recommendations and limits", """
 <ol>
 <li><strong>Tighten credit approval in East now:</strong> bring the share of sub-650 loans back to the
 12–16% seen elsewhere and review late East loans one by one.</li>
@@ -420,7 +421,7 @@ creates the <code>bronze</code>, <code>silver</code> and <code>gold</code> schem
 the raw CSVs are uploaded to.</p>"""),
             ("quality", "Silver: validation", """
 <p>Bronze keeps the files exactly as received (full-refresh Delta tables). Silver is where the
-data earns trust. Across the Silver notebooks there are seven kinds of check:</p>
+checks run. Across the Silver notebooks there are seven kinds of check:</p>
 <ol>
 <li>Null validation</li>
 <li>Duplicate validation</li>
@@ -433,7 +434,7 @@ data earns trust. Across the Silver notebooks there are seven kinds of check:</p
 <p>Entities are integrated through business keys: admissions link to patients, doctors,
 hospitals and procedures, and billing links back to admissions.</p>"""),
             ("gold", "Gold: business questions", """
-<p>Each Gold table answers one question a hospital manager would actually ask:</p>
+<p>Each Gold table answers one question a hospital manager asks:</p>
 <div class="table-scroll"><table>
 <thead><tr><th>Gold table</th><th>Question it answers</th></tr></thead>
 <tbody>
@@ -443,7 +444,7 @@ hospitals and procedures, and billing links back to admissions.</p>"""),
 <tr><td><code>admissions_by_year</code></td><td>How are admissions changing over time?</td></tr>
 <tr><td><code>procedure_performance</code></td><td>Which procedures are performed most often?</td></tr>
 </tbody></table></div>"""),
-            ("next", "What I'd add next", """
+            ("next", "What I’d add next", """
 <ul>
 <li>Incremental loading instead of full refreshes</li>
 <li>Delta Live Tables and Databricks Workflows for scheduling</li>
@@ -458,7 +459,7 @@ hospitals and procedures, and billing links back to admissions.</p>"""),
         "title": "SQL Server Medallion Data Warehouse",
         "seo_title": "SQL Server Data Warehouse Project | Abdullah Alhaddad",
         "summary": (
-            "An end-to-end data warehouse in Microsoft SQL Server that merges CRM and ERP "
+            "A data warehouse in Microsoft SQL Server that merges CRM and ERP "
             "exports into a star schema ready for analytics."
         ),
         "description": (
@@ -504,7 +505,7 @@ deduplicates, trims, casts types, validates values and standardizes codes across
 <code>gold.dim_customers</code>, <code>gold.dim_products</code> (SCD Type 1 catalog) and
 <code>gold.fact_sales</code>, ready for any BI tool.</li>
 </ul>"""),
-            ("lineage", "Transformations & lineage", """
+            ("lineage", "Transformations and lineage", """
 <p>Every source file is traceable to the Gold object it feeds:</p>
 <div class="table-scroll"><table>
 <thead><tr><th>Source file</th><th>Gold object</th><th>Key transformations</th></tr></thead>
@@ -524,7 +525,7 @@ deduplicates, trims, casts types, validates values and standardizes codes across
 </ul>
 <p>Scripts are idempotent (they check <code>OBJECT_ID</code> before creating objects), and the
 repo includes a <code>data_catalog.md</code> and <code>naming_conventions.md</code> so the model is
-documented, not just built.</p>"""),
+documented.</p>"""),
             ("run", "Running it", """
 <p>After creating the database, schemas and tables, the whole pipeline is two calls:</p>
 <pre><code>-- Load raw CSVs into Bronze
@@ -646,9 +647,9 @@ PERSONAL = ""
 SHORT = ["Hospital operations", "Harborview Bank", "Healthcare lakehouse", "SQL Server warehouse", "Databricks pipeline"]
 SOURCE_OF = {"wh": [4, 5], "hc": [3], "hb": [2]}
 KIND = {
-    "whitespace": "Whitespace", "codes": "Inconsistent codes", "keys": "Keys & identifiers",
+    "whitespace": "Whitespace", "codes": "Inconsistent codes", "keys": "Keys and identifiers",
     "duplicates": "Duplicates", "missing": "Missing values", "impossible": "Impossible values",
-    "format": "Format", "scale": "Scale & sign", "arithmetic": "Arithmetic", "placeholder": "Placeholders",
+    "format": "Format", "scale": "Scale and sign", "arithmetic": "Arithmetic", "placeholder": "Placeholders",
 }
 STATUS = {
     "resolved": ("Resolved", "Fixed in the pipeline, every time it runs."),
@@ -711,7 +712,7 @@ def head(title: str, desc: str, path: str, jsonld: list[dict], og_type: str = "w
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE_URL}/assets/img/og-image.jpg">
+<meta property="og:image" content="{SITE_URL}/assets/img/og-image-analyst.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{NAME}, {ROLE}">
@@ -719,7 +720,7 @@ def head(title: str, desc: str, path: str, jsonld: list[dict], og_type: str = "w
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{escape(title)}">
 <meta name="twitter:description" content="{escape(desc)}">
-<meta name="twitter:image" content="{SITE_URL}/assets/img/og-image.jpg">
+<meta name="twitter:image" content="{SITE_URL}/assets/img/og-image-analyst.jpg">
 <meta name="theme-color" content="#f4f3ee">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1172,7 +1173,8 @@ def page_home() -> str:
         <p class="hello">Hi, I’m <strong>{NAME}</strong>, a {ROLE.lower()} in {LOCATION.split(",")[0]}.</p>
         <h1 id="hero-h">I turn raw data into <mark>clear</mark> answers.</h1>
         <p class="lede">I take a business question, clean and check the data behind it, and explain what it shows in a report or a short memo a manager can act on.</p>
-        <p class="cta"><a class="btn" href="/projects/">View projects <span aria-hidden="true">→</span></a><a class="text-link" href="/investigations/">Explore my data investigations</a></p>
+        <p class="stack">Power BI · DAX · Power Query · SQL · Python · Excel</p>
+        <p class="cta"><a class="btn" href="/projects/">View projects <span aria-hidden="true">→</span></a><a class="btn btn-line" href="{CV_URL}" download>Download CV (PDF)</a><a class="text-link" href="/investigations/">See the data problems I found</a></p>
       </div>
       <div class="hero-art">{HERO_ILLUSTRATION}</div>
     </div>
@@ -1182,7 +1184,7 @@ def page_home() -> str:
     <div class="wrap">
       <header class="sec-head">
         <h2 id="work-h">Projects</h2>
-        <p>Five end-to-end projects, from raw files to tested models and reports.</p>
+        <p>Five projects, from raw files to tested models and reports.</p>
       </header>
       <ol class="tiles">{"".join(tiles)}</ol>
     </div>
@@ -1215,13 +1217,13 @@ def page_projects() -> str:
     jsonld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": SITE_URL + "/projects/",
                "name": f"Projects | {NAME}", "mainEntity": {"@id": PERSON_ID}}]
     return head(f"Projects | {NAME}, {ROLE}",
-                "Five data analysis and engineering projects: Hospital Operations Analytics, Harborview Bank Power BI Analysis, Healthcare Lakehouse, SQL Server Data Warehouse and Databricks Medallion Pipeline.",
+                "Five projects: Power BI analyses of NHS hospital data and a retail bank, a healthcare lakehouse, a SQL Server warehouse and a Databricks pipeline.",
                 "/projects/", jsonld) + chrome("projects") + f"""
 <main id="main" class="projects-page">
   <div class="wrap">
     <header class="page-head">
       <h1>Projects</h1>
-      <p>Five projects, each taking data from raw files to something people can use. The first two are Power BI analyses; the other three build the data behind them.</p>
+      <p>The first two are Power BI analyses. The other three build the data behind them.</p>
     </header>
     <div class="pj-list">{"".join(rows)}</div>
   </div>
@@ -1389,7 +1391,7 @@ def profile_hospital() -> str:
             ("Model and measure", "Each source keeps its own grain (day, month or quarter). They meet through one date table and one trust table."),
             ("Reconcile", "Checked key figures a second way, against published national totals or a different path through the model. A Data Checks page shows the checks inside the report."),
         ]), "b1")
-        + tech(["Power BI", "Power Query (M)", "DAX", "Star schema", "Git & GitHub"], "t1")
+        + tech(["Power BI", "Power Query (M)", "DAX", "Star schema", "Git and GitHub"], "t1")
         + details_html(1, ["question", "findings", "cleaning", "model", "validation", "recommendations"])
     )
 
@@ -1411,7 +1413,7 @@ def profile_1() -> str:
   </div>
   <div>{preview(4)}<p class="cap">The Gold layer: one fact table, two dimensions.</p></div>
 </div>""", "r1")
-        + tech(["Microsoft SQL Server", "T-SQL", "Stored procedures", "BULK INSERT", "SSMS", "Dimensional modeling", "Git & GitHub"], "t1")
+        + tech(["Microsoft SQL Server", "T-SQL", "Stored procedures", "BULK INSERT", "SSMS", "Dimensional modeling", "Git and GitHub"], "t1")
         + details_html(4, ["lineage", "quality", "run", "files"])
     )
 
@@ -1432,7 +1434,7 @@ JOIN   datalakehouse.gold.dim_customers c ON f.customer_key = c.customer_key
 JOIN   datalakehouse.gold.dim_products  p ON f.product_key  = p.product_key
 GROUP  BY c.country, p.product_line
 ORDER  BY total_sales DESC;</code></pre>""", "r2")
-        + tech(["Databricks", "PySpark", "Spark SQL", "Delta Lake", "Unity Catalog", "Python", "Git & GitHub"], "t2")
+        + tech(["Databricks", "PySpark", "Spark SQL", "Delta Lake", "Unity Catalog", "Python", "Git and GitHub"], "t2")
         + details_html(5, ["architecture", "silver", "gold", "ops"])
     )
 
@@ -1451,7 +1453,7 @@ def profile_3() -> str:
             ("Publish", "Five Gold tables answer one manager question each, such as revenue by hospital or admissions by year."),
         ]), "b3")
         + sec("Results", f'<p class="lead-s">Rows in each source, and rows in Silver after validation:</p><ol class="flow-list">{li}</ol>', "r3")
-        + tech(["Databricks", "PySpark", "Spark SQL", "Delta Lake", "Unity Catalog", "Python", "Git & GitHub"], "t3")
+        + tech(["Databricks", "PySpark", "Spark SQL", "Delta Lake", "Unity Catalog", "Python", "Git and GitHub"], "t3")
         + details_html(3, ["sources", "quality", "gold", "next"])
     )
 
@@ -1469,7 +1471,7 @@ def profile_4() -> str:
   <li><b>9 source files</b><span>CSV, 2023–2025</span></li>
   <li><b>Power Query</b><span>19 data problems fixed and logged</span></li>
   <li><b>Star schema</b><span>2 fact tables, 5 dimensions</span></li>
-  <li><b>DAX + report</b><span>6 pages and a memo to the CFO</span></li>
+  <li><b>DAX and report</b><span>6 pages and a memo to the CFO</span></li>
 </ol>""", "a4")
         + sec("What I built", steps_html([
             ("Scope first", "Turned each leader’s claim into neutral questions, with 14 KPIs and written hypotheses, before looking at the values."),
@@ -1477,7 +1479,7 @@ def profile_4() -> str:
             ("Model and measure", "Built the star schema by hand, then DAX measures for churn, default rate by loan vintage and the effect of the price change."),
             ("Reconcile", "Checked every KPI against totals calculated outside Power BI. The checks are on their own report page and all return zero."),
         ]), "b4")
-        + tech(["Power BI", "Power Query (M)", "DAX", "Star schema", "Git & GitHub"], "t4")
+        + tech(["Power BI", "Power Query (M)", "DAX", "Star schema", "Git and GitHub"], "t4")
         + details_html(2, ["question", "findings", "cleaning", "model", "validation", "recommendations"])
     )
 
@@ -1594,6 +1596,7 @@ def page_contact() -> str:
       <p>I’m open to data analyst internships and junior roles. Email is the fastest way to reach me.</p>
     </header>
     <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
+    <p class="cv-link"><a class="btn btn-line" href="{CV_URL}" download>Download CV (PDF)</a></p>
     <ul class="channels">
       <li><span>LinkedIn</span><a href="{LINKEDIN}" target="_blank" rel="me noopener">abdullah-alhaddad ↗</a></li>
       <li><span>GitHub</span><a href="{GITHUB}" target="_blank" rel="me noopener">alhaddad-a ↗</a></li>

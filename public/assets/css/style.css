@@ -152,6 +152,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em
 .hero h1 { margin-top: 18px; font-size: clamp(42px, 6.2vw, 78px); line-height: 1.04; letter-spacing: -.02em; max-width: 13ch; }
 mark { background: linear-gradient(transparent 12%, var(--accent-soft) 12%, var(--accent-soft) 92%, transparent 92%); color: inherit; padding: 0 .08em; }
 .lede { margin-top: 22px; max-width: 46ch; font-size: 19px; color: var(--ink-2); }
+.stack { margin-top: 18px; font: 500 14px/1.5 var(--label); letter-spacing: .02em; color: var(--muted); }
+.cv-link { margin-top: 24px; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 32px; }
 .hero-art { justify-self: center; width: 100%; max-width: 440px; }
 @media (max-width: 860px) {

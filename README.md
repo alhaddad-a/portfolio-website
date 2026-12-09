@@ -14,13 +14,13 @@ I'm a data analyst based in Ankara, Türkiye. I take a business question, clean 
 | 4 | [SQL Server Data Warehouse](https://alhaddad-a.vercel.app/projects/sql-data-warehouse/) | SQL Server, T-SQL | CRM and ERP exports merged into a tested star schema |
 | 5 | [Databricks Medallion Pipeline](https://alhaddad-a.vercel.app/projects/databricks-medallion-pipeline/) | Databricks, PySpark, Unity Catalog | The same CRM and ERP integration rebuilt as a lakehouse |
 
-Each case study covers the question, the findings, how the data was cleaned and modeled, and how the results were checked. The [Investigations](https://alhaddad-a.vercel.app/investigations/) page lists the real data problems found in these projects, each with the evidence, the fix and how it was verified.
+Each case study covers the question, the findings, how the data was cleaned and modeled, and how the results were checked. The [Data quality log](https://alhaddad-a.vercel.app/investigations/) page lists the real data problems found in these projects, each with the evidence, the fix and how it was verified.
 
 ## How the site is built
 
 - A static site: every page is plain HTML, so it loads fast and search engines can read it without running JavaScript.
 - `build.py` (Python, standard library only) holds the content and generates every page into `public/`.
-- `content/register.json` holds the data-problem register used by the Investigations pages.
+- `content/register.json` holds the data-problem register used by the Data quality log pages.
 - Hosted on Vercel, which redeploys on every push to this repository.
 
 ```

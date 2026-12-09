@@ -736,7 +736,7 @@ def head(title: str, desc: str, path: str, jsonld: list[dict], og_type: str = "w
 
 
 NAV = [("Home", "/", "home"), ("Projects", "/projects/", "projects"), ("About", "/about/", "about"),
-       ("Investigations", "/investigations/", "investigations"), ("Certificates", "/certificates/", "certificates"),
+       ("Data quality log", "/investigations/", "investigations"), ("Certificates", "/certificates/", "certificates"),
        ("Contact", "/contact/", "contact")]
 
 
@@ -803,8 +803,6 @@ def projects_of(e: dict) -> str:
     return " · ".join(SHORT[c - 1] for c in e["fixed_in"])
 
 
-# Shown first on the Investigations page: one clear example from each kind of source.
-FEATURED_INV = ["HO-01", "HB-04", "HO-06", "WH-15", "HC-04", "HB-12"]
 
 
 def register_rows(entries: list[dict]) -> str:
@@ -817,7 +815,6 @@ def register_rows(entries: list[dict]) -> str:
     <span class="iv-id">{e['id']}</span>
     <span class="iv-raw">{raw}</span>
     <span class="iv-title">{escape(e['title'])}</span>
-    <span class="iv-proj">{escape(projects_of(e))}</span>
     <span class="iv-st">{status_html(e['status'])}</span>
   </a>
 </li>""")
@@ -1008,12 +1005,12 @@ def page_entry(i: int) -> str:
     prev_e, next_e = ENTRIES[i - 1], ENTRIES[(i + 1) % len(ENTRIES)]
     desc = f'{e["id"]}: {e["title"]}. {e["wrong"]}'[:158]
     jsonld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Investigations", "item": SITE_URL + "/investigations/"},
+        {"@type": "ListItem", "position": 1, "name": "Data quality log", "item": SITE_URL + "/investigations/"},
         {"@type": "ListItem", "position": 2, "name": e["id"], "item": SITE_URL + eurl(e)}]}]
     return head(f'{e["id"]} · {e["title"]} | {NAME}', desc, eurl(e), jsonld, og_type="article") + chrome("investigations") + f"""
 <main id="main" class="entry">
   <div class="wrap narrow">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/investigations/">Investigations</a></li><li aria-current="page">{e['id']}</li></ol></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/investigations/">Data quality log</a></li><li aria-current="page">{e['id']}</li></ol></nav>
     <header class="e-head">
       <p class="e-meta"><span class="e-id">{e['id']}</span>{status_html(e['status'])}</p>
       <h1>{escape(e['title'])}</h1>
@@ -1033,7 +1030,7 @@ def page_entry(i: int) -> str:
       <p class="cites-h">Sources in the repositories</p>
       <ul class="cites">{cites}</ul>
     </section>
-    <nav class="pager" aria-label="More investigations">
+    <nav class="pager" aria-label="More entries in the data quality log">
       <a href="{eurl(prev_e)}"><span>← {prev_e['id']}</span>{escape(prev_e['title'])}</a>
       <a href="{eurl(next_e)}"><span>{next_e['id']} →</span>{escape(next_e['title'])}</a>
     </nav>
@@ -1233,37 +1230,77 @@ def page_projects() -> str:
 
 # ---- investigations ---------------------------------------------------------
 def filters() -> str:
-    cases = '<option value="">All projects</option>' + "".join(
-        f'<option value="{i}">{escape(CARDS[i - 1][0])}</option>' for i in range(1, len(CARDS) + 1) if entries_for(i))
     st = '<option value="">Any status</option>' + "".join(
         f'<option value="{k}">{v[0]}</option>' for k, v in STATUS.items())
-    return f"""<div class="filters" role="search" aria-label="Filter investigations">
-  <label><span>Project</span><select id="f-case">{cases}</select></label>
+    return f"""<div class="filters" role="search" aria-label="Filter the data quality log">
   <label><span>Status</span><select id="f-status">{st}</select></label>
   <p class="f-count" aria-live="polite">Showing <span data-count>{len(ENTRIES)}</span> of {len(ENTRIES)}</p>
-  <button type="button" class="f-reset" hidden>Clear filters</button>
+  <button type="button" class="f-reset" hidden>Clear filter</button>
 </div>"""
 
 
+# One group per data source, in the order of the Projects page.
+# The SQL Server and Databricks projects share the same CRM and ERP files, so they share a group.
+LOG_GROUPS = [
+    ("ho", "hospital", [1], None),
+    ("hb", "harborview", [2], None),
+    ("hc", "healthcare", [3], None),
+    ("wh", "crm-erp", [4, 5], "Both projects use the same CRM and ERP files, so their data problems are logged together."),
+]
+
+
+def id_key(e: dict) -> tuple:
+    tail = e["id"].split("-", 1)[1]
+    return (1, int(tail[1:])) if not tail.isdigit() else (0, int(tail))
+
+
+def group_summary(es: list[dict]) -> str:
+    fixed = sum(e["status"] in ("resolved", "reopened") for e in es)
+    clean = sum(e["status"] == "clean" for e in es)
+    other = len(es) - fixed - clean
+    parts = [f"{fixed} problem{'s' if fixed != 1 else ''} fixed"]
+    if other:
+        parts.append(f"{other} left open and disclosed")
+    if clean:
+        parts.append(f"{clean} check{'s' if clean != 1 else ''} passed")
+    return ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]
+
+
 def page_investigations() -> str:
-    featured = [BY_ID[x] for x in FEATURED_INV]
-    ordered = featured + [e for e in ENTRIES if e["id"] not in FEATURED_INV]
+    groups = []
+    for src, gid, cases, note in LOG_GROUPS:
+        es = sorted([e for e in ENTRIES if e["source"] == src], key=id_key)
+        if not es:
+            continue
+        names = " and ".join(f'<a href="{purl(c)}">{escape(CARDS[c - 1][0])}</a>' for c in cases)
+        more = (f'<p class="g-more"><button type="button" class="btn btn-line" data-show-group>Show all {len(es)}</button></p>'
+                if len(es) > 3 else "")
+        groups.append(f"""<section class="iv-group" id="g-{gid}" data-cases="{' '.join(map(str, cases))}" aria-labelledby="h-{gid}">
+  <header class="g-head">
+    <h2 id="h-{gid}">{names}</h2>
+    <p>{len(es)} entries: {group_summary(es)}.{(' ' + note) if note else ''}</p>
+  </header>
+  <div class="iv-cols" aria-hidden="true"><span>Entry</span><span>Value as it arrived</span><span>Problem</span><span>Status</span></div>
+  <ol class="iv-list" data-preview="3">{register_rows(es)}</ol>
+  {more}
+</section>""")
     jsonld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": SITE_URL + "/investigations/",
-               "name": f"Data Quality Investigations | {NAME}", "mainEntity": {"@id": PERSON_ID}}]
-    return head(f"Investigations | {NAME}, {ROLE}",
-                f"{sum(e['status'] != 'clean' for e in ENTRIES)} real data problems found in my projects, plus {sum(e['status'] == 'clean' for e in ENTRIES)} checks that passed, each with the evidence and how it was verified.",
+               "name": f"Data quality log | {NAME}", "mainEntity": {"@id": PERSON_ID}}]
+    nprob = sum(e["status"] != "clean" for e in ENTRIES)
+    nchk = len(ENTRIES) - nprob
+    return head(f"Data quality log | {NAME}, {ROLE}",
+                f"{nprob} real data problems found in my projects, plus {nchk} checks that passed, each with the evidence and how it was verified.",
                 "/investigations/", jsonld) + chrome("investigations") + f"""
 <main id="main" class="inv-page">
   <div class="wrap">
     <header class="page-head">
-      <h1>Investigations</h1>
-      <p>Real data problems I found in my projects. Open any one to see the evidence, the fix and how it was checked.</p>
+      <h1>Data quality log</h1>
+      <p>{nprob} real data problems I found in my projects, and {nchk} checks that passed. Open any entry to see the evidence, the fix and how it was checked.</p>
     </header>
-    <section id="register" aria-label="Investigations">
+    <section id="register" aria-label="Data quality log">
       {filters()}
-      <ol class="iv-list" id="r-list" data-preview="6">{register_rows(ordered)}</ol>
-      <p class="r-empty" hidden>Nothing matches these filters.</p>
-      <p class="r-more-wrap" hidden><button type="button" class="btn btn-line" data-show-all>View all {len(ENTRIES)} investigations</button></p>
+      {"".join(groups)}
+      <p class="r-empty" hidden>Nothing matches this filter.</p>
     </section>
   </div>
 </main>""" + footer()

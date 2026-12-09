@@ -37,9 +37,6 @@ ROLE = "Data Analyst"
 CV_URL = "/assets/Abdullah-Alhaddad-CV.pdf"
 LOCATION = "Ankara, Türkiye"
 EMAIL = "alhaddad.a.hani@gmail.com"
-PHONE_DISPLAY = "+90 535 231 66 86"
-PHONE_TEL = "+905352316686"
-WHATSAPP = "https://wa.me/905352316686?text=" + "Hello%20Abdullah%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20get%20in%20touch."
 LINKEDIN = "https://www.linkedin.com/in/abdullah-alhaddad-76a101344/"
 GITHUB = "https://github.com/alhaddad-a"
 
@@ -766,7 +763,6 @@ def footer() -> str:
       <li><a href="mailto:{EMAIL}">Email</a></li>
       <li><a href="{LINKEDIN}" target="_blank" rel="me noopener">LinkedIn</a></li>
       <li><a href="{GITHUB}" target="_blank" rel="me noopener">GitHub</a></li>
-      <li><a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></li>
     </ul>
   </div>
   <div class="wrap"><p class="foot-small">© {year} {NAME}</p></div>
@@ -1655,7 +1651,6 @@ def page_contact() -> str:
     <ul class="channels">
       <li><span>LinkedIn</span><a href="{LINKEDIN}" target="_blank" rel="me noopener">abdullah-alhaddad ↗</a></li>
       <li><span>GitHub</span><a href="{GITHUB}" target="_blank" rel="me noopener">alhaddad-a ↗</a></li>
-      <li><span>WhatsApp</span><a href="{WHATSAPP}" target="_blank" rel="noopener">Send a message ↗</a></li>
       <li><span>Based in</span><span class="ch-v">{LOCATION}</span></li>
     </ul>
   </div>

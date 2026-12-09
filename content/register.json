@@ -549,7 +549,7 @@
    "expected": "",
    "wrong": "Nothing. In all 24 files, the England total row equals the sum of the provider rows for Type 1 attendances and 12-hour waits.",
    "detected": "The provider rows were summed and compared with the England total row in each file.",
-   "impact": "Removing the total rows (HO-01) loses nothing, and the provider rows add up to the published total.",
+   "impact": "Removing the total rows (entry 01) loses nothing, and the provider rows add up to the published total.",
    "spec": {
     "type": "clean",
     "query": "England total row vs sum of provider rows\nType 1 attendances and 12-hour waits, each of 24 files"
@@ -3050,7 +3050,7 @@
     "query": "default_date < origination_date"
    },
    "wrong": "Nothing. A cross-column rule checked and passed.",
-   "impact": "Same check that caught the 40 accounts (HB-18), run on loans.",
+   "impact": "Same check that caught the 40 accounts (entry 18), run on loans.",
    "status": "clean",
    "cites": [
     {
@@ -3135,7 +3135,7 @@
    "column": "close_date",
    "layer": "Analysis",
    "kind": "impossible",
-   "title": "The fix for HB-18 was wrong for most of the 40 accounts",
+   "title": "The fix for entry 18 was wrong for most of the 40 accounts",
    "raw": "close_date = open_date + 30",
    "expected": "still flagged",
    "rows": 40,
@@ -3176,7 +3176,7 @@
      ]
     ]
    },
-   "wrong": "The correction applied in HB-18 (close date = open date + 30) doesn’t survive a check against another table: most of these accounts kept transacting after their new close date.",
+   "wrong": "The correction applied in entry 18 (close date = open date + 30) doesn’t survive a check against another table: most of these accounts kept transacting after their new close date.",
    "impact": "Very small: 0.1% of accounts. It explains why fee-paying accounts exceed open Mass checking accounts by 0 to 10 a month.",
    "detected": "Testing the cleaning assumption against the transactions table.",
    "fixes": [

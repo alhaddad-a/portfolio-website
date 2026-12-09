@@ -805,14 +805,14 @@ def projects_of(e: dict) -> str:
 
 
 
-def register_rows(entries: list[dict]) -> str:
+def register_rows(entries: list[dict], short_ids: bool = False) -> str:
     out = []
     for e in entries:
         cut = e["spec"].get("cut") if e["spec"]["type"] == "chars" else None
         raw = '<span class="zero-cell">0 rows returned</span>' if e["status"] == "clean" else raw_html(e["raw"], cut)
         out.append(f"""<li class="iv" data-src="{' '.join(str(c) for c in e['fixed_in'])}" data-status="{e['status']}">
   <a href="{eurl(e)}">
-    <span class="iv-id">{e['id']}</span>
+    <span class="iv-id"{f' aria-label="{e["id"]}"' if short_ids else ""}>{e['id'].split('-', 1)[1] if short_ids else e['id']}</span>
     <span class="iv-raw">{raw}</span>
     <span class="iv-title">{escape(e['title'])}</span>
     <span class="iv-st">{status_html(e['status'])}</span>
@@ -1243,7 +1243,7 @@ def filters() -> str:
 # The SQL Server and Databricks projects share the same CRM and ERP files, so they share a group.
 LOG_GROUPS = [
     ("ho", "hospital", [1], None),
-    ("hb", "harborview", [2], None),
+    ("hb", "harborview", [2], "Numbers match the project’s own log of 48 checks, so only the most useful are shown here. L1 and L2 are limits found during the analysis."),
     ("hc", "healthcare", [3], None),
     ("wh", "crm-erp", [4, 5], "Both projects use the same CRM and ERP files, so their data problems are logged together."),
 ]
@@ -1280,8 +1280,8 @@ def page_investigations() -> str:
     <h2 id="h-{gid}">{names}</h2>
     <p>{len(es)} entries: {group_summary(es)}.{(' ' + note) if note else ''}</p>
   </header>
-  <div class="iv-cols" aria-hidden="true"><span>Entry</span><span>Value as it arrived</span><span>Problem</span><span>Status</span></div>
-  <ol class="iv-list" data-preview="3">{register_rows(es)}</ol>
+  <div class="iv-cols" aria-hidden="true"><span>No.</span><span>Value as it arrived</span><span>Problem</span><span>Status</span></div>
+  <ol class="iv-list" data-preview="3">{register_rows(es, short_ids=True)}</ol>
   {more}
 </section>""")
     jsonld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": SITE_URL + "/investigations/",

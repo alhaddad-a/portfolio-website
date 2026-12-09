@@ -367,6 +367,8 @@ details.more .prose { padding: 0 0 24px; }
 .iv-cols { display: grid; grid-template-columns: 76px minmax(0, 240px) minmax(0, 1fr) 150px; gap: 8px 22px; padding: 18px 8px 8px; border-bottom: 1px solid var(--ink); font: 500 12px var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .iv-cols span:last-child { justify-self: end; }
 .g-more { margin-top: 18px; }
+/* Without JavaScript every entry is listed, so the controls that need it are hidden. */
+html:not(.js) .filters, html:not(.js) .g-more { display: none; }
 .iv a { display: grid; grid-template-columns: 76px minmax(0, 240px) minmax(0, 1fr) 150px; align-items: center; gap: 8px 22px;
   padding: 18px 8px; border-bottom: 1px solid var(--rule); text-decoration: none; }
 .iv a:hover { background: var(--paper-2); }
@@ -550,6 +552,7 @@ details.code pre { margin-top: 8px; padding: 14px 16px; background: var(--ink); 
 .tl-a { left: 55%; }
 .tl-gap { position: absolute; left: 2%; right: 46%; top: 112px; padding-top: 8px; border-top: 2px solid var(--defect); font: italic 400 17px var(--serif); color: var(--defect); }
 .tl-gap::before { content: ""; position: absolute; left: -1px; top: -7px; border: 6px solid transparent; border-right: 9px solid var(--defect); border-left: 0; }
+@media (max-width: 420px) { .tl-gap { white-space: nowrap; font-size: 15px; } }
 
 .t-scroll { position: relative; overflow-x: auto; max-width: 100%; }
 .sp .dt { width: auto; min-width: min(100%, 640px); max-width: 980px; }

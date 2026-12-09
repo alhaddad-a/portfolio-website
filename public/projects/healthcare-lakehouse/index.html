@@ -22,14 +22,14 @@
 <meta name="twitter:title" content="Healthcare Lakehouse on Databricks | Abdullah Alhaddad">
 <meta name="twitter:description" content="Healthcare data pipeline on Databricks with PySpark and Delta Lake: 14 source files, 7 quality checks and Gold KPI tables for hospital revenue.">
 <meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
-<meta name="theme-color" content="#f4f3ee">
+<meta name="theme-color" content="#f6f3ea">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/source-serif-4-vf-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=66c24cbd33">
+<link rel="stylesheet" href="/assets/css/style.css?v=5fb79b201f">
 <script src="/assets/js/theme.js?v=50f1b451e3"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Projects", "item": "https://alhaddad-a.vercel.app/projects/"}, {"@type": "ListItem", "position": 2, "name": "Healthcare Lakehouse on Databricks", "item": "https://alhaddad-a.vercel.app/projects/healthcare-lakehouse/"}]}, {"@type": "SoftwareSourceCode", "@id": "https://alhaddad-a.vercel.app/projects/healthcare-lakehouse/#project", "name": "Healthcare Lakehouse on Databricks", "description": "Healthcare data pipeline on Databricks with PySpark and Delta Lake: 14 source files, 7 quality checks and Gold KPI tables for hospital revenue.", "url": "https://alhaddad-a.vercel.app/projects/healthcare-lakehouse/", "codeRepository": "https://github.com/alhaddad-a/healthcare-lakehouse-databricks", "programmingLanguage": ["Python", "SQL"], "keywords": "Databricks, PySpark, Spark SQL, Delta Lake, Power BI", "author": {"@type": "Person", "@id": "https://alhaddad-a.vercel.app/#person", "name": "Abdullah Alhaddad", "url": "https://alhaddad-a.vercel.app/"}, "dateModified": "2026-12-09"}]}</script>
 </head>
@@ -47,7 +47,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/projects/">Projects</a></li><li aria-current="page">Project 03</li></ol></nav>
       <h1>Healthcare Lakehouse</h1>
       <p class="pf-intro">Hospitals keep admissions, billing and reference data in separate places, often as yearly extracts. This lakehouse stitches fourteen files together once, validates them, and publishes answers as tables a BI tool can read.</p>
-      <p class="pf-links"><a class="btn btn-line" href="https://github.com/alhaddad-a/healthcare-lakehouse-databricks" target="_blank" rel="noopener">Source code on GitHub ↗</a></p>
+      <p class="pf-links"><a class="btn btn-line" href="https://github.com/alhaddad-a/healthcare-lakehouse-databricks" target="_blank" rel="noopener">Source code on GitHub <span aria-hidden="true">↗</span></a></p>
     </header>
     <section class="pf-sec" aria-labelledby="a3"><h2 id="a3">Architecture</h2><figure class="fig fig-img"><div class="pv pv-3"><img src="/assets/img/healthcare-data-flow-960.webp" srcset="/assets/img/healthcare-data-flow-960.webp 960w, /assets/img/healthcare-data-flow-1600.webp 1600w" sizes="(max-width: 1100px) 100vw, 1040px" width="1600" height="1067" loading="lazy" decoding="async" alt="Data flow diagram from the project repository: 14 CSV files through Bronze and Silver into five Gold KPI tables"></div><figcaption>The data-flow diagram from the project repository. <a href="/assets/img/healthcare-data-flow-1600.webp">Open full size</a></figcaption></figure></section><section class="pf-sec" aria-labelledby="b3"><h2 id="b3">What I built</h2><ol class="steps"><li><h3>Consolidate</h3><p>Combined five years of admission and billing extracts with the patient, doctor, hospital and procedure files.</p></li><li><h3>Validate</h3><p>Silver notebooks check nulls, duplicates, business keys, whitespace, allowed values, money and formats. Incomplete records go to quarantine tables instead of being deleted.</p></li><li><h3>Publish</h3><p>Five Gold tables answer one manager question each, such as revenue by hospital or admissions by year.</p></li></ol></section><section class="pf-sec" aria-labelledby="r3"><h2 id="r3">Results</h2><p class="lead-s">Rows in each source, and rows in Silver after validation:</p><ol class="flow-list"><li><p class="fl-h"><code>patients</code></p><p class="fl-n"><span>100,100</span><span class="arr" aria-hidden="true">→</span><span>99,949</span></p><p class="fl-d">100 exact duplicates removed; 51 patients without a city set aside in <code>patients_missing_city</code>.</p></li><li><p class="fl-h"><code>admissions, 5 yearly files</code></p><p class="fl-n"><span>500,000</span><span class="arr" aria-hidden="true">→</span><span>499,895</span></p><p class="fl-d">105 admissions without a date set aside in <code>admissions_missing_date</code>.</p></li><li><p class="fl-h"><code>billing, 5 yearly files</code></p><p class="fl-n"><span>500,000</span><span class="arr" aria-hidden="true">→</span><span>500,000</span></p><p class="fl-d">Amounts rounded to two decimals.</p></li><li><p class="fl-h"><code>doctors, hospitals, procedures</code></p><p class="fl-n"><span>6,500</span><span class="arr" aria-hidden="true">→</span><span>6,500</span></p><p class="fl-d">Same row count in Silver.</p></li></ol></section><section class="pf-sec" aria-labelledby="t3"><h2 id="t3">Technologies</h2><ul class="tags"><li>Databricks</li><li>PySpark</li><li>Spark SQL</li><li>Delta Lake</li><li>Unity Catalog</li><li>Python</li><li>Git and GitHub</li></ul></section><section class="pf-sec pf-more" aria-labelledby="more-3"><h2 id="more-3">Evidence and technical details</h2><div class="more-list"><details class="more"><summary>Data sources</summary><div class="prose">
 <ul>
@@ -88,8 +88,8 @@ hospitals and procedures, and billing links back to admissions.</p></div></detai
 <li>A published Power BI dashboard on top of the Gold layer</li>
 </ul></div></details></div><p class="inv-link"><a href="/investigations/?case=3#register">See the 6 data checks logged for this project: 4 fixed and 2 found clean <span aria-hidden="true">→</span></a></p></section>
     <nav class="pager" aria-label="Other projects">
-      <a href="/projects/harborview-bank-analysis/"><span>← Project 02</span>Harborview Bank Analytics</a>
-      <a href="/projects/sql-data-warehouse/"><span>Project 04 →</span>SQL Server Data Warehouse</a>
+      <a href="/projects/harborview-bank-analysis/"><span><span aria-hidden="true">←</span> Project 02</span>Harborview Bank Analytics</a>
+      <a href="/projects/sql-data-warehouse/"><span>Project 04 <span aria-hidden="true">→</span></span>SQL Server Data Warehouse</a>
     </nav>
   </div>
 </main>
@@ -104,6 +104,5 @@ hospitals and procedures, and billing links back to admissions.</p></div></detai
   </div>
   <div class="wrap"><p class="foot-small">© 2026 Abdullah Alhaddad</p></div>
 </footer>
-<script src="/assets/js/main.js?v=da9b5b5a9c" defer></script>
 </body>
 </html>

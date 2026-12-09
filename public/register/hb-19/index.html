@@ -22,14 +22,14 @@
 <meta name="twitter:title" content="HB-19 · Twenty loans listed twice | Abdullah Alhaddad">
 <meta name="twitter:description" content="HB-19: Twenty loans listed twice. Exact copies of 20 loans.">
 <meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
-<meta name="theme-color" content="#f4f3ee">
+<meta name="theme-color" content="#f6f3ea">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/source-serif-4-vf-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=66c24cbd33">
+<link rel="stylesheet" href="/assets/css/style.css?v=5fb79b201f">
 <script src="/assets/js/theme.js?v=50f1b451e3"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data quality log", "item": "https://alhaddad-a.vercel.app/investigations/"}, {"@type": "ListItem", "position": 2, "name": "HB-19", "item": "https://alhaddad-a.vercel.app/register/hb-19/"}]}</script>
 </head>
@@ -53,7 +53,7 @@
   <p class="sp-cap">Rows in, rows out <span>loans.csv · loan_id</span></p>
   <div class="ct"><span class="ct-n">5,320</span><span class="arr" aria-hidden="true">→</span><span class="ct-n">5,300</span></div>
   <p class="sp-note">20 exact copies removed from loan rows. Nothing else is removed at this step.</p>
-</div></figure></section><section class="qa"><h2>How it was detected</h2><p>Count 5,320, distinct 5,300, unique 5,280; Keep Duplicates on all columns returned 40 rows</p></section><section class="qa"><h2>Why it matters</h2><p>Duplicated loans double their balance and, if they default, their loss.</p></section><section class="qa"><h2>What was done</h2><div class="fix"><p>Removed duplicates; 5,300 unique loans.</p></div></section><section class="qa"><h2>How it was verified</h2><p>The quality log records the table’s state after its cleaning steps:</p><blockquote class="result"><p>5,300 loans. Interest rate 0.038 to 0.145, credit score 520 to 850 with 39 unknown, no empty loan amounts (15 calculated and flagged).</p><footer><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L81" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 81 ↗</a></footer></blockquote><p>Every KPI built on it was then reconciled against totals calculated outside Power BI.</p></section>
+</div></figure></section><section class="qa"><h2>How it was detected</h2><p>Count 5,320, distinct 5,300, unique 5,280; Keep Duplicates on all columns returned 40 rows</p></section><section class="qa"><h2>Why it matters</h2><p>Duplicated loans double their balance and, if they default, their loss.</p></section><section class="qa"><h2>What was done</h2><div class="fix"><p>Removed duplicates; 5,300 unique loans.</p></div></section><section class="qa"><h2>How it was verified</h2><p>The quality log records the table’s state after its cleaning steps:</p><blockquote class="result"><p>5,300 loans. Interest rate 0.038 to 0.145, credit score 520 to 850 with 39 unknown, no empty loan amounts (15 calculated and flagged).</p><footer><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L81" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 81 <span aria-hidden="true">↗</span></a></footer></blockquote><p>Every KPI built on it was then reconciled against totals calculated outside Power BI.</p></section>
     <section class="qa refs">
       <h2>References</h2>
       <dl class="ref-list">
@@ -65,11 +65,11 @@
         <div><dt>Project</dt><dd><ul><li><a href="/projects/harborview-bank-analysis/">Harborview Bank Analytics</a></li></ul></dd></div>
       </dl>
       <p class="cites-h">Sources in the repositories</p>
-      <ul class="cites"><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/01_raw_data/loans.csv" target="_blank" rel="noopener">loans.csv (raw file) ↗</a></li><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L63" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 63 ↗</a></li></ul>
+      <ul class="cites"><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/01_raw_data/loans.csv" target="_blank" rel="noopener">loans.csv (raw file) <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L63" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 63 <span aria-hidden="true">↗</span></a></li></ul>
     </section>
     <nav class="pager" aria-label="More entries in the data quality log">
-      <a href="/register/hb-18/"><span>← Previous · 18</span>Accounts closed before they were opened</a>
-      <a href="/register/hb-24/"><span>Next · 24 →</span>Loan amounts left blank</a>
+      <a href="/register/hb-18/"><span><span aria-hidden="true">←</span> Previous · 18</span>Accounts closed before they were opened</a>
+      <a href="/register/hb-24/"><span>Next · 24 <span aria-hidden="true">→</span></span>Loan amounts left blank</a>
     </nav>
   </div>
 </main>
@@ -84,6 +84,5 @@
   </div>
   <div class="wrap"><p class="foot-small">© 2026 Abdullah Alhaddad</p></div>
 </footer>
-<script src="/assets/js/main.js?v=da9b5b5a9c" defer></script>
 </body>
 </html>

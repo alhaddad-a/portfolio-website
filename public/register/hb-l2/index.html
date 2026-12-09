@@ -22,14 +22,14 @@
 <meta name="twitter:title" content="HB-L2 · The fix for entry 18 was wrong for most of the 40 accounts | Abdullah Alhaddad">
 <meta name="twitter:description" content="HB-L2: The fix for entry 18 was wrong for most of the 40 accounts. The correction applied in entry 18 (close date = open date + 30) doesn’t survive a check ag">
 <meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
-<meta name="theme-color" content="#f4f3ee">
+<meta name="theme-color" content="#f6f3ea">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/source-serif-4-vf-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=66c24cbd33">
+<link rel="stylesheet" href="/assets/css/style.css?v=5fb79b201f">
 <script src="/assets/js/theme.js?v=50f1b451e3"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data quality log", "item": "https://alhaddad-a.vercel.app/investigations/"}, {"@type": "ListItem", "position": 2, "name": "HB-L2", "item": "https://alhaddad-a.vercel.app/register/hb-l2/"}]}</script>
 </head>
@@ -53,7 +53,7 @@
   <p class="sp-cap">Sensitivity test: every key result recalculated without the 40 customers</p>
   <div class="t-scroll"><table class="dt st-table"><thead><tr><th scope="col">Result</th><th scope="col" class="num">All customers</th><th scope="col" class="num">Without the 40</th><th scope="col" class="num">Change</th></tr></thead><tbody><tr><th scope="row">Customers who left, 2023 to 2025</th><td class="num">3,775</td><td class="num">3,762</td><td class="num">-0.3%</td></tr><tr><th scope="row">Customers who left, Jul 2024 to Dec 2025</th><td class="num">3,044</td><td class="num">3,037</td><td class="num">-0.2%</td></tr><tr><th scope="row">Mass checking closure rate before the change</th><td class="num">0.391% a month</td><td class="num">0.389% a month</td><td class="num">-0.002 points</td></tr><tr><th scope="row">Extra Mass closures, Jul 2024 to Dec 2025</th><td class="num">2,640.7</td><td class="num">2,639.8</td><td class="num">under 0.1%</td></tr><tr><th scope="row">Net effect of the price change</th><td class="num">$742,519</td><td class="num">$741,381</td><td class="num">-0.2%</td></tr></tbody></table></div>
   <p class="sp-note">No conclusion changes. The dates stay flagged until the source is corrected.</p>
-</div></figure></section><section class="qa"><h2>How it was detected</h2><p>Testing the cleaning assumption against the transactions table.</p></section><section class="qa"><h2>Why it matters</h2><p>Very small: 0.1% of accounts. It explains why fee-paying accounts exceed open Mass checking accounts by 0 to 10 a month.</p></section><section class="qa"><h2>What remains, and what I’d do</h2><div class="fix"><p>Unresolved and still flagged. Recommended fix: set the close date to the end of the month of the last transaction, or treat the account as open if activity continues to December 2025. Every key result was recalculated without the 40 customers: no conclusion changes.</p></div></section><blockquote class="memo"><p>Ask the data owner for the missing November and December 2025 customers and correct the 40 account close dates.</p><footer>CFO memo, recommendation 3 · <a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/04_outputs/CFO_Memo.pdf" target="_blank" rel="noopener">CFO_Memo.pdf ↗</a></footer></blockquote><p class="lesson"><span>Lesson recorded in the project</span>“Test a cleaning assumption against other tables before trusting it (L2).”</p><p class="see">The original fix: <a href="/register/hb-18/">entry 18 · Accounts closed before they were opened</a></p>
+</div></figure></section><section class="qa"><h2>How it was detected</h2><p>Testing the cleaning assumption against the transactions table.</p></section><section class="qa"><h2>Why it matters</h2><p>Very small: 0.1% of accounts. It explains why fee-paying accounts exceed open Mass checking accounts by 0 to 10 a month.</p></section><section class="qa"><h2>What remains, and what I’d do</h2><div class="fix"><p>Unresolved and still flagged. Recommended fix: set the close date to the end of the month of the last transaction, or treat the account as open if activity continues to December 2025. Every key result was recalculated without the 40 customers: no conclusion changes.</p></div></section><blockquote class="memo"><p>Ask the data owner for the missing November and December 2025 customers and correct the 40 account close dates.</p><footer>CFO memo, recommendation 3 · <a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/04_outputs/CFO_Memo.pdf" target="_blank" rel="noopener">CFO_Memo.pdf <span aria-hidden="true">↗</span></a></footer></blockquote><p class="lesson"><span>Lesson recorded in the project</span>“Test a cleaning assumption against other tables before trusting it (L2).”</p><p class="see">The original fix: <a href="/register/hb-18/">entry 18 · Accounts closed before they were opened</a></p>
     <section class="qa refs">
       <h2>References</h2>
       <dl class="ref-list">
@@ -65,11 +65,11 @@
         <div><dt>Project</dt><dd><ul><li><a href="/projects/harborview-bank-analysis/">Harborview Bank Analytics</a></li></ul></dd></div>
       </dl>
       <p class="cites-h">Sources in the repositories</p>
-      <ul class="cites"><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/01_raw_data/accounts.csv" target="_blank" rel="noopener">accounts.csv (raw file) ↗</a></li><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L130" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 130 ↗</a></li><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L132" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 132 ↗</a></li></ul>
+      <ul class="cites"><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/01_raw_data/accounts.csv" target="_blank" rel="noopener">accounts.csv (raw file) <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L130" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 130 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L132" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 132 <span aria-hidden="true">↗</span></a></li></ul>
     </section>
     <nav class="pager" aria-label="More entries in the data quality log">
-      <a href="/register/hb-l1/"><span>← Previous · L1</span>New customers almost stop after October 2025</a>
-      <a href="/investigations/?case=2#register"><span>Back to the log →</span>All entries for this project</a>
+      <a href="/register/hb-l1/"><span><span aria-hidden="true">←</span> Previous · L1</span>New customers almost stop after October 2025</a>
+      <a href="/investigations/?case=2#register"><span>Back to the log <span aria-hidden="true">→</span></span>All entries for this project</a>
     </nav>
   </div>
 </main>
@@ -84,6 +84,5 @@
   </div>
   <div class="wrap"><p class="foot-small">© 2026 Abdullah Alhaddad</p></div>
 </footer>
-<script src="/assets/js/main.js?v=da9b5b5a9c" defer></script>
 </body>
 </html>

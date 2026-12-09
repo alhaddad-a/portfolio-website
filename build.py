@@ -665,7 +665,17 @@ HB_RESULT = {
     "loans.csv": ("5,300 loans. Interest rate 0.038 to 0.145, credit score 520 to 850 with 39 unknown, no empty loan amounts (15 calculated and flagged).", 81),
     "transactions": ("2,319,645 rows. 17 merchant categories, 7 channels plus Unknown, all amounts positive, latest date 2025-12-31, no orphans.", 100),
 }
-TODAY = _dt.date.today().isoformat()
+def _last_commit_date() -> str:
+    """Date of the last commit, so rebuilding without changes leaves the output untouched."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs"], cwd=ROOT, capture_output=True, text=True, timeout=10)
+        return out.stdout.strip() or _dt.date.today().isoformat()
+    except (OSError, subprocess.SubprocessError):
+        return _dt.date.today().isoformat()
+
+
+TODAY = _last_commit_date()
 
 
 def eurl(e: dict) -> str:
@@ -719,7 +729,7 @@ def head(title: str, desc: str, path: str, jsonld: list[dict], og_type: str = "w
 <meta name="twitter:title" content="{escape(title)}">
 <meta name="twitter:description" content="{escape(desc)}">
 <meta name="twitter:image" content="{SITE_URL}/assets/img/og-image-analyst.jpg">
-<meta name="theme-color" content="#f4f3ee">
+<meta name="theme-color" content="#f6f3ea">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -753,7 +763,7 @@ def chrome(current: str = "") -> str:
 </header>"""
 
 
-def footer() -> str:
+def footer(script: bool = False) -> str:
     year = _dt.date.today().year
     return f"""
 <footer class="site-foot">
@@ -767,8 +777,7 @@ def footer() -> str:
   </div>
   <div class="wrap"><p class="foot-small">© {year} {NAME}</p></div>
 </footer>
-<script src="/assets/js/main.js?v={JS_V}" defer></script>
-</body>
+{f'<script src="/assets/js/main.js?v={JS_V}" defer></script>' + chr(10) if script else ""}</body>
 </html>
 """
 
@@ -1004,10 +1013,10 @@ def page_entry(i: int) -> str:
     next_e = group[k + 1] if k + 1 < len(group) else None
     back = f'/investigations/?case={e["fixed_in"][0]}#register'
     short = lambda x: x["id"].split("-", 1)[1]
-    prev_html = (f'<a href="{eurl(prev_e)}"><span>← Previous · {short(prev_e)}</span>{escape(prev_e["title"])}</a>' if prev_e
-                 else f'<a href="{back}"><span>← Back to the log</span>All entries for this project</a>')
-    next_html = (f'<a href="{eurl(next_e)}"><span>Next · {short(next_e)} →</span>{escape(next_e["title"])}</a>' if next_e
-                 else f'<a href="{back}"><span>Back to the log →</span>All entries for this project</a>')
+    prev_html = (f'<a href="{eurl(prev_e)}"><span><span aria-hidden="true">←</span> Previous · {short(prev_e)}</span>{escape(prev_e["title"])}</a>' if prev_e
+                 else f'<a href="{back}"><span><span aria-hidden="true">←</span> Back to the log</span>All entries for this project</a>')
+    next_html = (f'<a href="{eurl(next_e)}"><span>Next · {short(next_e)} <span aria-hidden="true">→</span></span>{escape(next_e["title"])}</a>' if next_e
+                 else f'<a href="{back}"><span>Back to the log <span aria-hidden="true">→</span></span>All entries for this project</a>')
     desc = f'{e["id"]}: {e["title"]}. {e["wrong"]}'[:158]
     jsonld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Data quality log", "item": SITE_URL + "/investigations/"},
@@ -1312,7 +1321,7 @@ def page_investigations() -> str:
       <p class="r-empty" hidden>Nothing matches this filter.</p>
     </section>
   </div>
-</main>""" + footer()
+</main>""" + footer(script=True)
 
 
 # ---- project pages ----------------------------------------------------------
@@ -1571,8 +1580,8 @@ def page_profile(idx: int) -> str:
     </header>
     {PROFILES[idx]()}
     <nav class="pager" aria-label="Other projects">
-      <a href="{purl(prev_n)}"><span>← Project {prev_n:02d}</span>{escape(CARDS[prev_n - 1][0])}</a>
-      <a href="{purl(next_n)}"><span>Project {next_n:02d} →</span>{escape(CARDS[next_n - 1][0])}</a>
+      <a href="{purl(prev_n)}"><span><span aria-hidden="true">←</span> Project {prev_n:02d}</span>{escape(CARDS[prev_n - 1][0])}</a>
+      <a href="{purl(next_n)}"><span>Project {next_n:02d} <span aria-hidden="true">→</span></span>{escape(CARDS[next_n - 1][0])}</a>
     </nav>
   </div>
 </main>""" + footer()
@@ -1601,7 +1610,7 @@ def page_about() -> str:
         <p>{ABOUT[0]}</p>
         <p>{ABOUT[1]}</p>
         <p>{ABOUT[2]}</p>
-        <p class="ab-links"><a class="btn" href="/projects/">See my projects <span aria-hidden="true">→</span></a><a class="text-link" href="/contact/">Get in touch</a></p>
+        <p class="ab-links"><a class="btn" href="/projects/">See my projects <span aria-hidden="true">→</span></a><a class="btn btn-line" href="{CV_URL}" download>Download CV (PDF)</a><a class="text-link" href="/contact/">Get in touch</a></p>
       </div>
     </div>
     <section class="approach" aria-labelledby="ap-h">
@@ -1691,6 +1700,8 @@ def security_txt() -> str:
 
 
 def write(rel: str, text: str) -> None:
+    # The ↗ after an external link is decoration; screen readers should not read it out.
+    text = re.sub(r'(?<!aria-hidden="true">)↗', '<span aria-hidden="true">↗</span>', text)
     path = PUBLIC / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")

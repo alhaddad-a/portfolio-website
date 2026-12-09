@@ -22,14 +22,14 @@
 <meta name="twitter:title" content="HB-18 · Accounts closed before they were opened | Abdullah Alhaddad">
 <meta name="twitter:description" content="HB-18: Accounts closed before they were opened. 40 accounts closed exactly 30 days before they opened. open_date is right: account IDs follow open-date order.">
 <meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
-<meta name="theme-color" content="#f4f3ee">
+<meta name="theme-color" content="#f6f3ea">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/source-serif-4-vf-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=66c24cbd33">
+<link rel="stylesheet" href="/assets/css/style.css?v=5fb79b201f">
 <script src="/assets/js/theme.js?v=50f1b451e3"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data quality log", "item": "https://alhaddad-a.vercel.app/investigations/"}, {"@type": "ListItem", "position": 2, "name": "HB-18", "item": "https://alhaddad-a.vercel.app/register/hb-18/"}]}</script>
 </head>
@@ -57,7 +57,7 @@
     <span class="tl-pt tl-a"><b>2019-02-09</b><span>open_date</span></span>
     <span class="tl-gap">ends before it begins</span>
   </div>
-</div></figure></section><section class="qa"><h2>How it was detected</h2><p>True/false check column, 40 true</p></section><section class="qa"><h2>Why it matters</h2><p>An account can’t churn before it exists; these rows would distort closure rates.</p></section><section class="qa"><h2>What was done</h2><div class="fix"><p>Set close_date to open_date + 30 and flagged the rows in close_date_corrected.</p></div></section><section class="qa"><h2>Why it was reopened</h2><p>A later check against the transactions table showed the correction was wrong for most of these accounts. <a href="/register/hb-l2/">See HB-L2</a>.</p></section><blockquote class="memo"><p>Ask the data owner for the missing November and December 2025 customers and correct the 40 account close dates.</p><footer>CFO memo, recommendation 3 · <a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/04_outputs/CFO_Memo.pdf" target="_blank" rel="noopener">CFO_Memo.pdf ↗</a></footer></blockquote>
+</div></figure></section><section class="qa"><h2>How it was detected</h2><p>True/false check column, 40 true</p></section><section class="qa"><h2>Why it matters</h2><p>An account can’t churn before it exists; these rows would distort closure rates.</p></section><section class="qa"><h2>What was done</h2><div class="fix"><p>Set close_date to open_date + 30 and flagged the rows in close_date_corrected.</p></div></section><section class="qa"><h2>Why it was reopened</h2><p>A later check against the transactions table showed the correction was wrong for most of these accounts. <a href="/register/hb-l2/">See HB-L2</a>.</p></section><blockquote class="memo"><p>Ask the data owner for the missing November and December 2025 customers and correct the 40 account close dates.</p><footer>CFO memo, recommendation 3 · <a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/04_outputs/CFO_Memo.pdf" target="_blank" rel="noopener">CFO_Memo.pdf <span aria-hidden="true">↗</span></a></footer></blockquote>
     <section class="qa refs">
       <h2>References</h2>
       <dl class="ref-list">
@@ -69,11 +69,11 @@
         <div><dt>Project</dt><dd><ul><li><a href="/projects/harborview-bank-analysis/">Harborview Bank Analytics</a></li></ul></dd></div>
       </dl>
       <p class="cites-h">Sources in the repositories</p>
-      <ul class="cites"><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/01_raw_data/accounts.csv" target="_blank" rel="noopener">accounts.csv (raw file) ↗</a></li><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L53" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 53 ↗</a></li></ul>
+      <ul class="cites"><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/01_raw_data/accounts.csv" target="_blank" rel="noopener">accounts.csv (raw file) <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L53" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 53 <span aria-hidden="true">↗</span></a></li></ul>
     </section>
     <nav class="pager" aria-label="More entries in the data quality log">
-      <a href="/register/hb-12/"><span>← Previous · 12</span>Two date formats in one column</a>
-      <a href="/register/hb-19/"><span>Next · 19 →</span>Twenty loans listed twice</a>
+      <a href="/register/hb-12/"><span><span aria-hidden="true">←</span> Previous · 12</span>Two date formats in one column</a>
+      <a href="/register/hb-19/"><span>Next · 19 <span aria-hidden="true">→</span></span>Twenty loans listed twice</a>
     </nav>
   </div>
 </main>
@@ -88,6 +88,5 @@
   </div>
   <div class="wrap"><p class="foot-small">© 2026 Abdullah Alhaddad</p></div>
 </footer>
-<script src="/assets/js/main.js?v=da9b5b5a9c" defer></script>
 </body>
 </html>

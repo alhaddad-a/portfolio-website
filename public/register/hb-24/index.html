@@ -22,14 +22,14 @@
 <meta name="twitter:title" content="HB-24 · Loan amounts left blank | Abdullah Alhaddad">
 <meta name="twitter:description" content="HB-24: Loan amounts left blank. Fifteen loans have no amount, stored as an empty string.">
 <meta name="twitter:image" content="https://alhaddad-a.vercel.app/assets/img/og-image-analyst.jpg">
-<meta name="theme-color" content="#f4f3ee">
+<meta name="theme-color" content="#f6f3ea">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/source-serif-4-vf-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=66c24cbd33">
+<link rel="stylesheet" href="/assets/css/style.css?v=5fb79b201f">
 <script src="/assets/js/theme.js?v=50f1b451e3"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Data quality log", "item": "https://alhaddad-a.vercel.app/investigations/"}, {"@type": "ListItem", "position": 2, "name": "HB-24", "item": "https://alhaddad-a.vercel.app/register/hb-24/"}]}</script>
 </head>
@@ -54,7 +54,7 @@
   <div class="field"><span class="field-l">loan_amount</span><code class="raw nil"><span class="nil-t">empty</span></code></div>
   <p class="sp-cap">As it leaves</p>
   <div class="sp-out"><code class="clean">calculated, flagged</code></div>
-</div></figure></section><section class="qa"><h2>How it was detected</h2><p>15 empty strings</p></section><section class="qa"><h2>Why it matters</h2><p>Lending volume by year would be understated, silently.</p></section><section class="qa"><h2>What was done</h2><div class="fix"><p>Flagged in loan_amount_calculated, then calculated from payment, rate and term with the standard loan formula, rounded to 100. Tested first on loans with a known amount.</p></div></section><section class="qa"><h2>How it was verified</h2><p>The quality log records the table’s state after its cleaning steps:</p><blockquote class="result"><p>5,300 loans. Interest rate 0.038 to 0.145, credit score 520 to 850 with 39 unknown, no empty loan amounts (15 calculated and flagged).</p><footer><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L81" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 81 ↗</a></footer></blockquote><p>Every KPI built on it was then reconciled against totals calculated outside Power BI.</p></section><p class="lesson"><span>Lesson recorded in the project</span>“Before filling a missing value with a formula, test the formula on rows where the answer is known.”</p>
+</div></figure></section><section class="qa"><h2>How it was detected</h2><p>15 empty strings</p></section><section class="qa"><h2>Why it matters</h2><p>Lending volume by year would be understated, silently.</p></section><section class="qa"><h2>What was done</h2><div class="fix"><p>Flagged in loan_amount_calculated, then calculated from payment, rate and term with the standard loan formula, rounded to 100. Tested first on loans with a known amount.</p></div></section><section class="qa"><h2>How it was verified</h2><p>The quality log records the table’s state after its cleaning steps:</p><blockquote class="result"><p>5,300 loans. Interest rate 0.038 to 0.145, credit score 520 to 850 with 39 unknown, no empty loan amounts (15 calculated and flagged).</p><footer><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L81" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 81 <span aria-hidden="true">↗</span></a></footer></blockquote><p>Every KPI built on it was then reconciled against totals calculated outside Power BI.</p></section><p class="lesson"><span>Lesson recorded in the project</span>“Before filling a missing value with a formula, test the formula on rows where the answer is known.”</p>
     <section class="qa refs">
       <h2>References</h2>
       <dl class="ref-list">
@@ -66,11 +66,11 @@
         <div><dt>Project</dt><dd><ul><li><a href="/projects/harborview-bank-analysis/">Harborview Bank Analytics</a></li></ul></dd></div>
       </dl>
       <p class="cites-h">Sources in the repositories</p>
-      <ul class="cites"><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/01_raw_data/loans.csv" target="_blank" rel="noopener">loans.csv (raw file) ↗</a></li><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L68" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 68 ↗</a></li></ul>
+      <ul class="cites"><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/01_raw_data/loans.csv" target="_blank" rel="noopener">loans.csv (raw file) <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/alhaddad-a/harborview-bank-powerbi-analysis/blob/HEAD/02_documentation/02_Data_Quality_Log.md?plain=1#L68" target="_blank" rel="noopener">02_Data_Quality_Log.md, line 68 <span aria-hidden="true">↗</span></a></li></ul>
     </section>
     <nav class="pager" aria-label="More entries in the data quality log">
-      <a href="/register/hb-19/"><span>← Previous · 19</span>Twenty loans listed twice</a>
-      <a href="/register/hb-25/"><span>Next · 25 →</span>Rates stored as percentages</a>
+      <a href="/register/hb-19/"><span><span aria-hidden="true">←</span> Previous · 19</span>Twenty loans listed twice</a>
+      <a href="/register/hb-25/"><span>Next · 25 <span aria-hidden="true">→</span></span>Rates stored as percentages</a>
     </nav>
   </div>
 </main>
@@ -85,6 +85,5 @@
   </div>
   <div class="wrap"><p class="foot-small">© 2026 Abdullah Alhaddad</p></div>
 </footer>
-<script src="/assets/js/main.js?v=da9b5b5a9c" defer></script>
 </body>
 </html>

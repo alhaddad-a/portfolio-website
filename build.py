@@ -998,11 +998,20 @@ def page_entry(i: int) -> str:
     if e.get("see") and e["status"] != "reopened":
         extra += f'<p class="see">Related: <a href="{eurl(BY_ID[e["see"]])}">{e["see"]} · {escape(BY_ID[e["see"]]["title"])}</a></p>'
     if e["id"] == "HB-L2":
-        extra += f'<p class="see">The original fix: <a href="{eurl(BY_ID["HB-18"])}">HB-18 · {escape(BY_ID["HB-18"]["title"])}</a></p>'
+        extra += f'<p class="see">The original fix: <a href="{eurl(BY_ID["HB-18"])}">entry 18 · {escape(BY_ID["HB-18"]["title"])}</a></p>'
     cites = "".join(f'<li><a href="{c["url"]}" target="_blank" rel="noopener">{escape(c["label"])} ↗</a></li>' for c in e["cites"])
     projs = "".join(f'<li><a href="{purl(c)}">{escape(PROJECTS[c - 1]["title"])}</a></li>' for c in e["fixed_in"])
     rows = (num(e['rows']) + (' of ' + num(e['of'])) if e['of'] else num(e['rows'])) if e['rows'] is not None else "n/a"
-    prev_e, next_e = ENTRIES[i - 1], ENTRIES[(i + 1) % len(ENTRIES)]
+    group = sorted([x for x in ENTRIES if x["source"] == e["source"]], key=id_key)
+    k = group.index(e)
+    prev_e = group[k - 1] if k > 0 else None
+    next_e = group[k + 1] if k + 1 < len(group) else None
+    back = f'/investigations/?case={e["fixed_in"][0]}#register'
+    short = lambda x: x["id"].split("-", 1)[1]
+    prev_html = (f'<a href="{eurl(prev_e)}"><span>← Previous · {short(prev_e)}</span>{escape(prev_e["title"])}</a>' if prev_e
+                 else f'<a href="{back}"><span>← Back to the log</span>All entries for this project</a>')
+    next_html = (f'<a href="{eurl(next_e)}"><span>Next · {short(next_e)} →</span>{escape(next_e["title"])}</a>' if next_e
+                 else f'<a href="{back}"><span>Back to the log →</span>All entries for this project</a>')
     desc = f'{e["id"]}: {e["title"]}. {e["wrong"]}'[:158]
     jsonld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Data quality log", "item": SITE_URL + "/investigations/"},
@@ -1031,8 +1040,8 @@ def page_entry(i: int) -> str:
       <ul class="cites">{cites}</ul>
     </section>
     <nav class="pager" aria-label="More entries in the data quality log">
-      <a href="{eurl(prev_e)}"><span>← {prev_e['id']}</span>{escape(prev_e['title'])}</a>
-      <a href="{eurl(next_e)}"><span>{next_e['id']} →</span>{escape(next_e['title'])}</a>
+      {prev_html}
+      {next_html}
     </nav>
   </div>
 </main>""" + footer()
@@ -1231,7 +1240,7 @@ def page_projects() -> str:
 # ---- investigations ---------------------------------------------------------
 def filters() -> str:
     st = '<option value="">Any status</option>' + "".join(
-        f'<option value="{k}">{v[0]}</option>' for k, v in STATUS.items())
+        f'<option value="{k}">{v[0]}</option>' for k, v in STATUS.items() if any(e["status"] == k for e in ENTRIES))
     return f"""<div class="filters" role="search" aria-label="Filter the data quality log">
   <label><span>Status</span><select id="f-status">{st}</select></label>
   <p class="f-count" aria-live="polite">Showing <span data-count>{len(ENTRIES)}</span> of {len(ENTRIES)}</p>
@@ -1243,7 +1252,7 @@ def filters() -> str:
 # The SQL Server and Databricks projects share the same CRM and ERP files, so they share a group.
 LOG_GROUPS = [
     ("ho", "hospital", [1], None),
-    ("hb", "harborview", [2], "Numbers match the project’s own log of 48 checks, so only the most useful are shown here. L1 and L2 are limits found during the analysis."),
+    ("hb", "harborview", [2], "Numbers match the project’s own log of 48 checks, so only the most useful are shown here. L1 and L2 are the known limitations, found during the analysis."),
     ("hc", "healthcare", [3], None),
     ("wh", "crm-erp", [4, 5], "Both projects use the same CRM and ERP files, so their data problems are logged together."),
 ]
@@ -1258,9 +1267,13 @@ def group_summary(es: list[dict]) -> str:
     fixed = sum(e["status"] in ("resolved", "reopened") for e in es)
     clean = sum(e["status"] == "clean" for e in es)
     other = len(es) - fixed - clean
+    lim = sum(e["status"] == "limitation" for e in es)
+    opn = other - lim
     parts = [f"{fixed} problem{'s' if fixed != 1 else ''} fixed"]
-    if other:
-        parts.append(f"{other} left open and disclosed")
+    if lim:
+        parts.append(f"{lim} known limitation{'s' if lim != 1 else ''}")
+    if opn:
+        parts.append(f"{opn} still open")
     if clean:
         parts.append(f"{clean} check{'s' if clean != 1 else ''} passed")
     return ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]
@@ -1398,7 +1411,7 @@ def details_html(idx: int, keys: list[str]) -> str:
         fixed = sum(e["status"] in ("resolved", "reopened") for e in es)
         clean = sum(e["status"] == "clean" for e in es)
         other = len(es) - fixed - clean
-        parts = [f"{fixed} fixed"] + ([f"{clean} found clean"] if clean else []) + ([f"{other} left open and disclosed"] if other else [])
+        parts = [f"{fixed} fixed"] + ([f"{clean} found clean"] if clean else []) + ([f"{other} known limitation{'s' if other != 1 else ''}"] if other else [])
         tail = ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]
         inv = f'<p class="inv-link"><a href="/investigations/?case={idx}#register">See the {len(es)} data checks logged for this project: {tail} <span aria-hidden="true">→</span></a></p>'
     return f'<section class="pf-sec pf-more" aria-labelledby="more-{idx}"><h2 id="more-{idx}">Evidence and technical details</h2><div class="more-list">{"".join(out)}</div>{inv}</section>'

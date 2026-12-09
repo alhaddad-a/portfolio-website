@@ -49,7 +49,7 @@
     </header>
     <section id="register" aria-label="Data quality log">
       <div class="filters" role="search" aria-label="Filter the data quality log">
-  <label><span>Status</span><select id="f-status"><option value="">Any status</option><option value="resolved">Resolved</option><option value="clean">Checked · clean</option><option value="reopened">Reopened</option><option value="open">Open</option><option value="limitation">Known limitation</option></select></label>
+  <label><span>Status</span><select id="f-status"><option value="">Any status</option><option value="resolved">Resolved</option><option value="clean">Checked · clean</option><option value="reopened">Reopened</option><option value="limitation">Known limitation</option></select></label>
   <p class="f-count" aria-live="polite">Showing <span data-count>59</span> of 59</p>
   <button type="button" class="f-reset" hidden>Clear filter</button>
 </div>
@@ -155,7 +155,7 @@
 </section><section class="iv-group" id="g-harborview" data-cases="2" aria-labelledby="h-harborview">
   <header class="g-head">
     <h2 id="h-harborview"><a href="/projects/harborview-bank-analysis/">Harborview Bank Analytics</a></h2>
-    <p>22 entries: 19 problems fixed, 2 left open and disclosed and 1 check passed. Numbers match the project’s own log of 48 checks, so only the most useful are shown here. L1 and L2 are limits found during the analysis.</p>
+    <p>22 entries: 19 problems fixed, 2 known limitations and 1 check passed. Numbers match the project’s own log of 48 checks, so only the most useful are shown here. L1 and L2 are the known limitations, found during the analysis.</p>
   </header>
   <div class="iv-cols" aria-hidden="true"><span>No.</span><span>Value as it arrived</span><span>Problem</span><span>Status</span></div>
   <ol class="iv-list" data-preview="3"><li class="iv" data-src="2" data-status="resolved">
@@ -305,12 +305,12 @@
     <span class="iv-title">New customers almost stop after October 2025</span>
     <span class="iv-st"><span class="st st-limitation"><i aria-hidden="true"></i>Known limitation</span></span>
   </a>
-</li><li class="iv" data-src="2" data-status="open">
+</li><li class="iv" data-src="2" data-status="limitation">
   <a href="/register/hb-l2/">
     <span class="iv-id" aria-label="HB-L2">L2</span>
-    <span class="iv-raw"><code class="raw">close_date = open_date + 30</code></span>
+    <span class="iv-raw"><code class="raw">open + 30 days</code></span>
     <span class="iv-title">The fix for entry 18 was wrong for most of the 40 accounts</span>
-    <span class="iv-st"><span class="st st-open"><i aria-hidden="true"></i>Open</span></span>
+    <span class="iv-st"><span class="st st-limitation"><i aria-hidden="true"></i>Known limitation</span></span>
   </a>
 </li></ol>
   <p class="g-more"><button type="button" class="btn btn-line" data-show-group>Show all 22</button></p>

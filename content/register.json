@@ -3136,7 +3136,7 @@
    "layer": "Analysis",
    "kind": "impossible",
    "title": "The fix for entry 18 was wrong for most of the 40 accounts",
-   "raw": "close_date = open_date + 30",
+   "raw": "open + 30 days",
    "expected": "still flagged",
    "rows": 40,
    "of": 36605,
@@ -3186,7 +3186,7 @@
      "code": null
     }
    ],
-   "status": "open",
+   "status": "limitation",
    "memo": "Ask the data owner for the missing November and December 2025 customers and correct the 40 account close dates.",
    "lesson": "Test a cleaning assumption against other tables before trusting it (L2).",
    "cites": [
